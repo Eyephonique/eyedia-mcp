@@ -2,6 +2,7 @@ import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js"
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import express, { Request, Response, NextFunction } from "express";
 import { createServer } from "./server.js";
+import { mcpRequestLogger } from "./monitoring.js";
 
 // ─── Mode detection ──────────────────────────────────────────────────────────
 // Use stdio for Claude Desktop: MODE=stdio or --stdio flag
@@ -81,6 +82,7 @@ if (isStdio) {
 
   // ─── Express setup ───────────────────────────────────────────────────────────
   app.use(express.json());
+  app.use(mcpRequestLogger);
 
   app.get("/", (_req, res) => {
     res.redirect(301, "https://eyedia.de/mcp-integration");
