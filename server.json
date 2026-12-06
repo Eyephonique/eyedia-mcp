@@ -1,15 +1,23 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "de.eyedia/website-checker",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "title": "eyedia Website Checker",
   "description": "AI-readiness checks for websites: ARD, llms.txt, Schema.org, MCP discovery, WebMCP tools.",
-  "icon": "https://eyedia.de/icon.png",
-  "website": "https://eyedia.de",
+  "icons": [
+    {
+      "src": "https://eyedia.de/icon.png",
+      "mimeType": "image/png",
+      "sizes": ["192x192"]
+    }
+  ],
+  "websiteUrl": "https://eyedia.de",
   "repository": {
     "url": "https://github.com/Eyephonique/eyedia-mcp",
-    "source": "github"
+    "source": "github",
+    "id": "Eyephonique/eyedia-mcp"
   },
+  "packages": [],
   "remotes": [
     {
       "type": "streamable-http",
