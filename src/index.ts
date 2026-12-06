@@ -143,6 +143,23 @@ if (isStdio) {
     res.json({ status: "ok", server: "eyedia-mcp", version: "1.0.0" });
   });
 
+  app.get("/robots.txt", (_req, res) => {
+    res.type("text/plain").send(
+      [
+        "User-agent: ClaudeBot",
+        "Disallow: /",
+        "",
+        "User-agent: GPTBot",
+        "Disallow: /",
+        "",
+        "User-agent: *",
+        "Allow: /",
+        "",
+        "Content-Signal: search=yes, ai-input=yes, ai-train=no",
+      ].join("\n")
+    );
+  });
+
   app.get("/.well-known/mcp-server-card.json", (_req, res) => {
     res.json({
       "@context": "https://agenticresourcediscovery.org/context/v1",
