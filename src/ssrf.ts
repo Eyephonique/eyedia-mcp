@@ -189,19 +189,22 @@ export async function tryFetch(url: string): Promise<FetchResult> {
     } catch {
       agent.destroy();
       return { ok: false, status: 0, text: "" };
-    } finally {
-      agent.destroy();
     }
+    // Note: do NOT destroy agent here — the body stream still needs the connection.
 
     // Follow redirects with re-validation
     if (res.status >= 300 && res.status < 400) {
+      agent.destroy();
       const location = res.headers.get("location");
       if (!location) return { ok: false, status: res.status, text: "" };
       currentUrl = new URL(location, currentUrl).toString();
       continue; // next hop will re-validate
     }
 
-    if (!res.ok) return { ok: false, status: res.status, text: "" };
+    if (!res.ok) {
+      agent.destroy();
+      return { ok: false, status: res.status, text: "" };
+    }
 
     // Read body with size cap
     const chunks: Buffer[] = [];
@@ -214,6 +217,8 @@ export async function tryFetch(url: string): Promise<FetchResult> {
       }
     } catch {
       return { ok: false, status: res.status, text: "" };
+    } finally {
+      agent.destroy();
     }
     return { ok: true, status: res.status, text: Buffer.concat(chunks).toString("utf-8") };
   }
