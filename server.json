@@ -1,0 +1,16 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "de.eyedia/website-checker",
+  "version": "1.0.0",
+  "description": "AI-readiness checks for websites: ARD, llms.txt, Schema.org, MCP discovery, WebMCP tools.",
+  "repository": {
+    "url": "https://github.com/Eyephonique/eyedia-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.eyedia.de/mcp"
+    }
+  ]
+}

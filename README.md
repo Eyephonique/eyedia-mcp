@@ -1,8 +1,14 @@
 # eyedia-mcp
 
-An MCP server that checks websites for AI-readiness: ARD discovery files, `llms.txt`, Schema.org structured data, and more.
+[![MCP Registry](https://img.shields.io/badge/MCP_Registry-de.eyedia%2Fwebsite--checker-blue)](https://registry.modelcontextprotocol.io)
+[![Glama](https://glama.ai/mcp/servers/Eyephonique/eyedia-mcp/badge)](https://glama.ai/mcp/servers/Eyephonique/eyedia-mcp)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-Built by [eyedia](https://eyedia.de) — Webdesign & KI Agentur aus Köln.
+An MCP server that checks websites for AI-readiness: ARD discovery files, `llms.txt`, Schema.org structured data, MCP discovery, and WebMCP tools.
+
+**Remote endpoint:** `https://mcp.eyedia.de/mcp` (Streamable HTTP)
+
+Built by [eyedia](https://eyedia.de) — Webdesign, SEO & KI-Agentur aus Köln.
 
 ## What it checks
 
@@ -26,9 +32,29 @@ Fetches `/llms.txt` and returns its content.
 ### `check_ai_readiness`
 Full audit across all 6 checks. Returns a score (e.g. `6/6`) and improvement suggestions for failing checks.
 
-## Quick Start — Claude Desktop
+## Quick Start
 
-Add to `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS):
+### Remote (no install needed)
+
+Use the hosted endpoint directly in Claude Desktop — add to `claude_desktop_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "eyedia-checker": {
+      "type": "streamable-http",
+      "url": "https://mcp.eyedia.de/mcp"
+    }
+  }
+}
+```
+
+Or in Claude Code:
+```bash
+claude mcp add eyedia-checker --transport streamable-http https://mcp.eyedia.de/mcp
+```
+
+### Local (stdio)
 
 ```json
 {
