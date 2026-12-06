@@ -4,6 +4,7 @@
   "version": "1.2.0",
   "title": "eyedia Website Checker",
   "description": "AI-readiness checks for websites: ARD, llms.txt, Schema.org, MCP discovery, WebMCP tools.",
+  "icon": "https://eyedia.de/icon.png",
   "icons": [
     {
       "src": "https://eyedia.de/icon.png",
@@ -11,6 +12,7 @@
       "sizes": ["192x192"]
     }
   ],
+  "website": "https://eyedia.de",
   "websiteUrl": "https://eyedia.de",
   "repository": {
     "url": "https://github.com/Eyephonique/eyedia-mcp",
