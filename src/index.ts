@@ -31,8 +31,8 @@ if (isStdio) {
   );
 
   // ─── Rate limiting (in-memory, per key) ─────────────────────────────────────
-  const RATE_LIMIT = 10; // requests per window
-  const RATE_WINDOW_MS = 86_400_000; // 24 hours
+  const RATE_LIMIT = 60; // requests per window
+  const RATE_WINDOW_MS = 3_600_000; // 1 hour
   const rateLimits = new Map<string, { count: number; resetAt: number }>();
 
   function checkRateLimit(key: string): boolean {
@@ -110,8 +110,8 @@ if (isStdio) {
       }
       if (!checkRateLimit(key)) {
         res.status(429).json({
-          error: `Rate limit exceeded: max ${RATE_LIMIT} requests per day`,
-          retryAfter: 86400,
+          error: `Rate limit exceeded: max ${RATE_LIMIT} requests per hour`,
+          retryAfter: 3600,
         });
         return;
       }
