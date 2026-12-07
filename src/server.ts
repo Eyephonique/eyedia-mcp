@@ -1,11 +1,17 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
 import { tryFetch } from "./ssrf.js";
+import { readFileSync } from "fs";
+import { fileURLToPath } from "url";
+import { dirname, join } from "path";
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const pkg = JSON.parse(readFileSync(join(__dirname, "..", "package.json"), "utf-8"));
 
 export function createServer(): McpServer {
   const server = new McpServer({
     name: "eyedia-website-checker",
-    version: "1.0.0",
+    version: pkg.version,
     description: "AI-readiness checks for websites: ARD, llms.txt, structured data",
   });
 

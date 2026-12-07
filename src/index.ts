@@ -1,10 +1,17 @@
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import { randomUUID, createHash } from "crypto";
+import { readFileSync } from "fs";
+import { fileURLToPath } from "url";
+import { dirname, join } from "path";
 import express, { Request, Response, NextFunction } from "express";
 import { createServer } from "./server.js";
 import { mcpRequestLogger, setSessionClientInfo, deleteSession, touchSession } from "./monitoring.js";
 import { a2aHandler } from "./a2a.js";
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const pkg = JSON.parse(readFileSync(join(__dirname, "..", "package.json"), "utf-8"));
+const VERSION: string = pkg.version;
 
 // Extend Express Request to pass auth state to monitoring middleware
 declare global {
@@ -164,7 +171,7 @@ if (isStdio) {
   });
 
   app.get("/health", (_req, res) => {
-    res.json({ status: "ok", server: "eyedia-mcp", version: "1.0.0" });
+    res.json({ status: "ok", server: "eyedia-mcp", version: VERSION });
   });
 
   app.get("/robots.txt", (_req, res) => {
@@ -189,7 +196,7 @@ if (isStdio) {
       "@context": "https://agenticresourcediscovery.org/context/v1",
       schema: "mcp-server-card/v1",
       name: "eyedia Website Checker",
-      version: "1.0.0",
+      version: VERSION,
       description: "AI-readiness audit for websites: validates ARD discovery files, llms.txt, Schema.org JSON-LD, and rel=\"ard\" link tags.",
       publisher: "eyedia",
       publisherUrl: "https://eyedia.de",
@@ -289,7 +296,7 @@ if (isStdio) {
         version: "2024-11-05",
         serverInfo: {
           name: "eyedia-website-checker",
-          version: "1.0.0",
+          version: VERSION,
         },
         endpoint: "https://mcp.eyedia.de/mcp",
       },

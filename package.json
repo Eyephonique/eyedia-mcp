@@ -1,6 +1,6 @@
 {
   "name": "eyedia-mcp",
-  "version": "1.0.0",
+  "version": "1.2.1",
   "description": "MCP server for website AI-readiness checks (ARD, llms.txt, Schema.org)",
   "type": "module",
   "scripts": {
