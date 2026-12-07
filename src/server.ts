@@ -179,3 +179,39 @@ export function createServer(): McpServer {
 
   return server;
 }
+
+/**
+ * Returns tool definitions for stateless discovery (e.g. monitoring probes
+ * that send tools/list without a prior initialize handshake).
+ */
+export function getToolDefinitions() {
+  return [
+    {
+      name: "check_ard",
+      description: "Checks whether a website has a valid ard.json and/or ai-catalog.json, validates all entries, and verifies the rel=\"ard\" link tag in the HTML head.",
+      inputSchema: {
+        type: "object" as const,
+        properties: { url: { type: "string", format: "uri", description: "Website URL to check (e.g. https://example.com)" } },
+        required: ["url"],
+      },
+    },
+    {
+      name: "check_llms_txt",
+      description: "Checks if a website has a /llms.txt file and returns its content. llms.txt is a Markdown summary of a website for LLMs.",
+      inputSchema: {
+        type: "object" as const,
+        properties: { url: { type: "string", format: "uri", description: "Website URL to check" } },
+        required: ["url"],
+      },
+    },
+    {
+      name: "check_ai_readiness",
+      description: "Full AI-readiness audit: checks ard.json, ai-catalog.json, llms.txt, robots.txt, Schema.org JSON-LD, and rel=\"ard\" in the HTML head. Returns a score and improvement suggestions.",
+      inputSchema: {
+        type: "object" as const,
+        properties: { url: { type: "string", format: "uri", description: "Website URL to audit" } },
+        required: ["url"],
+      },
+    },
+  ];
+}

@@ -5,7 +5,7 @@ import { readFileSync } from "fs";
 import { fileURLToPath } from "url";
 import { dirname, join } from "path";
 import express, { Request, Response, NextFunction } from "express";
-import { createServer } from "./server.js";
+import { createServer, getToolDefinitions } from "./server.js";
 import { mcpRequestLogger, setSessionClientInfo, deleteSession, touchSession } from "./monitoring.js";
 import { a2aHandler } from "./a2a.js";
 
@@ -351,6 +351,19 @@ if (isStdio) {
   // MCP endpoint — POST for JSON-RPC requests
   app.post("/mcp", authMiddleware, async (req, res) => {
     const existingSessionId = req.headers["mcp-session-id"] as string | undefined;
+    const body = req.body as Record<string, unknown>;
+
+    // ─── Discovery shortcut ──────────────────────────────────────
+    // Monitoring probes (Serverdex, etc.) send tools/list without
+    // a prior initialize handshake. Return tools directly.
+    if (!existingSessionId && body.method === "tools/list") {
+      res.json({
+        jsonrpc: "2.0",
+        id: body.id ?? null,
+        result: { tools: getToolDefinitions() },
+      });
+      return;
+    }
 
     if (existingSessionId && mcpSessions.has(existingSessionId)) {
       // ─── Existing session: route to stored transport ──────────
