@@ -78,7 +78,7 @@ if (isStdio) {
   }, 60 * 60_000); // cleanup every hour
 
   // ─── Public (unauthenticated) rate limiting per IP ───────────────────────────
-  const PUBLIC_RATE_LIMIT = 1; // 1 tool call per minute without API key
+  const PUBLIC_RATE_LIMIT = 3; // 3 tool calls per minute without API key
   const PUBLIC_RATE_WINDOW_MS = 60_000;
   const publicRateLimits = new Map<string, { count: number; resetAt: number }>();
 
@@ -154,8 +154,12 @@ if (isStdio) {
     const ip = req.ip || req.socket.remoteAddress || "unknown";
     if (!checkPublicRateLimit(ip)) {
       res.status(429).json({
-        error: "Public rate limit exceeded: max 1 request per minute. For higher limits, use an API key.",
-        retryAfter: 60,
+        jsonrpc: "2.0",
+        id: req.body?.id ?? null,
+        error: {
+          code: -32000,
+          message: "Rate limit reached: 3 requests per minute without API key. For unlimited access, contact hallo@eyedia.de for a free API key.",
+        },
       });
       return;
     }
