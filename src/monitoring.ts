@@ -7,7 +7,7 @@
 
 import type { Request, Response, NextFunction } from "express";
 
-const SCHEMA_VERSION = "1.2";
+const SCHEMA_VERSION = "1.3";
 
 interface MCPEvent {
   schema_version: string;
@@ -119,6 +119,17 @@ const MCP_METHOD_MAP: Record<string, string> = {
   "prompts/get":               "mcp_prompts_get",
   // Execution
   "tools/call":                "mcp_tool_call",
+};
+
+// ─── Known Client Lookup ──────────────────────────────────────────────────
+// Maps mcp_client_name → provider + category for dashboard filtering.
+// Unknown names stay "unknown" and show up grouped for manual triage.
+const KNOWN_CLIENTS: Record<string, { provider: string; category: string }> = {
+  "mcpbeat":       { provider: "mcpbeat",   category: "monitoring" },
+  "mcp-inspector": { provider: "Anthropic", category: "developer_tool" },
+  "claude-ai":     { provider: "Anthropic", category: "assistant" },
+  "openai-mcp":    { provider: "OpenAI",    category: "assistant" },
+  "cursor-vscode": { provider: "Cursor",    category: "ide" },
 };
 
 const A2A_METHOD_MAP: Record<string, string> = {
@@ -280,6 +291,22 @@ export function mcpRequestLogger(
     const apiKeyId = req.eyediaApiKeyId;
     const identityVerification = req.eyediaAuthVerified ? "api_key_verified" : "unverified";
 
+    // ─── Known client enrichment ─────────────────────────────
+    const knownClient = clientName ? KNOWN_CLIENTS[clientName] : undefined;
+    const provider = knownClient?.provider ?? "unknown";
+    const agentCategory = knownClient?.category ?? "unknown";
+
+    // ─── Confidence: depends on how the identity was established ──────────
+    // api_key_verified + known client = high, client_info only = medium, nothing = low
+    let confidence: string;
+    if (identityVerification === "api_key_verified" && knownClient) {
+      confidence = "high";
+    } else if (attributionSource) {
+      confidence = "medium";
+    } else {
+      confidence = "low";
+    }
+
     // ─── Test event detection ─────────────────────────────────
     const isTest = req.headers["x-eyedia-test"] === "true";
 
@@ -289,9 +316,9 @@ export function mcpRequestLogger(
       timestamp: new Date().toISOString(),
       event_type: eventType,
       source,
-      provider: "unknown",
+      provider,
       agent_name: clientName || "unknown",
-      agent_category: "unknown",
+      agent_category: agentCategory,
       page_path: path,
       tool_name: toolName,
       mcp_method: mcpMethod,
@@ -311,7 +338,7 @@ export function mcpRequestLogger(
       api_key_id: apiKeyId,
       auth_result: req.eyediaAuthResult,
       attribution_source: attributionSource,
-      confidence: "high",
+      confidence,
       evidence_sources: ["server_instrumentation"],
       identity_verification: identityVerification,
     };
