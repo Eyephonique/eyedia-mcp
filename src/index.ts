@@ -174,6 +174,38 @@ if (isStdio) {
     res.json({ status: "ok", server: "eyedia-mcp", version: VERSION });
   });
 
+  app.get("/llms.txt", (_req, res) => {
+    res.type("text/plain").send(
+      [
+        "# eyedia Website Checker — MCP Server",
+        "",
+        "> AI-readiness audit service for websites. Validates ARD discovery files,",
+        "> llms.txt, Schema.org JSON-LD, robots.txt, and rel=\"ard\" link tags.",
+        "",
+        "## Endpoint",
+        "",
+        "- MCP: https://mcp.eyedia.de/mcp (Streamable HTTP, JSON-RPC)",
+        "- A2A: https://mcp.eyedia.de/a2a (Google A2A 1.0)",
+        "",
+        "## Tools",
+        "",
+        "- check_ard: Validates ard.json, ai-catalog.json entries and rel=\"ard\" in HTML head",
+        "- check_llms_txt: Fetches /llms.txt and returns its content",
+        "- check_ai_readiness: Full audit with score and improvement suggestions",
+        "",
+        "## Auth",
+        "",
+        "Discovery (initialize, tools/list) is public. Tool execution requires a Bearer API key.",
+        "Contact hallo@eyedia.de to request access.",
+        "",
+        "## Publisher",
+        "",
+        "eyedia — Webdesign, SEO & KI-Agentur Köln",
+        "https://eyedia.de",
+      ].join("\n")
+    );
+  });
+
   app.get("/robots.txt", (_req, res) => {
     res.type("text/plain").send(
       [
