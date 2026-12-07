@@ -358,37 +358,31 @@ if (isStdio) {
       touchSession(existingSessionId);
       await session.transport.handleRequest(req, res, req.body);
     } else {
-      // ─── New session: create transport with session ID generator ──
+      // ─── New session: create transport with known session ID ──
+      const sessionId = randomUUID();
       const transport = new StreamableHTTPServerTransport({
-        sessionIdGenerator: () => randomUUID(),
+        sessionIdGenerator: () => sessionId,
       });
       const server = createServer();
       await server.connect(transport);
 
-      // Intercept the response to capture the session ID assigned by the transport
-      const originalWriteHead = res.writeHead;
-      res.writeHead = function (...args: Parameters<typeof originalWriteHead>) {
-        const sessionId = res.getHeader("mcp-session-id") as string | undefined;
-        if (sessionId) {
-          mcpSessions.set(sessionId, { transport, server });
-          touchSession(sessionId);
+      // Register session immediately so follow-up requests find it
+      mcpSessions.set(sessionId, { transport, server });
+      touchSession(sessionId);
 
-          // Extract client info from initialize request
-          const body = req.body as Record<string, unknown>;
-          if (body.method === "initialize") {
-            const params = body.params as Record<string, unknown> | undefined;
-            const clientInfo = params?.clientInfo as Record<string, unknown> | undefined;
-            if (clientInfo) {
-              setSessionClientInfo(sessionId, {
-                clientName: String(clientInfo.name || "unknown"),
-                clientVersion: String(clientInfo.version || "unknown"),
-                protocolVersion: String(params?.protocolVersion || "unknown"),
-              });
-            }
-          }
+      // Extract client info from initialize request
+      const body = req.body as Record<string, unknown>;
+      if (body.method === "initialize") {
+        const params = body.params as Record<string, unknown> | undefined;
+        const clientInfo = params?.clientInfo as Record<string, unknown> | undefined;
+        if (clientInfo) {
+          setSessionClientInfo(sessionId, {
+            clientName: String(clientInfo.name || "unknown"),
+            clientVersion: String(clientInfo.version || "unknown"),
+            protocolVersion: String(params?.protocolVersion || "unknown"),
+          });
         }
-        return originalWriteHead.apply(res, args);
-      } as typeof originalWriteHead;
+      }
 
       await transport.handleRequest(req, res, req.body);
     }
