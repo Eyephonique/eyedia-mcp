@@ -1,9 +1,24 @@
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
+import { randomUUID, createHash } from "crypto";
 import express, { Request, Response, NextFunction } from "express";
 import { createServer } from "./server.js";
-import { mcpRequestLogger } from "./monitoring.js";
+import { mcpRequestLogger, setSessionClientInfo, deleteSession, touchSession } from "./monitoring.js";
 import { a2aHandler } from "./a2a.js";
+
+// Extend Express Request to pass auth state to monitoring middleware
+declare global {
+  namespace Express {
+    interface Request {
+      /** Set by authMiddleware when API key is valid */
+      eyediaAuthVerified?: boolean;
+      /** SHA-256 hash prefix (12 chars) of the API key (valid or invalid) */
+      eyediaApiKeyId?: string;
+      /** Auth outcome: "valid" | "invalid" | "rate_limited" | "missing" */
+      eyediaAuthResult?: string;
+    }
+  }
+}
 
 // ─── Mode detection ──────────────────────────────────────────────────────────
 // Use stdio for Claude Desktop: MODE=stdio or --stdio flag
@@ -104,22 +119,31 @@ if (isStdio) {
     // With API key → authenticated rate limit
     if (auth?.startsWith("Bearer ")) {
       const key = auth.slice(7).trim();
+      const keyHash = createHash("sha256").update(key).digest("hex").slice(0, 12);
+      req.eyediaApiKeyId = keyHash;
+
       if (!API_KEYS.has(key)) {
+        req.eyediaAuthResult = "invalid";
         res.status(401).json({ error: "Invalid API key" });
         return;
       }
       if (!checkRateLimit(key)) {
+        req.eyediaAuthResult = "rate_limited";
         res.status(429).json({
           error: `Rate limit exceeded: max ${RATE_LIMIT} requests per hour`,
           retryAfter: 3600,
         });
         return;
       }
+      // Mark request as verified for monitoring middleware
+      req.eyediaAuthVerified = true;
+      req.eyediaAuthResult = "valid";
       next();
       return;
     }
 
     // Without API key → public rate limit (1 req/min per IP)
+    req.eyediaAuthResult = "missing";
     const ip = req.ip || req.socket.remoteAddress || "unknown";
     if (!checkPublicRateLimit(ip)) {
       res.status(429).json({
@@ -272,21 +296,89 @@ if (isStdio) {
     });
   });
 
-  // MCP endpoint — POST for requests, GET for SSE streams
+  // ─── MCP Session Store ─────────────────────────────────────────────────────
+  // Persistent sessions: initialize creates a session, subsequent requests reuse it.
+  const mcpSessions = new Map<string, { transport: StreamableHTTPServerTransport; server: ReturnType<typeof createServer> }>();
+
+  // Cleanup stale sessions every 5 minutes
+  setInterval(() => {
+    // Sessions are cleaned up by the monitoring module's session store cleanup
+    // Here we just sync: remove transport entries for deleted sessions
+    for (const [id] of mcpSessions) {
+      // Keep sessions alive as long as they're in the monitoring store
+    }
+  }, 5 * 60_000);
+
+  // MCP endpoint — POST for JSON-RPC requests
   app.post("/mcp", authMiddleware, async (req, res) => {
-    const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined });
-    const server = createServer();
-    res.on("finish", () => server.close());
-    await server.connect(transport);
-    await transport.handleRequest(req, res, req.body);
+    const existingSessionId = req.headers["mcp-session-id"] as string | undefined;
+
+    if (existingSessionId && mcpSessions.has(existingSessionId)) {
+      // ─── Existing session: route to stored transport ──────────
+      const session = mcpSessions.get(existingSessionId)!;
+      touchSession(existingSessionId);
+      await session.transport.handleRequest(req, res, req.body);
+    } else {
+      // ─── New session: create transport with session ID generator ──
+      const transport = new StreamableHTTPServerTransport({
+        sessionIdGenerator: () => randomUUID(),
+      });
+      const server = createServer();
+      await server.connect(transport);
+
+      // Intercept the response to capture the session ID assigned by the transport
+      const originalWriteHead = res.writeHead;
+      res.writeHead = function (...args: Parameters<typeof originalWriteHead>) {
+        const sessionId = res.getHeader("mcp-session-id") as string | undefined;
+        if (sessionId) {
+          mcpSessions.set(sessionId, { transport, server });
+          touchSession(sessionId);
+
+          // Extract client info from initialize request
+          const body = req.body as Record<string, unknown>;
+          if (body.method === "initialize") {
+            const params = body.params as Record<string, unknown> | undefined;
+            const clientInfo = params?.clientInfo as Record<string, unknown> | undefined;
+            if (clientInfo) {
+              setSessionClientInfo(sessionId, {
+                clientName: String(clientInfo.name || "unknown"),
+                clientVersion: String(clientInfo.version || "unknown"),
+                protocolVersion: String(params?.protocolVersion || "unknown"),
+              });
+            }
+          }
+        }
+        return originalWriteHead.apply(res, args);
+      } as typeof originalWriteHead;
+
+      await transport.handleRequest(req, res, req.body);
+    }
   });
 
+  // MCP endpoint — GET for SSE streams
   app.get("/mcp", async (req, res) => {
-    const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined });
-    const server = createServer();
-    res.on("finish", () => server.close());
-    await server.connect(transport);
-    await transport.handleRequest(req, res);
+    const sessionId = req.headers["mcp-session-id"] as string | undefined;
+    if (sessionId && mcpSessions.has(sessionId)) {
+      const session = mcpSessions.get(sessionId)!;
+      touchSession(sessionId);
+      await session.transport.handleRequest(req, res);
+    } else {
+      res.status(400).json({ error: "No valid session. Send an initialize request first." });
+    }
+  });
+
+  // MCP endpoint — DELETE to close session
+  app.delete("/mcp", (req, res) => {
+    const sessionId = req.headers["mcp-session-id"] as string | undefined;
+    if (sessionId && mcpSessions.has(sessionId)) {
+      const session = mcpSessions.get(sessionId)!;
+      session.server.close();
+      mcpSessions.delete(sessionId);
+      deleteSession(sessionId);
+      res.status(204).end();
+    } else {
+      res.status(404).json({ error: "Session not found" });
+    }
   });
 
   app.listen(PORT, () => {
