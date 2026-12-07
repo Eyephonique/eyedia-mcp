@@ -129,7 +129,8 @@ const KNOWN_CLIENTS: Record<string, { provider: string; category: string }> = {
   "mcp-inspector": { provider: "Anthropic", category: "developer_tool" },
   "claude-ai":     { provider: "Anthropic", category: "assistant" },
   "openai-mcp":    { provider: "OpenAI",    category: "assistant" },
-  "cursor-vscode": { provider: "Cursor",    category: "ide" },
+  "cursor-vscode":    { provider: "Cursor",    category: "ide" },
+  "mcptry-playground": { provider: "mcptry",    category: "playground" },
 };
 
 const A2A_METHOD_MAP: Record<string, string> = {
