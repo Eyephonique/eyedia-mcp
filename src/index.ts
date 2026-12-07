@@ -104,7 +104,7 @@ if (isStdio) {
 
   // ─── Auth middleware ─────────────────────────────────────────────────────────
   // Public Discovery: initialize + tools/list are open (no API key needed).
-  // Tool execution: with API key → 10 req/day, without → 1 req/min per IP.
+  // Tool execution: with API key → 60 req/h, without → 3 req/min per IP.
   const PUBLIC_METHODS = new Set(["initialize", "tools/list", "notifications/initialized"]);
 
   function authMiddleware(req: Request, res: Response, next: NextFunction): void {
@@ -149,7 +149,7 @@ if (isStdio) {
       return;
     }
 
-    // Without API key → public rate limit (1 req/min per IP)
+    // Without API key → public rate limit (3 req/min per IP)
     req.eyediaAuthResult = "missing";
     const ip = req.ip || req.socket.remoteAddress || "unknown";
     if (!checkPublicRateLimit(ip)) {
@@ -199,8 +199,8 @@ if (isStdio) {
         "",
         "## Auth",
         "",
-        "Discovery (initialize, tools/list) is public. Tool execution requires a Bearer API key.",
-        "Contact hallo@eyedia.de to request access.",
+        "Discovery (initialize, tools/list) is public. Tool execution without API key: 3 req/min.",
+        "With API key: 60 req/h. Contact hallo@eyedia.de for a free API key.",
         "",
         "## Publisher",
         "",
@@ -239,7 +239,7 @@ if (isStdio) {
       endpoint: "https://mcp.eyedia.de/mcp",
       auth: {
         type: "bearer",
-        description: "Discovery (initialize, tools/list) is public. Tool execution (tools/call) requires an API key. Contact hallo@eyedia.de to request access."
+        description: "Discovery (initialize, tools/list) is public. Tool execution without API key: 3 req/min. With API key: 60 req/h. Contact hallo@eyedia.de for a free API key."
       },
       tools: [
         {
@@ -318,7 +318,7 @@ if (isStdio) {
       securitySchemes: {
         apiKey: {
           type: "apiKey",
-          description: "Bearer API key required for tool execution. Discovery (agent card) is public. Contact hallo@eyedia.de to request access.",
+          description: "Discovery is public. Tool execution without API key: 3 req/min. With Bearer API key: 60 req/h. Contact hallo@eyedia.de for a free key.",
         },
       },
       security: [{ apiKey: [] }],

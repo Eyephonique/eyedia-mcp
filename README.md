@@ -133,7 +133,12 @@ Compatible with any MCP client that supports the StreamableHTTP transport (MCP s
 
 ## Rate limits
 
-60 requests per key per minute (in-memory, resets on restart). Adjust `RATE_LIMIT` and `RATE_WINDOW_MS` in `src/index.ts`.
+| Tier | Limit | Window |
+|------|-------|--------|
+| Without API key | 3 requests | per minute per IP |
+| With API key | 60 requests | per hour per key |
+
+Discovery (initialize, tools/list) is always public and not rate-limited. In-memory, resets on restart.
 
 ## About ARD
 
