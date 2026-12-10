@@ -6,6 +6,7 @@
  */
 
 import type { Request, Response, NextFunction } from "express";
+import { currentTrace, traceFields, writeStructuredEvent } from "./trace.js";
 
 const SCHEMA_VERSION = "1.3";
 
@@ -113,6 +114,7 @@ const MCP_METHOD_MAP: Record<string, string> = {
   "ping":                      "mcp_ping",
   // Discovery
   "tools/list":                "mcp_tools_list",
+  "resources/templates/list": "mcp_resource_template_list",
   "resources/list":            "mcp_resources_list",
   "resources/read":            "mcp_resources_read",
   "prompts/list":              "mcp_prompts_list",
@@ -161,7 +163,7 @@ function sanitizeIdentifier(value: unknown, maxLen = 64): string {
 function emitMCPEvent(event: MCPEvent): void {
   const json = JSON.stringify(event);
   if (json.length > 4096) return;
-  console.log(json);
+  writeStructuredEvent(event as unknown as Record<string, unknown>);
 }
 
 /**
@@ -174,6 +176,7 @@ export function mcpRequestLogger(
   next: NextFunction
 ): void {
   const startTime = Date.now();
+  const requestTrace = currentTrace();
 
   const originalEnd = res.end;
   res.end = function (...args: Parameters<typeof originalEnd>) {
@@ -342,6 +345,7 @@ export function mcpRequestLogger(
       confidence,
       evidence_sources: ["server_instrumentation"],
       identity_verification: identityVerification,
+      ...traceFields(requestTrace),
     };
 
     if (res.statusCode >= 400) {
@@ -357,4 +361,23 @@ export function mcpRequestLogger(
   } as typeof originalEnd;
 
   next();
+}
+
+/** Connector data source is separate from the MCP client provider. No URLs or secrets. */
+export function emitConnectorEvent(event: string, context: import("./pagespeed/context.js").AccessContext, fields: Record<string, unknown> = {}): void {
+  const clientName = context.sessionId ? getSessionClientInfo(context.sessionId)?.clientName : undefined;
+  const client = clientName ? KNOWN_CLIENTS[clientName] : undefined;
+  const safeFields: Record<string, unknown> = {};
+  for (const name of ["strategy", "cached", "report_id", "new_measurement", "status", "duration_ms", "quota_units", "error_category", "resource_kind"]) {
+    const value = fields[name];
+    if (typeof value === "boolean" || (typeof value === "number" && Number.isFinite(value))) safeFields[name] = value;
+    else if (typeof value === "string") safeFields[name] = sanitizeIdentifier(value, 100);
+  }
+  const payload = { schema_version: SCHEMA_VERSION, timestamp: new Date().toISOString(), event_id: crypto.randomUUID(), event_type: event,
+    source: "mcp", connector: "google_pagespeed", connector_source: "google_pagespeed_insights", provider: client?.provider ?? "unknown",
+    agent_name: clientName ?? "unknown", agent_category: client?.category ?? "unknown", is_test: context.isTest || undefined,
+    tool_name: "check_website_performance", request_id: context.requestId, mcp_session_id: context.sessionId, ...safeFields, ...traceFields(),
+    status: safeFields.status ?? "success", duration_ms: safeFields.duration_ms ?? 0 };
+  // stderr preserves stdio MCP framing; same JSON ingestion convention for HTTP.
+  writeStructuredEvent(payload);
 }

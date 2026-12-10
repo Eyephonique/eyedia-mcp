@@ -1,0 +1,384 @@
+{
+  "status": "passed",
+  "trace_id": "4bf92f3577b34da6a3ce929d0e0e4736",
+  "parallel_trace_ids": [
+    "11111111111111111111111111111111",
+    "22222222222222222222222222222222"
+  ],
+  "uid": 1000,
+  "captures": [
+    {
+      "method": "initialize",
+      "request": {
+        "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4736-e93a3981878700a7-01",
+        "authorization": "[REDACTED]",
+        "tracestate": "[ignored]",
+        "baggage": "[ignored]",
+        "accept": "application/json, text/event-stream",
+        "content_type": "application/json",
+        "mcp_session_id": null,
+        "mcp_protocol_version": null
+      },
+      "response": {
+        "status": 200,
+        "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4736-176ae2f8341ca2e6-00",
+        "content_type": "text/event-stream",
+        "mcp_session_id": "4990cad1-c452-46d6-a9c7-4a231014d08f"
+      },
+      "principal": "gateway"
+    },
+    {
+      "method": "notifications/initialized",
+      "request": {
+        "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4736-c83a893d66c1b48e-01",
+        "authorization": "[REDACTED]",
+        "tracestate": "[ignored]",
+        "baggage": "[ignored]",
+        "accept": "application/json, text/event-stream",
+        "content_type": "application/json",
+        "mcp_session_id": "4990cad1-c452-46d6-a9c7-4a231014d08f",
+        "mcp_protocol_version": "2025-11-25"
+      },
+      "response": {
+        "status": 202,
+        "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4736-e973425c476daeb9-00",
+        "content_type": null,
+        "mcp_session_id": null
+      },
+      "principal": "gateway"
+    },
+    {
+      "method": "GET",
+      "request": {
+        "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4736-0eed108380218338-01",
+        "authorization": "[REDACTED]",
+        "tracestate": "[ignored]",
+        "baggage": "[ignored]",
+        "accept": "text/event-stream",
+        "content_type": null,
+        "mcp_session_id": "4990cad1-c452-46d6-a9c7-4a231014d08f",
+        "mcp_protocol_version": "2025-11-25"
+      },
+      "response": {
+        "status": 200,
+        "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4736-e00bf327793bb961-00",
+        "content_type": "text/event-stream",
+        "mcp_session_id": "4990cad1-c452-46d6-a9c7-4a231014d08f"
+      },
+      "principal": "gateway"
+    },
+    {
+      "method": "tools/list",
+      "request": {
+        "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4736-6fb267f21eb12e91-01",
+        "authorization": "[REDACTED]",
+        "tracestate": "[ignored]",
+        "baggage": "[ignored]",
+        "accept": "application/json, text/event-stream",
+        "content_type": "application/json",
+        "mcp_session_id": "4990cad1-c452-46d6-a9c7-4a231014d08f",
+        "mcp_protocol_version": "2025-11-25"
+      },
+      "response": {
+        "status": 200,
+        "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4736-8b4af06035c1daa6-00",
+        "content_type": "text/event-stream",
+        "mcp_session_id": "4990cad1-c452-46d6-a9c7-4a231014d08f"
+      },
+      "principal": "gateway"
+    },
+    {
+      "method": "resources/list",
+      "request": {
+        "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4736-cb12c2d628a085af-01",
+        "authorization": "[REDACTED]",
+        "tracestate": "[ignored]",
+        "baggage": "[ignored]",
+        "accept": "application/json, text/event-stream",
+        "content_type": "application/json",
+        "mcp_session_id": "4990cad1-c452-46d6-a9c7-4a231014d08f",
+        "mcp_protocol_version": "2025-11-25"
+      },
+      "response": {
+        "status": 200,
+        "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4736-cc69d2f7f221e621-00",
+        "content_type": "text/event-stream",
+        "mcp_session_id": "4990cad1-c452-46d6-a9c7-4a231014d08f"
+      },
+      "principal": "gateway"
+    },
+    {
+      "method": "resources/templates/list",
+      "request": {
+        "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4736-e4a23756edd94dec-01",
+        "authorization": "[REDACTED]",
+        "tracestate": "[ignored]",
+        "baggage": "[ignored]",
+        "accept": "application/json, text/event-stream",
+        "content_type": "application/json",
+        "mcp_session_id": "4990cad1-c452-46d6-a9c7-4a231014d08f",
+        "mcp_protocol_version": "2025-11-25"
+      },
+      "response": {
+        "status": 200,
+        "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4736-fa630aab1ff5e933-00",
+        "content_type": "text/event-stream",
+        "mcp_session_id": "4990cad1-c452-46d6-a9c7-4a231014d08f"
+      },
+      "principal": "gateway"
+    },
+    {
+      "method": "prompts/list",
+      "request": {
+        "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4736-b378bd7032fa9260-01",
+        "authorization": "[REDACTED]",
+        "tracestate": "[ignored]",
+        "baggage": "[ignored]",
+        "accept": "application/json, text/event-stream",
+        "content_type": "application/json",
+        "mcp_session_id": "4990cad1-c452-46d6-a9c7-4a231014d08f",
+        "mcp_protocol_version": "2025-11-25"
+      },
+      "response": {
+        "status": 200,
+        "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4736-12caf5d0c09f777a-00",
+        "content_type": "text/event-stream",
+        "mcp_session_id": "4990cad1-c452-46d6-a9c7-4a231014d08f"
+      },
+      "principal": "gateway"
+    },
+    {
+      "method": "resources/read",
+      "request": {
+        "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4736-cb10b6fb7aa7b79e-01",
+        "authorization": "[REDACTED]",
+        "tracestate": "[ignored]",
+        "baggage": "[ignored]",
+        "accept": "application/json, text/event-stream",
+        "content_type": "application/json",
+        "mcp_session_id": "4990cad1-c452-46d6-a9c7-4a231014d08f",
+        "mcp_protocol_version": "2025-11-25"
+      },
+      "response": {
+        "status": 200,
+        "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4736-3063c8943a14dd19-00",
+        "content_type": "text/event-stream",
+        "mcp_session_id": "4990cad1-c452-46d6-a9c7-4a231014d08f"
+      },
+      "principal": "gateway"
+    },
+    {
+      "method": "prompts/get",
+      "request": {
+        "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4736-3e95d665e8241ea6-01",
+        "authorization": "[REDACTED]",
+        "tracestate": "[ignored]",
+        "baggage": "[ignored]",
+        "accept": "application/json, text/event-stream",
+        "content_type": "application/json",
+        "mcp_session_id": "4990cad1-c452-46d6-a9c7-4a231014d08f",
+        "mcp_protocol_version": "2025-11-25"
+      },
+      "response": {
+        "status": 200,
+        "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4736-f04377f9fae30d1d-00",
+        "content_type": "text/event-stream",
+        "mcp_session_id": "4990cad1-c452-46d6-a9c7-4a231014d08f"
+      },
+      "principal": "gateway"
+    },
+    {
+      "method": "tools/call",
+      "request": {
+        "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4736-f9309c2d2146f4bc-01",
+        "authorization": "[REDACTED]",
+        "tracestate": "[ignored]",
+        "baggage": "[ignored]",
+        "accept": "application/json, text/event-stream",
+        "content_type": "application/json",
+        "mcp_session_id": "4990cad1-c452-46d6-a9c7-4a231014d08f",
+        "mcp_protocol_version": "2025-11-25"
+      },
+      "response": {
+        "status": 200,
+        "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4736-c7171a3f78604ee7-00",
+        "content_type": "text/event-stream",
+        "mcp_session_id": "4990cad1-c452-46d6-a9c7-4a231014d08f"
+      },
+      "principal": "gateway"
+    },
+    {
+      "method": "initialize",
+      "request": {
+        "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4736-9ed4513f9a30b66e-01",
+        "authorization": "[REDACTED]",
+        "tracestate": "[ignored]",
+        "baggage": "[ignored]",
+        "accept": "application/json, text/event-stream",
+        "content_type": "application/json",
+        "mcp_session_id": null,
+        "mcp_protocol_version": null
+      },
+      "response": {
+        "status": 200,
+        "traceparent": "00-d413bf6f5702c406256fd8f8a4649320-7149b393062f1357-00",
+        "content_type": "text/event-stream",
+        "mcp_session_id": "bfc3d05e-6179-4505-92cc-4efcbfc0c469"
+      },
+      "principal": "direct"
+    },
+    {
+      "method": "notifications/initialized",
+      "request": {
+        "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4736-41cb5918299ad010-01",
+        "authorization": "[REDACTED]",
+        "tracestate": "[ignored]",
+        "baggage": "[ignored]",
+        "accept": "application/json, text/event-stream",
+        "content_type": "application/json",
+        "mcp_session_id": "bfc3d05e-6179-4505-92cc-4efcbfc0c469",
+        "mcp_protocol_version": "2025-11-25"
+      },
+      "response": {
+        "status": 202,
+        "traceparent": "00-03080d5a2e5c1d5c55de9b6857d010e7-597e412472dc6e61-00",
+        "content_type": null,
+        "mcp_session_id": null
+      },
+      "principal": "direct"
+    },
+    {
+      "method": "GET",
+      "request": {
+        "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4736-2b34a797ef4ece75-01",
+        "authorization": "[REDACTED]",
+        "tracestate": "[ignored]",
+        "baggage": "[ignored]",
+        "accept": "text/event-stream",
+        "content_type": null,
+        "mcp_session_id": "bfc3d05e-6179-4505-92cc-4efcbfc0c469",
+        "mcp_protocol_version": "2025-11-25"
+      },
+      "response": {
+        "status": 200,
+        "traceparent": "00-a2abfbdf0b8f261f4822ae39ab4221bd-ad1b3a4baffa9d97-00",
+        "content_type": "text/event-stream",
+        "mcp_session_id": "bfc3d05e-6179-4505-92cc-4efcbfc0c469"
+      },
+      "principal": "direct"
+    },
+    {
+      "method": "tools/call",
+      "request": {
+        "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4736-ebc7f25f95d994a3-01",
+        "authorization": "[REDACTED]",
+        "tracestate": "[ignored]",
+        "baggage": "[ignored]",
+        "accept": "application/json, text/event-stream",
+        "content_type": "application/json",
+        "mcp_session_id": "bfc3d05e-6179-4505-92cc-4efcbfc0c469",
+        "mcp_protocol_version": "2025-11-25"
+      },
+      "response": {
+        "status": 200,
+        "traceparent": "00-d591ff0fb476a72313bf651020f81b8c-970babd450c59363-00",
+        "content_type": "text/event-stream",
+        "mcp_session_id": "bfc3d05e-6179-4505-92cc-4efcbfc0c469"
+      },
+      "principal": "direct"
+    },
+    {
+      "method": "resources/read",
+      "request": {
+        "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4736-0d464fafa66127dd-01",
+        "authorization": "[REDACTED]",
+        "tracestate": "[ignored]",
+        "baggage": "[ignored]",
+        "accept": "application/json, text/event-stream",
+        "content_type": "application/json",
+        "mcp_session_id": "bfc3d05e-6179-4505-92cc-4efcbfc0c469",
+        "mcp_protocol_version": "2025-11-25"
+      },
+      "response": {
+        "status": 200,
+        "traceparent": "00-412bc3c6708df416b7076e9ba669abda-7af91ac7a6b0ec6d-00",
+        "content_type": "text/event-stream",
+        "mcp_session_id": "bfc3d05e-6179-4505-92cc-4efcbfc0c469"
+      },
+      "principal": "direct"
+    },
+    {
+      "method": "tools/list",
+      "request": {
+        "traceparent": "00-11111111111111111111111111111111-2443c0b27e930d5a-00",
+        "authorization": "[REDACTED]",
+        "tracestate": "[ignored]",
+        "baggage": "[ignored]",
+        "accept": null,
+        "content_type": "application/json",
+        "mcp_session_id": null,
+        "mcp_protocol_version": null
+      },
+      "response": {
+        "status": 200,
+        "traceparent": "00-11111111111111111111111111111111-62770654aaf2cfcc-00",
+        "content_type": "application/json; charset=utf-8",
+        "mcp_session_id": null
+      },
+      "principal": "gateway"
+    },
+    {
+      "method": "tools/list",
+      "request": {
+        "traceparent": "00-22222222222222222222222222222222-2c68ab04fbdcf1ae-00",
+        "authorization": "[REDACTED]",
+        "tracestate": "[ignored]",
+        "baggage": "[ignored]",
+        "accept": null,
+        "content_type": "application/json",
+        "mcp_session_id": null,
+        "mcp_protocol_version": null
+      },
+      "response": {
+        "status": 200,
+        "traceparent": "00-22222222222222222222222222222222-a0e74274665add57-00",
+        "content_type": "application/json; charset=utf-8",
+        "mcp_session_id": null
+      },
+      "principal": "gateway"
+    },
+    {
+      "method": "SendMessage",
+      "request": {
+        "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4736-299168b1e217a53e-01",
+        "authorization": "[REDACTED]",
+        "tracestate": "[ignored]",
+        "baggage": "[ignored]",
+        "accept": null,
+        "content_type": "application/json",
+        "mcp_session_id": null,
+        "mcp_protocol_version": null
+      },
+      "response": {
+        "status": 200,
+        "traceparent": "00-4bf92f3577b34da6a3ce929d0e0e4736-11f4556114c71108-00",
+        "content_type": "application/json; charset=utf-8",
+        "mcp_session_id": null
+      },
+      "principal": "gateway"
+    }
+  ],
+  "health": "healthy",
+  "shutdown_exit": 0,
+  "checks": [
+    "trusted-gateway-parent",
+    "direct-client-trace-restart",
+    "parallel-traces",
+    "mcp-method-spans",
+    "a2a",
+    "cached-pagespeed",
+    "non-root",
+    "read-only",
+    "graceful-shutdown"
+  ]
+}

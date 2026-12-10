@@ -1,0 +1,34 @@
+
+> eyedia-mcp@1.2.1 test
+> vitest run --silent
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/app[39m
+
+ [32m✓[39m src/monitoring.test.ts [2m([22m[2m30 tests[22m[2m)[22m[32m 97[2mms[22m[39m
+ [32m✓[39m src/ssrf.test.ts [2m([22m[2m58 tests[22m[2m)[22m[32m 62[2mms[22m[39m
+ [32m✓[39m src/trace.test.ts [2m([22m[2m26 tests[22m[2m)[22m[32m 85[2mms[22m[39m
+ [32m✓[39m src/pagespeed/connector.test.ts [2m([22m[2m43 tests[22m[2m)[22m[33m 430[2mms[22m[39m
+ [32m✓[39m src/a2a.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 79[2mms[22m[39m
+ [32m✓[39m src/trace-ssrf.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 61[2mms[22m[39m
+ [32m✓[39m src/pagespeed/trace.test.ts [2m([22m[2m4 tests[22m[2m)[22m[33m 402[2mms[22m[39m
+ [32m✓[39m src/pagespeed/service.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 562[2mms[22m[39m
+ [32m✓[39m src/pagespeed/mcp.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 516[2mms[22m[39m
+   [33m[2m✓[22m[39m MCP handshake, discovery, tool, resource templates/read, prompt and owner isolation[33m 510[2mms[22m[39m
+ [32m✓[39m src/pagespeed/monitoring.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m src/validation.test.ts [2m([22m[2m22 tests[22m[2m)[22m[32m 80[2mms[22m[39m
+ [32m✓[39m src/server.test.ts [2m([22m[2m10 tests[22m[2m)[22m[33m 325[2mms[22m[39m
+ [32m✓[39m src/schema-compat.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 460[2mms[22m[39m
+ [32m✓[39m src/pagespeed/http.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1534[2mms[22m[39m
+   [33m[2m✓[22m[39m HTTP uses current verified Bearer owner even when reusing another owner's MCP session[33m 1531[2mms[22m[39m
+ [32m✓[39m src/stdio.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1117[2mms[22m[39m
+   [33m[2m✓[22m[39m performs a real stdio MCP handshake using the updated cross-spawn dependency[33m 1115[2mms[22m[39m
+ [32m✓[39m src/trace-http.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 2808[2mms[22m[39m
+   [33m[2m✓[22m[39m correlates all registered MCP methods, parallel sessions, owner-isolated reports and later reads[33m 363[2mms[22m[39m
+   [33m[2m✓[22m[39m stdio requests keep independent traces and all trace logs off protocol stdout[33m 649[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m16 passed[39m[22m[90m (16)[39m
+[2m      Tests [22m [1m[32m229 passed[39m[22m[90m (229)[39m
+[2m   Start at [22m 13:09:35
+[2m   Duration [22m 5.52s[2m (transform 53%, tests 25%, import 21%, worker 1%)[22m
+

@@ -1,0 +1,109 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 4.19kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:24.24.0-bookworm-slim@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 336B done
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 DONE 0.0s
+
+#6 [runtime-os 1/3] FROM docker.io/library/debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
+#6 resolve docker.io/library/debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e 0.0s done
+#6 DONE 0.0s
+
+#7 [base 1/2] FROM docker.io/library/node:24.24.0-bookworm-slim@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8
+#7 resolve docker.io/library/node:24.24.0-bookworm-slim@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8
+#7 resolve docker.io/library/node:24.24.0-bookworm-slim@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8 0.0s done
+#7 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 12.10kB done
+#5 DONE 0.0s
+
+#8 [base 2/2] WORKDIR /app
+#8 CACHED
+
+#9 [builder 1/5] COPY package.json package-lock.json ./
+#9 CACHED
+
+#10 [builder 2/5] RUN sha256sum package-lock.json > /tmp/lock.sha256     && npm ci --include=dev --ignore-scripts --no-audit --no-fund     && sha256sum --check /tmp/lock.sha256
+#10 CACHED
+
+#11 [builder 3/5] COPY tsconfig.json tsconfig.build.json ./
+#11 CACHED
+
+#12 [builder 4/5] COPY src/ ./src/
+#12 DONE 0.0s
+
+#13 [builder 5/5] RUN ./node_modules/.bin/tsc --project tsconfig.build.json     && test -s dist/index.js     && node --check dist/index.js     && node --input-type=module -e 'import { createServer } from "./dist/server.js"; import { DatabaseSync } from "node:sqlite"; const db = new DatabaseSync(":memory:"); db.close(); await createServer().close(); process.exit(0)'
+#13 DONE 12.6s
+
+#14 [runtime  4/11] COPY --from=base /usr/local/bin/node /usr/local/bin/node
+#14 CACHED
+
+#15 [runtime-os 2/3] COPY --from=bootstrap-certificates /tmp/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
+#15 CACHED
+
+#16 [system-certificates 1/1] RUN apt-get -o APT::Update::Error-Mode=any update     && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ca-certificates     && test -s /etc/ssl/certs/ca-certificates.crt
+#16 CACHED
+
+#17 [runtime  1/11] COPY --from=system-certificates /etc/ssl/certs/ /etc/ssl/certs/
+#17 CACHED
+
+#18 [runtime  6/11] WORKDIR /app
+#18 CACHED
+
+#19 [runtime  7/11] COPY --chmod=0644 package.json package-lock.json ./
+#19 CACHED
+
+#20 [production-dependencies 2/2] RUN sha256sum package-lock.json > /tmp/lock.sha256     && npm ci --omit=dev --ignore-scripts --no-audit --no-fund     && sha256sum --check /tmp/lock.sha256
+#20 CACHED
+
+#21 [runtime-os 3/3] RUN rm /etc/apt/sources.list.d/debian.sources     && printf '%s\n'       'deb [check-valid-until=no] https://snapshot.debian.org/archive/debian/20261209T200000Z bookworm main'       'deb [check-valid-until=no] https://snapshot.debian.org/archive/debian/20261209T200000Z bookworm-updates main'       'deb [check-valid-until=no] https://snapshot.debian.org/archive/debian-security/20261209T200000Z bookworm-security main'       > /etc/apt/sources.list     && apt-get -o APT::Update::Error-Mode=any update     && DEBIAN_FRONTEND=noninteractive apt-get upgrade -y --no-install-recommends     && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends libstdc++6 libgcc-s1     && rm -rf /var/lib/apt/lists/*     && groupadd --gid 1000 node     && useradd --uid 1000 --gid node --shell /usr/sbin/nologin --create-home node
+#21 CACHED
+
+#22 [runtime  2/11] COPY --from=system-certificates /usr/share/ca-certificates/ /usr/share/ca-certificates/
+#22 CACHED
+
+#23 [runtime  3/11] COPY --from=system-certificates /etc/ca-certificates.conf /etc/ca-certificates.conf
+#23 CACHED
+
+#24 [bootstrap-certificates 1/1] RUN node --input-type=module -e 'import { rootCertificates } from "node:tls"; import { writeFileSync } from "node:fs"; writeFileSync("/tmp/ca-certificates.crt", rootCertificates.join("\n") + "\n")'
+#24 CACHED
+
+#25 [runtime  5/11] RUN node --version && ldd /usr/local/bin/node     && ! ldd /usr/local/bin/node | grep 'not found'     && node --input-type=module -e 'import { DatabaseSync } from "node:sqlite"; new DatabaseSync(":memory:").close()'
+#25 CACHED
+
+#26 [runtime  8/11] COPY --from=production-dependencies /app/node_modules ./node_modules
+#26 CACHED
+
+#27 [runtime  9/11] COPY --from=builder /app/dist ./dist
+#27 DONE 0.0s
+
+#28 [runtime 10/11] COPY --chmod=0644 docker/healthcheck.mjs ./healthcheck.mjs
+#28 DONE 0.0s
+
+#29 [runtime 11/11] RUN mkdir -p /app/data && chown node:node /app/data && chmod 0700 /app/data
+#29 DONE 0.2s
+
+#30 exporting to image
+#30 exporting layers 0.1s done
+#30 exporting manifest sha256:2a07529a3901a6dbe929f6b94fc0f6b3df6c67fa22a16f5356a0694be621703b 0.0s done
+#30 exporting config sha256:ae7d4cea11bf72f1b96497d3dc50151c2e13a9992c25a56d8b9f1b3a96f465aa
+#30 exporting config sha256:ae7d4cea11bf72f1b96497d3dc50151c2e13a9992c25a56d8b9f1b3a96f465aa 0.0s done
+#30 exporting attestation manifest sha256:5feab460a28eb3b8ddaed15de0462f7bf2ccb38da7256ed64a68daf6fb47d1c9 0.0s done
+#30 exporting manifest list sha256:f71f09c0e2a7375641c50ebc2ccd533428be58f2e3037e570f0ffdddea94c8f2 0.0s done
+#30 naming to docker.io/library/eyedia-mcp:correlation-20261210
+#30 naming to docker.io/library/eyedia-mcp:correlation-20261210 done
+#30 unpacking to docker.io/library/eyedia-mcp:correlation-20261210 0.1s done
+#30 DONE 0.5s

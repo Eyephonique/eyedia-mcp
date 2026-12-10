@@ -30,6 +30,7 @@ function makeRes(): Response {
   const res = {
     statusCode: 200,
     end: vi.fn(),
+    getHeader: vi.fn(),
   } as unknown as Response;
   return res;
 }
@@ -38,7 +39,7 @@ function runMiddleware(req: Request, res: Response): Record<string, unknown> {
   const next: NextFunction = vi.fn();
   mcpRequestLogger(req, res, next);
   // Trigger the wrapped res.end()
-  (res.end as ReturnType<typeof vi.fn>)();
+  res.end();
   // Return the last captured event
   return capturedEvents[capturedEvents.length - 1];
 }
@@ -299,14 +300,14 @@ describe("Test event detection via X-Eyedia-Test header", () => {
 // ─── Schema Version ────────────────────────────────────────────────────
 
 describe("Schema version", () => {
-  it('emits schema_version "1.1"', () => {
+  it('emits schema_version "1.3"', () => {
     const req = makeReq({
       path: "/mcp",
       method: "POST",
       body: { jsonrpc: "2.0", method: "initialize", id: 1 },
     });
     const event = runMiddleware(req, makeRes());
-    expect(event.schema_version).toBe("1.1");
+    expect(event.schema_version).toBe("1.3");
   });
 });
 

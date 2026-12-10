@@ -1,0 +1,37 @@
+--- docs/correlation/2026-12-10/baseline-source/src/pagespeed/service.ts	2026-12-10 01:22:05
++++ src/pagespeed/service.ts	2026-12-10 01:25:18
+@@ -1,3 +1,4 @@
++import { withSpan, runBackground, withoutTrace } from "../trace.js";
+ import { randomUUID } from "node:crypto";
+ import { PageSpeedConnector, ApiEvent } from "../connectors/pagespeed.js";
+ import { ConnectorError } from "../connectors/base.js";
+@@ -5,7 +6,7 @@
+ import { ReportStore, ReportRepository } from "./store.js";
+ import { normalizeUrl, urlKey } from "./security.js";
+ import { Report, AnalysisResult } from "./model.js";
+-import { AccessContext } from "./context.js";
++import { AccessContext, pageSpeedContext } from "./context.js";
+ import { emitConnectorEvent } from "../monitoring.js";
+ export class PageSpeedService {
+   private inflight = new Map<string, Promise<AnalysisResult>>();
+@@ -16,7 +17,10 @@
+     this.connector.close();
+     this.store.close();
+   }
+-  async analyze(context: AccessContext, input: string, strategy: "mobile" | "desktop", force = false): Promise<AnalysisResult> {
++  analyze(context: AccessContext, input: string, strategy: "mobile" | "desktop", force = false): Promise<AnalysisResult> {
++    return withSpan("pagespeed.analyze", () => this.analyzeRequest(context, input, strategy, force));
++  }
++  private async analyzeRequest(context: AccessContext, input: string, strategy: "mobile" | "desktop", force = false): Promise<AnalysisResult> {
+     if (!context.owner) throw new ConnectorError("authentication_required");
+     if (!this.config.enabled || !this.config.apiKey) throw new ConnectorError("connector_not_configured");
+     const url = normalizeUrl(input), key = urlKey(url), owner = context.owner;
+@@ -57,7 +61,7 @@
+ export function getPageSpeedService() {
+   if (!singleton) {
+     singleton = new PageSpeedService(pageSpeedConfig());
+-    const timer = setInterval(() => { try { singleton?.store.cleanup(); } catch { emitConnectorEvent("connector_storage_error", {}, { status: "failure" }); } }, 3600000);
++    const timer = pageSpeedContext.exit(() => withoutTrace(() => setInterval(() => { runBackground("report.cleanup", () => { try { singleton?.store.cleanup(); } catch { emitConnectorEvent("connector_storage_error", {}, { status: "failure" }); } }); }, 3600000)));
+     timer.unref();
+   }
+   return singleton;

@@ -1,0 +1,49 @@
+[
+  {
+    "cycle": 0,
+    "status": "passed",
+    "report_id": "72fdc2a5-a2d3-41ef-a4ae-32c210ffbc2d",
+    "uid": 1000,
+    "checks": [
+      "health",
+      "initialize",
+      "tools",
+      "resources",
+      "templates",
+      "prompt",
+      "cached-report",
+      "owner-isolation",
+      "ssrf",
+      "a2a",
+      "request-limits",
+      "persisted-report-and-quotas"
+    ],
+    "health": "healthy",
+    "shutdown_exit": 0
+  },
+  {
+    "cycle": 1,
+    "status": "passed",
+    "report_id": "72fdc2a5-a2d3-41ef-a4ae-32c210ffbc2d",
+    "uid": 1000,
+    "checks": [
+      "health",
+      "initialize",
+      "tools",
+      "resources",
+      "templates",
+      "prompt",
+      "cached-report",
+      "owner-isolation",
+      "ssrf",
+      "a2a",
+      "request-limits",
+      "persisted-report-and-quotas"
+    ],
+    "health": "healthy",
+    "shutdown_exit": 0
+  },
+  {
+    "stdio": "passed"
+  }
+]

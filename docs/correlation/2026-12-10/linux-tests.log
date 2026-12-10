@@ -1,0 +1,33 @@
+
+> eyedia-mcp@1.2.1 test
+> vitest run --silent
+
+
+[1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90m/app[39m
+
+ [32m✓[39m src/monitoring.test.ts [2m([22m[2m30 tests[22m[2m)[22m[32m 37[2mms[22m[39m
+ [32m✓[39m src/ssrf.test.ts [2m([22m[2m58 tests[22m[2m)[22m[32m 36[2mms[22m[39m
+ [32m✓[39m src/trace.test.ts [2m([22m[2m26 tests[22m[2m)[22m[32m 68[2mms[22m[39m
+ [32m✓[39m src/trace-ssrf.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 24[2mms[22m[39m
+ [32m✓[39m src/a2a.test.ts [2m([22m[2m13 tests[22m[2m)[22m[32m 28[2mms[22m[39m
+ [32m✓[39m src/pagespeed/connector.test.ts [2m([22m[2m43 tests[22m[2m)[22m[32m 242[2mms[22m[39m
+ [32m✓[39m src/pagespeed/trace.test.ts [2m([22m[2m4 tests[22m[2m)[22m[32m 228[2mms[22m[39m
+ [32m✓[39m src/pagespeed/service.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 260[2mms[22m[39m
+ [32m✓[39m src/pagespeed/mcp.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 301[2mms[22m[39m
+ [32m✓[39m src/validation.test.ts [2m([22m[2m22 tests[22m[2m)[22m[32m 49[2mms[22m[39m
+ [32m✓[39m src/server.test.ts [2m([22m[2m10 tests[22m[2m)[22m[32m 276[2mms[22m[39m
+ [32m✓[39m src/pagespeed/monitoring.test.ts [2m([22m[2m1 test[22m[2m)[22m[32m 18[2mms[22m[39m
+ [32m✓[39m src/schema-compat.test.ts [2m([22m[2m2 tests[22m[2m)[22m[33m 372[2mms[22m[39m
+ [32m✓[39m src/pagespeed/http.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1478[2mms[22m[39m
+   [33m[2m✓[22m[39m HTTP uses current verified Bearer owner even when reusing another owner's MCP session[33m 1474[2mms[22m[39m
+ [32m✓[39m src/stdio.test.ts [2m([22m[2m1 test[22m[2m)[22m[33m 1049[2mms[22m[39m
+   [33m[2m✓[22m[39m performs a real stdio MCP handshake using the updated cross-spawn dependency[33m 1047[2mms[22m[39m
+ [32m✓[39m src/trace-http.test.ts [2m([22m[2m6 tests[22m[2m)[22m[33m 2370[2mms[22m[39m
+   [33m[2m✓[22m[39m correlates all registered MCP methods, parallel sessions, owner-isolated reports and later reads[33m 324[2mms[22m[39m
+   [33m[2m✓[22m[39m stdio requests keep independent traces and all trace logs off protocol stdout[33m 743[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m16 passed[39m[22m[90m (16)[39m
+[2m      Tests [22m [1m[32m229 passed[39m[22m[90m (229)[39m
+[2m   Start at [22m 00:40:47
+[2m   Duration [22m 3.48s[2m (tests 43%, transform 30%, import 25%, worker 1%)[22m
+

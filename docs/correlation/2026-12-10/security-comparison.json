@@ -1,0 +1,15 @@
+{
+  "scanner": "0.77.0",
+  "findings_before": 204,
+  "findings_after": 204,
+  "severity": {
+    "LOW": 89,
+    "MEDIUM": 90,
+    "HIGH": 8,
+    "UNKNOWN": 16,
+    "CRITICAL": 1
+  },
+  "with_fix": 0,
+  "exact_finding_match": true,
+  "db_sha256": "3690d8660810e6b74ff5378ca3625a512e476049a41572f895065923a24c1d20"
+}

@@ -1,0 +1,180 @@
+{
+  "package": "libacl1:amd64 2.3.1-3",
+  "package_files": [
+    "/.",
+    "/usr",
+    "/usr/lib",
+    "/usr/lib/x86_64-linux-gnu",
+    "/usr/lib/x86_64-linux-gnu/libacl.so.1.1.2301",
+    "/usr/share",
+    "/usr/share/doc",
+    "/usr/share/doc/libacl1",
+    "/usr/share/doc/libacl1/changelog.Debian.gz",
+    "/usr/share/doc/libacl1/changelog.gz",
+    "/usr/share/doc/libacl1/copyright",
+    "/usr/share/lintian",
+    "/usr/share/lintian/overrides",
+    "/usr/share/lintian/overrides/libacl1",
+    "/usr/lib/x86_64-linux-gnu/libacl.so.1"
+  ],
+  "linkage": {
+    "/usr/local/bin/node": {
+      "status": 0,
+      "stdout": "linux-vdso.so.1 (0x00007fe10711d000)\n\tlibdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x00007fe107110000)\n\tlibstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007fe106ef6000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007fe106e16000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007fe106df6000)\n\tlibpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x00007fe106df1000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007fe106c0e000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007fe10711f000)",
+      "stderr": "",
+      "libacl": false
+    },
+    "/usr/bin/ls": {
+      "status": 0,
+      "stdout": "linux-vdso.so.1 (0x00007f6d14240000)\n\tlibselinux.so.1 => /lib/x86_64-linux-gnu/libselinux.so.1 (0x00007f6d141e4000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f6d14003000)\n\tlibpcre2-8.so.0 => /lib/x86_64-linux-gnu/libpcre2-8.so.0 (0x00007f6d13f69000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007f6d14242000)",
+      "stderr": "",
+      "libacl": false
+    },
+    "/usr/bin/cp": {
+      "status": 0,
+      "stdout": "linux-vdso.so.1 (0x00007febdc6cc000)\n\tlibselinux.so.1 => /lib/x86_64-linux-gnu/libselinux.so.1 (0x00007febdc671000)\n\tlibacl.so.1 => /lib/x86_64-linux-gnu/libacl.so.1 (0x00007febdc666000)\n\tlibattr.so.1 => /lib/x86_64-linux-gnu/libattr.so.1 (0x00007febdc65e000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007febdc47d000)\n\tlibpcre2-8.so.0 => /lib/x86_64-linux-gnu/libpcre2-8.so.0 (0x00007febdc3e3000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007febdc6ce000)",
+      "stderr": "",
+      "libacl": true
+    },
+    "/usr/bin/chmod": {
+      "status": 0,
+      "stdout": "linux-vdso.so.1 (0x00007fe8040aa000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007fe803eb0000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007fe8040ac000)",
+      "stderr": "",
+      "libacl": false
+    },
+    "/usr/bin/chown": {
+      "status": 0,
+      "stdout": "linux-vdso.so.1 (0x00007f04068ed000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f04066f2000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007f04068ef000)",
+      "stderr": "",
+      "libacl": false
+    },
+    "/usr/bin/passwd": {
+      "status": 0,
+      "stdout": "linux-vdso.so.1 (0x00007f1133002000)\n\tlibpam.so.0 => /lib/x86_64-linux-gnu/libpam.so.0 (0x00007f1132fcf000)\n\tlibpam_misc.so.0 => /lib/x86_64-linux-gnu/libpam_misc.so.0 (0x00007f1132fca000)\n\tlibaudit.so.1 => /lib/x86_64-linux-gnu/libaudit.so.1 (0x00007f1132f99000)\n\tlibselinux.so.1 => /lib/x86_64-linux-gnu/libselinux.so.1 (0x00007f1132f6b000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f1132d8a000)\n\tlibcap-ng.so.0 => /lib/x86_64-linux-gnu/libcap-ng.so.0 (0x00007f1132d80000)\n\tlibpcre2-8.so.0 => /lib/x86_64-linux-gnu/libpcre2-8.so.0 (0x00007f1132ce6000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007f1133004000)",
+      "stderr": "",
+      "libacl": false
+    },
+    "/usr/bin/su": {
+      "status": 0,
+      "stdout": "linux-vdso.so.1 (0x00007f42a161c000)\n\tlibpam.so.0 => /lib/x86_64-linux-gnu/libpam.so.0 (0x00007f42a15ef000)\n\tlibpam_misc.so.0 => /lib/x86_64-linux-gnu/libpam_misc.so.0 (0x00007f42a15ea000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f42a1409000)\n\tlibaudit.so.1 => /lib/x86_64-linux-gnu/libaudit.so.1 (0x00007f42a13d8000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007f42a161e000)\n\tlibcap-ng.so.0 => /lib/x86_64-linux-gnu/libcap-ng.so.0 (0x00007f42a13d0000)",
+      "stderr": "",
+      "libacl": false
+    },
+    "/usr/bin/mount": {
+      "status": 0,
+      "stdout": "linux-vdso.so.1 (0x00007fa49e993000)\n\tlibmount.so.1 => /lib/x86_64-linux-gnu/libmount.so.1 (0x00007fa49e918000)\n\tlibselinux.so.1 => /lib/x86_64-linux-gnu/libselinux.so.1 (0x00007fa49e8ea000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007fa49e709000)\n\tlibblkid.so.1 => /lib/x86_64-linux-gnu/libblkid.so.1 (0x00007fa49e6b2000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007fa49e995000)\n\tlibpcre2-8.so.0 => /lib/x86_64-linux-gnu/libpcre2-8.so.0 (0x00007fa49e618000)",
+      "stderr": "",
+      "libacl": false
+    }
+  },
+  "setuid": [
+    {
+      "path": "/bin/chfn",
+      "mode": "4755",
+      "uid": 0,
+      "libacl": null
+    },
+    {
+      "path": "/bin/chsh",
+      "mode": "4755",
+      "uid": 0,
+      "libacl": null
+    },
+    {
+      "path": "/bin/gpasswd",
+      "mode": "4755",
+      "uid": 0,
+      "libacl": null
+    },
+    {
+      "path": "/bin/mount",
+      "mode": "4755",
+      "uid": 0,
+      "libacl": null
+    },
+    {
+      "path": "/bin/newgrp",
+      "mode": "4755",
+      "uid": 0,
+      "libacl": null
+    },
+    {
+      "path": "/bin/passwd",
+      "mode": "4755",
+      "uid": 0,
+      "libacl": null
+    },
+    {
+      "path": "/bin/sg",
+      "mode": "4755",
+      "uid": 0,
+      "libacl": null
+    },
+    {
+      "path": "/bin/su",
+      "mode": "4755",
+      "uid": 0,
+      "libacl": null
+    },
+    {
+      "path": "/bin/umount",
+      "mode": "4755",
+      "uid": 0,
+      "libacl": null
+    },
+    {
+      "path": "/usr/bin/chfn",
+      "mode": "4755",
+      "uid": 0,
+      "libacl": null
+    },
+    {
+      "path": "/usr/bin/chsh",
+      "mode": "4755",
+      "uid": 0,
+      "libacl": null
+    },
+    {
+      "path": "/usr/bin/gpasswd",
+      "mode": "4755",
+      "uid": 0,
+      "libacl": null
+    },
+    {
+      "path": "/usr/bin/mount",
+      "mode": "4755",
+      "uid": 0,
+      "libacl": false
+    },
+    {
+      "path": "/usr/bin/newgrp",
+      "mode": "4755",
+      "uid": 0,
+      "libacl": null
+    },
+    {
+      "path": "/usr/bin/passwd",
+      "mode": "4755",
+      "uid": 0,
+      "libacl": false
+    },
+    {
+      "path": "/usr/bin/sg",
+      "mode": "4755",
+      "uid": 0,
+      "libacl": null
+    },
+    {
+      "path": "/usr/bin/su",
+      "mode": "4755",
+      "uid": 0,
+      "libacl": false
+    },
+    {
+      "path": "/usr/bin/umount",
+      "mode": "4755",
+      "uid": 0,
+      "libacl": null
+    }
+  ]
+}

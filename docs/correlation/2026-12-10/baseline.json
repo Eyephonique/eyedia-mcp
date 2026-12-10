@@ -1,0 +1,21 @@
+{
+  "files": {
+    "Dockerfile": "f552203d8edb163a8519aeba8385982a88f091b67dafa89d8b9cd7ce53903fb1",
+    ".env.example": "95e7bf39276d40e6551e2987ea1642cf78205628a94774100d690647c858dd25",
+    "package.json": "9f81202c42e15a7c6678fd979da56aef38c4cf622207adbc8f073bda52fee8da",
+    "package-lock.json": "e7f10c2705c4af47e2f9dd8a2dc2588e989fb349b941e9e07fb84b00898a8806",
+    "src/index.ts": "86c23cfa592777001eb74b14e05e44e17264ff48f011de7bcf47c53627bc1879",
+    "src/server.ts": "b0b75fe3da4fa3b14c6761667720942f1cf4d631a4559b85dcda7c6f4ecfbdef",
+    "src/monitoring.ts": "1086b1bd63774d7682e87cce3e2ed3a28615ecfe37d9767f4036614beb8ba17f",
+    "src/a2a.ts": "bad44cbf37963643e709d7cdb67d605b9d5b8951acc482b512e86657340835b0",
+    "src/ssrf.ts": "16bb2b16dd4a8cea0ebc970ad35abd6c40154a0b28130d71b0ce78c07b4f4185",
+    "src/pagespeed/service.ts": "6ff738dfb145e6ac8baf3f866f1d16c93ce37d701909eaa05e4fe5e4a6b064aa",
+    "src/pagespeed/store.ts": "54be2835950b5855644adc8b6e779e5a398ac289f990f615f2f302504b61401c",
+    "src/connectors/pagespeed.ts": "6f085665326a7885a94c14d23008e2324b80f994bb90ea43036a2ef7e4e01689"
+  },
+  "git_status": " M .env.example\n M .gitignore\n M Dockerfile\n M README.md\n M package-lock.json\n M package.json\n M src/a2a.ts\n M src/index.ts\n M src/monitoring.test.ts\n M src/monitoring.ts\n M src/server.ts\n M src/ssrf.test.ts\n M src/ssrf.ts\n?? .DS_Store\n?? .dockerignore\n?? MCP_SERVER_GRUNDLAGEN.md\n?? compose.pagespeed.yaml\n?? docker/\n?? docs/\n?? src/a2a.test.ts\n?? src/connectors/\n?? src/fixtures/\n?? src/pagespeed/\n?? src/schema-compat.test.ts\n?? src/server.test.ts\n?? src/shutdown.ts\n?? src/stdio.test.ts\n?? src/validation.test.ts\n?? src/validation.ts\n?? trivy-website-mcp-report.json\n?? tsconfig.build.json\n?? vitest.config.ts\n",
+  "local_node": "v24.15.0",
+  "sdk": "1.32.2",
+  "protocol_latest": "2025-11-25",
+  "runtime_reference_node": "24.24.0"
+}

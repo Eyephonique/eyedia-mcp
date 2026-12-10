@@ -1,0 +1,85 @@
+[
+    {
+        "Id": "sha256:b3e4ba0d5bdd7514535ba36d46efe5c65235430302593d2fc631e06d298e6336",
+        "RepoTags": [
+            "eyedia-mcp:vulnerability-remediated-20261209"
+        ],
+        "RepoDigests": [
+            "eyedia-mcp@sha256:b3e4ba0d5bdd7514535ba36d46efe5c65235430302593d2fc631e06d298e6336"
+        ],
+        "Comment": "buildkit.dockerfile.v0",
+        "Created": "2026-12-09T22:01:32.279081899Z",
+        "Config": {
+            "User": "node",
+            "ExposedPorts": {
+                "3000/tcp": {}
+            },
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "NODE_ENV=production",
+                "MODE=http",
+                "PORT=3000",
+                "PAGESPEED_STORE_PATH=/app/data/pagespeed.sqlite"
+            ],
+            "Cmd": [
+                "node",
+                "dist/index.js"
+            ],
+            "Volumes": {
+                "/app/data": {}
+            },
+            "WorkingDir": "/app",
+            "StopSignal": "SIGTERM",
+            "ArgsEscaped": true,
+            "Healthcheck": {
+                "Test": [
+                    "CMD",
+                    "node",
+                    "healthcheck.mjs"
+                ],
+                "Interval": 30000000000,
+                "Timeout": 5000000000,
+                "StartPeriod": 10000000000,
+                "Retries": 3
+            }
+        },
+        "Architecture": "amd64",
+        "Os": "linux",
+        "Size": 89819141,
+        "RootFS": {
+            "Type": "layers",
+            "Layers": [
+                "sha256:606229031e76a82c486df00d2565c45a89bb848a4df0fb315d9c4c47b3682530",
+                "sha256:692ac9c38f6a426198968f76870e323f096f58de5fbe0cc9c0d8b29637fb512f",
+                "sha256:8f80588b27685af83c8ac3bd7509832f1a8bc1337c5eb80c16c4eadce1576192",
+                "sha256:d36e72c82a62052504beaf6ae277a6088031ed6bb0ec0f316c70cfd1c5a30978",
+                "sha256:32b42549fb2400e99d7c12646f40419dbf31842656f50cbab7c8b10e99692d89",
+                "sha256:14ebdded75c8fd035da4551a3e2f9ae08b7f378411ee6ce054db6b37f49359f2",
+                "sha256:a35c71b7168ab8e5fa56985b6f22debc0e75f3306f07297555351e0fb4cfe214",
+                "sha256:5f70bf18a086007016e948b04aed3b82103a36bea41755b6cddfaf10ace3c6ef",
+                "sha256:796569e4afdd167a6cf63dc843c0419709e8858d55576e447a46a47fdffd3441",
+                "sha256:36d9e06e327b1e2e4c27d84422f72f0cd747b5b608e5a21967054104af8bc1e0",
+                "sha256:10ba57ed479f8534e07a3ad223220b8ec1e053a6cb7d64a23feb301b88b7e0de",
+                "sha256:1acf0c7b275e857b5dbf4f942c0614c799e7fd5bc2433507eafbbc28f926a1d5",
+                "sha256:2e17050c749800382895b5a94d7ba0ca0af3722f0d595baae6582079ad55c892",
+                "sha256:5f2067ef0206619eb7b759cf1332cde548a2304927c78091d9ea596ee0bfaefa"
+            ]
+        },
+        "Metadata": {
+            "LastTagTime": "2026-12-09T22:01:37.205825832Z"
+        },
+        "Descriptor": {
+            "mediaType": "application/vnd.oci.image.index.v1+json",
+            "digest": "sha256:b3e4ba0d5bdd7514535ba36d46efe5c65235430302593d2fc631e06d298e6336",
+            "size": 856
+        },
+        "Identity": {
+            "Build": [
+                {
+                    "Ref": "s0kz6llhahwzxztm8su10a2ba",
+                    "CreatedAt": "2026-12-09T22:01:38.936993021Z"
+                }
+            ]
+        }
+    }
+]

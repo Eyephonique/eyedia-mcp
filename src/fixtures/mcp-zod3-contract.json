@@ -1,0 +1,806 @@
+{
+  "stateless": [
+    {
+      "name": "check_website_performance",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "Public HTTP or HTTPS website URL"
+          },
+          "strategy": {
+            "type": "string",
+            "enum": [
+              "mobile",
+              "desktop"
+            ],
+            "default": "mobile"
+          },
+          "force_refresh": {
+            "type": "boolean",
+            "default": false,
+            "description": "Request a fresh analysis instead of using a cached result, subject to permissions and rate limits"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "scores": {
+            "type": "object",
+            "properties": {
+              "performance": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "accessibility": {
+                "$ref": "#/properties/scores/properties/performance"
+              },
+              "best_practices": {
+                "$ref": "#/properties/scores/properties/performance"
+              },
+              "seo": {
+                "$ref": "#/properties/scores/properties/performance"
+              }
+            },
+            "required": [
+              "performance",
+              "accessibility",
+              "best_practices",
+              "seo"
+            ],
+            "additionalProperties": false
+          },
+          "lab_data": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/properties/scores/properties/performance"
+            }
+          },
+          "field_data": {
+            "type": "object",
+            "properties": {
+              "available": {
+                "type": "boolean"
+              },
+              "url": {
+                "type": "object",
+                "properties": {
+                  "available": {
+                    "type": "boolean"
+                  },
+                  "scope": {
+                    "type": "string",
+                    "enum": [
+                      "url",
+                      "origin"
+                    ]
+                  },
+                  "metrics": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "$ref": "#/properties/scores/properties/performance"
+                    }
+                  },
+                  "core_web_vitals": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          "passed",
+                          "failed"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "available",
+                  "scope",
+                  "metrics",
+                  "core_web_vitals"
+                ],
+                "additionalProperties": false
+              },
+              "origin": {
+                "$ref": "#/properties/field_data/properties/url"
+              }
+            },
+            "required": [
+              "available",
+              "url",
+              "origin"
+            ],
+            "additionalProperties": false
+          },
+          "opportunities": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "score": {
+                  "$ref": "#/properties/scores/properties/performance"
+                },
+                "estimated_savings_ms": {
+                  "$ref": "#/properties/scores/properties/performance"
+                },
+                "estimated_savings_bytes": {
+                  "$ref": "#/properties/scores/properties/performance"
+                },
+                "metric_savings": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "additionalProperties": {
+                        "$ref": "#/properties/scores/properties/performance"
+                      }
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "score",
+                "estimated_savings_ms",
+                "estimated_savings_bytes",
+                "metric_savings"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "diagnostics": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "numeric_value": {
+                  "$ref": "#/properties/scores/properties/performance"
+                },
+                "numeric_unit": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "numeric_value",
+                "numeric_unit"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "measurement_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "lighthouse_version": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "const": "success"
+          },
+          "report_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "url": {
+            "type": "string"
+          },
+          "url_key": {
+            "type": "string"
+          },
+          "strategy": {
+            "type": "string",
+            "enum": [
+              "mobile",
+              "desktop"
+            ]
+          },
+          "source": {
+            "type": "string",
+            "const": "google_pagespeed_insights"
+          },
+          "analyzed_at": {
+            "type": "string"
+          },
+          "expires_at": {
+            "type": "string"
+          },
+          "cached": {
+            "type": "boolean"
+          },
+          "resource_uri": {
+            "type": "string"
+          },
+          "delivery": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "new_measurement"
+                  },
+                  "new_measurement": {
+                    "type": "boolean",
+                    "const": true
+                  }
+                },
+                "required": [
+                  "kind",
+                  "new_measurement"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "cache_hit",
+                      "deduplicated",
+                      "stored_report"
+                    ]
+                  },
+                  "new_measurement": {
+                    "type": "boolean",
+                    "const": false
+                  }
+                },
+                "required": [
+                  "kind",
+                  "new_measurement"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        },
+        "required": [
+          "scores",
+          "lab_data",
+          "field_data",
+          "opportunities",
+          "diagnostics",
+          "lighthouse_version",
+          "status",
+          "report_id",
+          "url",
+          "url_key",
+          "strategy",
+          "source",
+          "analyzed_at",
+          "expires_at",
+          "cached",
+          "resource_uri",
+          "delivery"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "check_ard",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Required absolute URL with scheme, e.g. https://example.com or https://example.com/docs?q=ai#intro. Use a public HTTP(S) origin; page URLs are accepted but only new URL(url).origin is checked (scheme, hostname, port). Path, query, fragment and input credentials are discarded; no scheme is added to bare domains. The URL schema accepts other schemes, but fetching supports HTTP(S) only and blocks private/reserved IP ranges and hosts resolving to them."
+          }
+        },
+        "required": [
+          "url"
+        ]
+      }
+    },
+    {
+      "name": "check_llms_txt",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Required absolute URL with scheme, e.g. https://example.com or https://example.com/docs?q=ai#intro. Use a public HTTP(S) origin; page URLs are accepted but only new URL(url).origin is checked (scheme, hostname, port). Path, query, fragment and input credentials are discarded; no scheme is added to bare domains. The URL schema accepts other schemes, but fetching supports HTTP(S) only and blocks private/reserved IP ranges and hosts resolving to them."
+          }
+        },
+        "required": [
+          "url"
+        ]
+      }
+    },
+    {
+      "name": "check_ai_readiness",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Required absolute URL with scheme, e.g. https://example.com or https://example.com/docs?q=ai#intro. Use a public HTTP(S) origin; page URLs are accepted but only new URL(url).origin is checked (scheme, hostname, port). Path, query, fragment and input credentials are discarded; no scheme is added to bare domains. The URL schema accepts other schemes, but fetching supports HTTP(S) only and blocks private/reserved IP ranges and hosts resolving to them."
+          }
+        },
+        "required": [
+          "url"
+        ]
+      }
+    }
+  ],
+  "session": [
+    {
+      "name": "check_ard",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Required absolute URL with scheme, e.g. https://example.com or https://example.com/docs?q=ai#intro. Use a public HTTP(S) origin; page URLs are accepted but only new URL(url).origin is checked (scheme, hostname, port). Path, query, fragment and input credentials are discarded; no scheme is added to bare domains. The URL schema accepts other schemes, but fetching supports HTTP(S) only and blocks private/reserved IP ranges and hosts resolving to them."
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "check_llms_txt",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Required absolute URL with scheme, e.g. https://example.com or https://example.com/docs?q=ai#intro. Use a public HTTP(S) origin; page URLs are accepted but only new URL(url).origin is checked (scheme, hostname, port). Path, query, fragment and input credentials are discarded; no scheme is added to bare domains. The URL schema accepts other schemes, but fetching supports HTTP(S) only and blocks private/reserved IP ranges and hosts resolving to them."
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "check_ai_readiness",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "Required absolute URL with scheme, e.g. https://example.com or https://example.com/docs?q=ai#intro. Use a public HTTP(S) origin; page URLs are accepted but only new URL(url).origin is checked (scheme, hostname, port). Path, query, fragment and input credentials are discarded; no scheme is added to bare domains. The URL schema accepts other schemes, but fetching supports HTTP(S) only and blocks private/reserved IP ranges and hosts resolving to them."
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    },
+    {
+      "name": "check_website_performance",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "Public HTTP or HTTPS website URL"
+          },
+          "strategy": {
+            "type": "string",
+            "enum": [
+              "mobile",
+              "desktop"
+            ],
+            "default": "mobile"
+          },
+          "force_refresh": {
+            "type": "boolean",
+            "default": false,
+            "description": "Request a fresh analysis instead of using a cached result, subject to permissions and rate limits"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "scores": {
+            "type": "object",
+            "properties": {
+              "performance": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "accessibility": {
+                "$ref": "#/properties/scores/properties/performance"
+              },
+              "best_practices": {
+                "$ref": "#/properties/scores/properties/performance"
+              },
+              "seo": {
+                "$ref": "#/properties/scores/properties/performance"
+              }
+            },
+            "required": [
+              "performance",
+              "accessibility",
+              "best_practices",
+              "seo"
+            ],
+            "additionalProperties": false
+          },
+          "lab_data": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/properties/scores/properties/performance"
+            }
+          },
+          "field_data": {
+            "type": "object",
+            "properties": {
+              "available": {
+                "type": "boolean"
+              },
+              "url": {
+                "type": "object",
+                "properties": {
+                  "available": {
+                    "type": "boolean"
+                  },
+                  "scope": {
+                    "type": "string",
+                    "enum": [
+                      "url",
+                      "origin"
+                    ]
+                  },
+                  "metrics": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "$ref": "#/properties/scores/properties/performance"
+                    }
+                  },
+                  "core_web_vitals": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "enum": [
+                          "passed",
+                          "failed"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "available",
+                  "scope",
+                  "metrics",
+                  "core_web_vitals"
+                ],
+                "additionalProperties": false
+              },
+              "origin": {
+                "$ref": "#/properties/field_data/properties/url"
+              }
+            },
+            "required": [
+              "available",
+              "url",
+              "origin"
+            ],
+            "additionalProperties": false
+          },
+          "opportunities": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "score": {
+                  "$ref": "#/properties/scores/properties/performance"
+                },
+                "estimated_savings_ms": {
+                  "$ref": "#/properties/scores/properties/performance"
+                },
+                "estimated_savings_bytes": {
+                  "$ref": "#/properties/scores/properties/performance"
+                },
+                "metric_savings": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "additionalProperties": {
+                        "$ref": "#/properties/scores/properties/performance"
+                      }
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "score",
+                "estimated_savings_ms",
+                "estimated_savings_bytes",
+                "metric_savings"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "diagnostics": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "numeric_value": {
+                  "$ref": "#/properties/scores/properties/performance"
+                },
+                "numeric_unit": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "numeric_value",
+                "numeric_unit"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "measurement_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "lighthouse_version": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "const": "success"
+          },
+          "report_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "url": {
+            "type": "string"
+          },
+          "url_key": {
+            "type": "string"
+          },
+          "strategy": {
+            "type": "string",
+            "enum": [
+              "mobile",
+              "desktop"
+            ]
+          },
+          "source": {
+            "type": "string",
+            "const": "google_pagespeed_insights"
+          },
+          "analyzed_at": {
+            "type": "string"
+          },
+          "expires_at": {
+            "type": "string"
+          },
+          "cached": {
+            "type": "boolean"
+          },
+          "resource_uri": {
+            "type": "string"
+          },
+          "delivery": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "new_measurement"
+                  },
+                  "new_measurement": {
+                    "type": "boolean",
+                    "const": true
+                  }
+                },
+                "required": [
+                  "kind",
+                  "new_measurement"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "cache_hit",
+                      "deduplicated",
+                      "stored_report"
+                    ]
+                  },
+                  "new_measurement": {
+                    "type": "boolean",
+                    "const": false
+                  }
+                },
+                "required": [
+                  "kind",
+                  "new_measurement"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        },
+        "required": [
+          "scores",
+          "lab_data",
+          "field_data",
+          "opportunities",
+          "diagnostics",
+          "lighthouse_version",
+          "status",
+          "report_id",
+          "url",
+          "url_key",
+          "strategy",
+          "source",
+          "analyzed_at",
+          "expires_at",
+          "cached",
+          "resource_uri",
+          "delivery"
+        ],
+        "additionalProperties": false,
+        "$schema": "http://json-schema.org/draft-07/schema#"
+      }
+    }
+  ],
+  "prompts": [
+    {
+      "name": "website_performance_audit",
+      "description": "Perform a structured website performance audit using Google PageSpeed Insights, Lighthouse metrics and available historical performance reports. Generate a prioritized, actionable optimization plan.",
+      "arguments": [
+        {
+          "name": "url",
+          "required": true
+        },
+        {
+          "name": "strategy",
+          "required": false
+        },
+        {
+          "name": "include_history",
+          "required": false
+        },
+        {
+          "name": "language",
+          "required": false
+        }
+      ]
+    }
+  ],
+  "templates": [
+    {
+      "name": "pagespeed_reports",
+      "uriTemplate": "pagespeed://reports/{report_id}",
+      "description": "Owner-scoped stored reports; no Google request. url_key is SHA-256 of normalized URL, returned by tool; history capped at 20.",
+      "mimeType": "application/json"
+    },
+    {
+      "name": "pagespeed_latest",
+      "uriTemplate": "pagespeed://latest/{url_key}/{strategy}",
+      "description": "Owner-scoped stored latest; no Google request. url_key is SHA-256 of normalized URL, returned by tool; history capped at 20.",
+      "mimeType": "application/json"
+    },
+    {
+      "name": "pagespeed_history",
+      "uriTemplate": "pagespeed://history/{url_key}/{strategy}",
+      "description": "Owner-scoped stored history; no Google request. url_key is SHA-256 of normalized URL, returned by tool; history capped at 20.",
+      "mimeType": "application/json"
+    }
+  ]
+}

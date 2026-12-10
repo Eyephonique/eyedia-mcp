@@ -1,0 +1,12 @@
+{
+  "status": "matched",
+  "package_files": {
+    "app/package-lock.json": "e7f10c2705c4af47e2f9dd8a2dc2588e989fb349b941e9e07fb84b00898a8806",
+    "app/package.json": "9f81202c42e15a7c6678fd979da56aef38c4cf622207adbc8f073bda52fee8da"
+  },
+  "expected": {
+    "app/package.json": "9f81202c42e15a7c6678fd979da56aef38c4cf622207adbc8f073bda52fee8da",
+    "app/package-lock.json": "e7f10c2705c4af47e2f9dd8a2dc2588e989fb349b941e9e07fb84b00898a8806"
+  },
+  "dist_files": 20
+}

@@ -1,0 +1,86 @@
+{
+  "updated": [
+    {
+      "package": "bsdutils",
+      "before": "1:2.38.1-5+deb12u3",
+      "after": "1:2.38.1-5+deb12u4"
+    },
+    {
+      "package": "libblkid1",
+      "before": "2.38.1-5+deb12u3",
+      "after": "2.38.1-5+deb12u4"
+    },
+    {
+      "package": "libc-bin",
+      "before": "2.36-9+deb12u14",
+      "after": "2.36-9+deb12u15"
+    },
+    {
+      "package": "libc6",
+      "before": "2.36-9+deb12u14",
+      "after": "2.36-9+deb12u15"
+    },
+    {
+      "package": "libmount1",
+      "before": "2.38.1-5+deb12u3",
+      "after": "2.38.1-5+deb12u4"
+    },
+    {
+      "package": "libpam-modules",
+      "before": "1.5.2-6+deb12u2",
+      "after": "1.5.2-6+deb12u3"
+    },
+    {
+      "package": "libpam-modules-bin",
+      "before": "1.5.2-6+deb12u2",
+      "after": "1.5.2-6+deb12u3"
+    },
+    {
+      "package": "libpam-runtime",
+      "before": "1.5.2-6+deb12u2",
+      "after": "1.5.2-6+deb12u3"
+    },
+    {
+      "package": "libpam0g",
+      "before": "1.5.2-6+deb12u2",
+      "after": "1.5.2-6+deb12u3"
+    },
+    {
+      "package": "libsmartcols1",
+      "before": "2.38.1-5+deb12u3",
+      "after": "2.38.1-5+deb12u4"
+    },
+    {
+      "package": "libuuid1",
+      "before": "2.38.1-5+deb12u3",
+      "after": "2.38.1-5+deb12u4"
+    },
+    {
+      "package": "libzstd1",
+      "before": "1.5.4+dfsg2-5",
+      "after": "1.5.4+dfsg2-5+deb12u1"
+    },
+    {
+      "package": "mount",
+      "before": "2.38.1-5+deb12u3",
+      "after": "2.38.1-5+deb12u4"
+    },
+    {
+      "package": "util-linux",
+      "before": "2.38.1-5+deb12u3",
+      "after": "2.38.1-5+deb12u4"
+    },
+    {
+      "package": "util-linux-extra",
+      "before": "2.38.1-5+deb12u3",
+      "after": "2.38.1-5+deb12u4"
+    },
+    {
+      "package": "zlib1g",
+      "before": "1:1.2.13.dfsg-1",
+      "after": "1:1.2.13.dfsg-1+deb12u1"
+    }
+  ],
+  "removed": [],
+  "added": []
+}

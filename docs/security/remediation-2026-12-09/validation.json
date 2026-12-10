@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-09",
+  "tested_platform": "linux/amd64",
+  "local_regression": {
+    "passed": 192,
+    "total": 192,
+    "files": 12,
+    "duration_seconds": 2.36,
+    "sandbox": "outside; local HTTP listeners required"
+  },
+  "initial_sandbox_regression": {
+    "passed": 191,
+    "failed": 1,
+    "failure": "HTTP child exit code under sandbox restrictions; unchanged test passed outside sandbox"
+  },
+  "linux_builder_regression": {
+    "node": "24.24.0",
+    "passed": 192,
+    "total": 192,
+    "files": 12,
+    "duration_seconds": 2.04,
+    "external_network": "none"
+  },
+  "typecheck": "passed",
+  "typescript_build": "passed",
+  "docker_build": "passed; see docker-build.log",
+  "container_smoke": "passed; see container-smoke.json",
+  "runtime_inventory": "passed; see runtime-inventory.json",
+  "git_diff_check": "passed",
+  "application_source_changes": false,
+  "original_report_sha256": "ea6306bf2f378c8a6aab7aa7a3129e302263fd98247a78a9bab03fd2fd6c055d",
+  "package_json_sha256": "9f81202c42e15a7c6678fd979da56aef38c4cf622207adbc8f073bda52fee8da",
+  "package_lock_sha256": "e7f10c2705c4af47e2f9dd8a2dc2588e989fb349b941e9e07fb84b00898a8806",
+  "application_package_tree_comparison": "exact match of 102 /app/node_modules name/version/path manifest tuples between before and after Trivy inventories; includes an embedded benchmark manifest, while filesystem package inventory has 101 installed packages"
+}

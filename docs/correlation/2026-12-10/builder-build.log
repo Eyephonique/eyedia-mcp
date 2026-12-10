@@ -1,0 +1,50 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 4.19kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/node:24.24.0-bookworm-slim@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8
+#2 DONE 0.1s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 336B done
+#3 DONE 0.0s
+
+#4 [base 1/2] FROM docker.io/library/node:24.24.0-bookworm-slim@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8
+#4 resolve docker.io/library/node:24.24.0-bookworm-slim@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8 0.0s done
+#4 DONE 0.1s
+
+#5 [internal] load build context
+#5 transferring context: 1.85kB done
+#5 DONE 0.0s
+
+#6 [base 2/2] WORKDIR /app
+#6 CACHED
+
+#7 [builder 1/5] COPY package.json package-lock.json ./
+#7 CACHED
+
+#8 [builder 2/5] RUN sha256sum package-lock.json > /tmp/lock.sha256     && npm ci --include=dev --ignore-scripts --no-audit --no-fund     && sha256sum --check /tmp/lock.sha256
+#8 CACHED
+
+#9 [builder 3/5] COPY tsconfig.json tsconfig.build.json ./
+#9 CACHED
+
+#10 [builder 4/5] COPY src/ ./src/
+#10 CACHED
+
+#11 [builder 5/5] RUN ./node_modules/.bin/tsc --project tsconfig.build.json     && test -s dist/index.js     && node --check dist/index.js     && node --input-type=module -e 'import { createServer } from "./dist/server.js"; import { DatabaseSync } from "node:sqlite"; const db = new DatabaseSync(":memory:"); db.close(); await createServer().close(); process.exit(0)'
+#11 CACHED
+
+#12 exporting to image
+#12 exporting layers
+#12 exporting layers 0.3s done
+#12 exporting manifest sha256:e16a91fee8b59f70b94522fcc31d2e0ae8baf4051c3389840c1b0b645ffb2e03 0.0s done
+#12 exporting config sha256:f8724fbc95561cc5002bf5a1002323c6dfe02c6d216c7eab66c085c6013c0612 0.0s done
+#12 exporting attestation manifest sha256:3c20d6686ee705222b3fc3639a92c9cb198739620254ae458ba1e48fe6859020 0.0s done
+#12 exporting manifest list sha256:cf8933752880adfa75d1e354cd91e0709d973906daa5831ba393053249d535d0 0.0s done
+#12 naming to docker.io/library/eyedia-mcp:correlation-builder-20261210 0.0s done
+#12 unpacking to docker.io/library/eyedia-mcp:correlation-builder-20261210
+#12 unpacking to docker.io/library/eyedia-mcp:correlation-builder-20261210 0.1s done
+#12 DONE 0.6s

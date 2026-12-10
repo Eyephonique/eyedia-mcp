@@ -1,0 +1,50 @@
+{
+  "before": {
+    "report_sha256": "88aaae41c3a2b32784b7847c6abac861ad469e3538449099dce40c65f9bd266c",
+    "findings": 204,
+    "unique_cves": 114,
+    "severity": {
+      "LOW": 89,
+      "MEDIUM": 90,
+      "HIGH": 8,
+      "UNKNOWN": 16,
+      "CRITICAL": 1
+    },
+    "origin": {
+      "operating-system": 204
+    },
+    "with_fix": 0,
+    "without_fix": 204,
+    "trivy": {
+      "Version": "0.77.0"
+    },
+    "os": {
+      "Family": "debian",
+      "Name": "12.15"
+    }
+  },
+  "after": {
+    "report_sha256": "f010fc8b467fca8cfc2803d2279ce7a6f29d7083e63fd95b7c8ad5633636af09",
+    "findings": 204,
+    "unique_cves": 114,
+    "severity": {
+      "LOW": 89,
+      "MEDIUM": 90,
+      "HIGH": 8,
+      "UNKNOWN": 16,
+      "CRITICAL": 1
+    },
+    "origin": {
+      "operating-system": 204
+    },
+    "with_fix": 0,
+    "without_fix": 204,
+    "trivy": {
+      "Version": "0.77.0"
+    },
+    "os": {
+      "Family": "debian",
+      "Name": "12.15"
+    }
+  }
+}

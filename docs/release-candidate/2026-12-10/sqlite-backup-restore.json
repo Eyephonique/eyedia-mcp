@@ -1,0 +1,52 @@
+{
+  "status": "passed",
+  "image": "eyedia-mcp:rc-20261210",
+  "results": [
+    {
+      "fixture": "synthetic",
+      "report_id": "56cc8695-706b-40e1-9f44-0eb7041d6caf"
+    },
+    {
+      "online_backup": {
+        "method": "node:sqlite backup() online backup",
+        "integrity": "ok",
+        "reports": 1,
+        "backup_mode": "600",
+        "app_running": true
+      }
+    },
+    {
+      "source_shutdown_exit": 0
+    },
+    {
+      "restore": {
+        "integrity": "ok",
+        "report_id": "56cc8695-706b-40e1-9f44-0eb7041d6caf",
+        "owner_isolation": "passed",
+        "quotas": "passed",
+        "uid": 1000,
+        "mode": "600"
+      },
+      "separate_volume": true
+    },
+    {
+      "restored_app": "healthy",
+      "report_id": "56cc8695-706b-40e1-9f44-0eb7041d6caf",
+      "shutdown_exit": 0,
+      "checks": [
+        "health",
+        "initialize",
+        "tools",
+        "resources",
+        "templates",
+        "prompt",
+        "cached-report",
+        "owner-isolation",
+        "ssrf",
+        "a2a",
+        "request-limits",
+        "persisted-report-and-quotas"
+      ]
+    }
+  ]
+}

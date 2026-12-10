@@ -1,0 +1,11 @@
+[
+    {
+        "CreatedAt": "2026-12-09T21:58:05Z",
+        "Driver": "local",
+        "Labels": null,
+        "Mountpoint": "/var/lib/docker/volumes/eyedia-trivy-frozen-20261209/_data",
+        "Name": "eyedia-trivy-frozen-20261209",
+        "Options": null,
+        "Scope": "local"
+    }
+]

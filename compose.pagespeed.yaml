@@ -1,0 +1,28 @@
+# Review before deploying. Single application replica; existing Caddy remains external.
+services:
+  eyedia-mcp:
+    build: .
+    restart: unless-stopped
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m,mode=1777
+    stop_grace_period: 30s
+    env_file: .env
+    environment:
+      MODE: http
+      PORT: "3000"
+      PAGESPEED_STORE_PATH: /app/data/pagespeed.sqlite
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - pagespeed-data:/app/data
+    deploy:
+      replicas: 1
+volumes:
+  pagespeed-data:
+    external: true
+    name: eyedia-pagespeed-data

@@ -1,0 +1,274 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 4.19kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/node:24.24.0-bookworm-slim@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
+#3 DONE 0.0s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 336B done
+#4 DONE 0.0s
+
+#5 [runtime-os 1/3] FROM docker.io/library/debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e
+#5 resolve docker.io/library/debian:bookworm-slim@sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e 0.0s done
+#5 DONE 0.0s
+
+#6 [base 1/2] FROM docker.io/library/node:24.24.0-bookworm-slim@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8
+#6 resolve docker.io/library/node:24.24.0-bookworm-slim@sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8 0.0s done
+#6 DONE 0.0s
+
+#7 [base 2/2] WORKDIR /app
+#7 CACHED
+
+#8 [bootstrap-certificates 1/1] RUN node --input-type=module -e 'import { rootCertificates } from "node:tls"; import { writeFileSync } from "node:fs"; writeFileSync("/tmp/ca-certificates.crt", rootCertificates.join("\n") + "\n")'
+#8 CACHED
+
+#9 [runtime-os 2/3] COPY --from=bootstrap-certificates /tmp/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
+#9 CACHED
+
+#10 [internal] load build context
+#10 transferring context: 2.08kB done
+#10 DONE 0.0s
+
+#11 [runtime-os 3/3] RUN rm /etc/apt/sources.list.d/debian.sources     && printf '%s\n'       'deb [check-valid-until=no] https://snapshot.debian.org/archive/debian/20261209T200000Z bookworm main'       'deb [check-valid-until=no] https://snapshot.debian.org/archive/debian/20261209T200000Z bookworm-updates main'       'deb [check-valid-until=no] https://snapshot.debian.org/archive/debian-security/20261209T200000Z bookworm-security main'       > /etc/apt/sources.list     && apt-get -o APT::Update::Error-Mode=any update     && DEBIAN_FRONTEND=noninteractive apt-get upgrade -y --no-install-recommends     && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends libstdc++6 libgcc-s1     && rm -rf /var/lib/apt/lists/*     && groupadd --gid 1000 node     && useradd --uid 1000 --gid node --shell /usr/sbin/nologin --create-home node
+#11 0.569 Get:1 https://snapshot.debian.org/archive/debian/20261209T200000Z bookworm InRelease [151 kB]
+#11 0.732 Get:2 https://snapshot.debian.org/archive/debian/20261209T200000Z bookworm-updates InRelease [55.4 kB]
+#11 0.817 Get:3 https://snapshot.debian.org/archive/debian-security/20261209T200000Z bookworm-security InRelease [34.8 kB]
+#11 0.949 Get:4 https://snapshot.debian.org/archive/debian/20261209T200000Z bookworm/main amd64 Packages [8790 kB]
+#11 3.704 Get:5 https://snapshot.debian.org/archive/debian/20261209T200000Z bookworm-updates/main amd64 Packages [6924 B]
+#11 3.751 Get:6 https://snapshot.debian.org/archive/debian-security/20261209T200000Z bookworm-security/main amd64 Packages [391 kB]
+#11 4.513 Fetched 9429 kB in 4s (2191 kB/s)
+#11 4.513 Reading package lists...
+#11 5.127 Reading package lists...
+#11 5.702 Building dependency tree...
+#11 5.836 Reading state information...
+#11 5.867 Calculating upgrade...
+#11 6.079 The following packages will be upgraded:
+#11 6.079   bsdutils libblkid1 libc-bin libc6 libmount1 libpam-modules
+#11 6.080   libpam-modules-bin libpam-runtime libpam0g libsmartcols1 libuuid1 libzstd1
+#11 6.081   mount util-linux util-linux-extra zlib1g
+#11 6.440 16 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
+#11 6.440 Need to get 6335 kB of archives.
+#11 6.440 After this operation, 21.5 kB of additional disk space will be used.
+#11 6.440 Get:1 https://snapshot.debian.org/archive/debian-security/20261209T200000Z bookworm-security/main amd64 bsdutils amd64 1:2.38.1-5+deb12u4 [94.8 kB]
+#11 6.548 Get:2 https://snapshot.debian.org/archive/debian-security/20261209T200000Z bookworm-security/main amd64 libc6 amd64 2.36-9+deb12u15 [2757 kB]
+#11 8.114 Get:3 https://snapshot.debian.org/archive/debian-security/20261209T200000Z bookworm-security/main amd64 libsmartcols1 amd64 2.38.1-5+deb12u4 [107 kB]
+#11 8.140 Get:4 https://snapshot.debian.org/archive/debian-security/20261209T200000Z bookworm-security/main amd64 util-linux-extra amd64 2.38.1-5+deb12u4 [111 kB]
+#11 8.168 Get:5 https://snapshot.debian.org/archive/debian-security/20261209T200000Z bookworm-security/main amd64 util-linux amd64 2.38.1-5+deb12u4 [1177 kB]
+#11 8.595 Get:6 https://snapshot.debian.org/archive/debian-security/20261209T200000Z bookworm-security/main amd64 libc-bin amd64 2.36-9+deb12u15 [610 kB]
+#11 8.777 Get:7 https://snapshot.debian.org/archive/debian-security/20261209T200000Z bookworm-security/main amd64 libpam0g amd64 1.5.2-6+deb12u3 [92.4 kB]
+#11 8.799 Get:8 https://snapshot.debian.org/archive/debian-security/20261209T200000Z bookworm-security/main amd64 libpam-modules-bin amd64 1.5.2-6+deb12u3 [76.0 kB]
+#11 8.815 Get:9 https://snapshot.debian.org/archive/debian-security/20261209T200000Z bookworm-security/main amd64 libpam-modules amd64 1.5.2-6+deb12u3 [293 kB]
+#11 8.939 Get:10 https://snapshot.debian.org/archive/debian-security/20261209T200000Z bookworm-security/main amd64 mount amd64 2.38.1-5+deb12u4 [135 kB]
+#11 8.970 Get:11 https://snapshot.debian.org/archive/debian-security/20261209T200000Z bookworm-security/main amd64 libpam-runtime all 1.5.2-6+deb12u3 [161 kB]
+#11 9.025 Get:12 https://snapshot.debian.org/archive/debian-security/20261209T200000Z bookworm-security/main amd64 libblkid1 amd64 2.38.1-5+deb12u4 [148 kB]
+#11 9.068 Get:13 https://snapshot.debian.org/archive/debian-security/20261209T200000Z bookworm-security/main amd64 libmount1 amd64 2.38.1-5+deb12u4 [166 kB]
+#11 9.091 Get:14 https://snapshot.debian.org/archive/debian-security/20261209T200000Z bookworm-security/main amd64 libuuid1 amd64 2.38.1-5+deb12u4 [29.1 kB]
+#11 9.096 Get:15 https://snapshot.debian.org/archive/debian-security/20261209T200000Z bookworm-security/main amd64 libzstd1 amd64 1.5.4+dfsg2-5+deb12u1 [290 kB]
+#11 9.186 Get:16 https://snapshot.debian.org/archive/debian-security/20261209T200000Z bookworm-security/main amd64 zlib1g amd64 1:1.2.13.dfsg-1+deb12u1 [86.9 kB]
+#11 9.356 debconf: delaying package configuration, since apt-utils is not installed
+#11 9.376 Fetched 6335 kB in 3s (2025 kB/s)
+#11 9.394 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6096 files and directories currently installed.)
+#11 9.399 Preparing to unpack .../bsdutils_1%3a2.38.1-5+deb12u4_amd64.deb ...
+#11 9.406 Unpacking bsdutils (1:2.38.1-5+deb12u4) over (1:2.38.1-5+deb12u3) ...
+#11 9.456 Setting up bsdutils (1:2.38.1-5+deb12u4) ...
+#11 9.489 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6096 files and directories currently installed.)
+#11 9.492 Preparing to unpack .../libc6_2.36-9+deb12u15_amd64.deb ...
+#11 9.594 Unpacking libc6:amd64 (2.36-9+deb12u15) over (2.36-9+deb12u14) ...
+#11 10.10 Setting up libc6:amd64 (2.36-9+deb12u15) ...
+#11 11.23 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6096 files and directories currently installed.)
+#11 11.24 Preparing to unpack .../libsmartcols1_2.38.1-5+deb12u4_amd64.deb ...
+#11 11.25 Unpacking libsmartcols1:amd64 (2.38.1-5+deb12u4) over (2.38.1-5+deb12u3) ...
+#11 11.28 Setting up libsmartcols1:amd64 (2.38.1-5+deb12u4) ...
+#11 11.31 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6096 files and directories currently installed.)
+#11 11.31 Preparing to unpack .../util-linux-extra_2.38.1-5+deb12u4_amd64.deb ...
+#11 11.32 Unpacking util-linux-extra (2.38.1-5+deb12u4) over (2.38.1-5+deb12u3) ...
+#11 11.36 Setting up util-linux-extra (2.38.1-5+deb12u4) ...
+#11 11.40 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6096 files and directories currently installed.)
+#11 11.40 Preparing to unpack .../util-linux_2.38.1-5+deb12u4_amd64.deb ...
+#11 11.41 Unpacking util-linux (2.38.1-5+deb12u4) over (2.38.1-5+deb12u3) ...
+#11 11.65 Setting up util-linux (2.38.1-5+deb12u4) ...
+#11 11.67 update-alternatives: warning: forcing reinstallation of alternative /bin/more because link group pager is broken
+#11 11.67 update-alternatives: warning: skip creation of /usr/share/man/man1/pager.1.gz because associated file /usr/share/man/man1/more.1.gz (of link group pager) doesn't exist
+#11 11.80 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6096 files and directories currently installed.)
+#11 11.81 Preparing to unpack .../libc-bin_2.36-9+deb12u15_amd64.deb ...
+#11 11.81 Unpacking libc-bin (2.36-9+deb12u15) over (2.36-9+deb12u14) ...
+#11 11.91 Setting up libc-bin (2.36-9+deb12u15) ...
+#11 11.97 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6096 files and directories currently installed.)
+#11 11.97 Preparing to unpack .../libpam0g_1.5.2-6+deb12u3_amd64.deb ...
+#11 11.98 Unpacking libpam0g:amd64 (1.5.2-6+deb12u3) over (1.5.2-6+deb12u2) ...
+#11 12.01 Setting up libpam0g:amd64 (1.5.2-6+deb12u3) ...
+#11 12.10 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6096 files and directories currently installed.)
+#11 12.11 Preparing to unpack .../libpam-modules-bin_1.5.2-6+deb12u3_amd64.deb ...
+#11 12.12 Unpacking libpam-modules-bin (1.5.2-6+deb12u3) over (1.5.2-6+deb12u2) ...
+#11 12.16 Setting up libpam-modules-bin (1.5.2-6+deb12u3) ...
+#11 12.19 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6096 files and directories currently installed.)
+#11 12.19 Preparing to unpack .../libpam-modules_1.5.2-6+deb12u3_amd64.deb ...
+#11 12.28 Unpacking libpam-modules:amd64 (1.5.2-6+deb12u3) over (1.5.2-6+deb12u2) ...
+#11 12.37 Setting up libpam-modules:amd64 (1.5.2-6+deb12u3) ...
+#11 12.38 Installing new version of config file /etc/security/namespace.init ...
+#11 12.42 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6096 files and directories currently installed.)
+#11 12.42 Preparing to unpack .../mount_2.38.1-5+deb12u4_amd64.deb ...
+#11 12.43 Unpacking mount (2.38.1-5+deb12u4) over (2.38.1-5+deb12u3) ...
+#11 12.47 Preparing to unpack .../libpam-runtime_1.5.2-6+deb12u3_all.deb ...
+#11 12.48 Unpacking libpam-runtime (1.5.2-6+deb12u3) over (1.5.2-6+deb12u2) ...
+#11 12.55 Setting up libpam-runtime (1.5.2-6+deb12u3) ...
+#11 12.70 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6096 files and directories currently installed.)
+#11 12.71 Preparing to unpack .../libblkid1_2.38.1-5+deb12u4_amd64.deb ...
+#11 12.71 Unpacking libblkid1:amd64 (2.38.1-5+deb12u4) over (2.38.1-5+deb12u3) ...
+#11 12.75 Setting up libblkid1:amd64 (2.38.1-5+deb12u4) ...
+#11 12.78 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6096 files and directories currently installed.)
+#11 12.79 Preparing to unpack .../libmount1_2.38.1-5+deb12u4_amd64.deb ...
+#11 12.79 Unpacking libmount1:amd64 (2.38.1-5+deb12u4) over (2.38.1-5+deb12u3) ...
+#11 12.83 Setting up libmount1:amd64 (2.38.1-5+deb12u4) ...
+#11 12.85 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6096 files and directories currently installed.)
+#11 12.86 Preparing to unpack .../libuuid1_2.38.1-5+deb12u4_amd64.deb ...
+#11 12.87 Unpacking libuuid1:amd64 (2.38.1-5+deb12u4) over (2.38.1-5+deb12u3) ...
+#11 12.90 Setting up libuuid1:amd64 (2.38.1-5+deb12u4) ...
+#11 12.93 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6096 files and directories currently installed.)
+#11 12.94 Preparing to unpack .../libzstd1_1.5.4+dfsg2-5+deb12u1_amd64.deb ...
+#11 12.95 Unpacking libzstd1:amd64 (1.5.4+dfsg2-5+deb12u1) over (1.5.4+dfsg2-5) ...
+#11 13.02 Setting up libzstd1:amd64 (1.5.4+dfsg2-5+deb12u1) ...
+#11 13.05 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6096 files and directories currently installed.)
+#11 13.06 Preparing to unpack .../zlib1g_1%3a1.2.13.dfsg-1+deb12u1_amd64.deb ...
+#11 13.07 Unpacking zlib1g:amd64 (1:1.2.13.dfsg-1+deb12u1) over (1:1.2.13.dfsg-1) ...
+#11 13.10 Setting up zlib1g:amd64 (1:1.2.13.dfsg-1+deb12u1) ...
+#11 13.12 Setting up mount (2.38.1-5+deb12u4) ...
+#11 13.12 Processing triggers for libc-bin (2.36-9+deb12u15) ...
+#11 13.15 Reading package lists...
+#11 13.76 Building dependency tree...
+#11 13.92 Reading state information...
+#11 14.12 libstdc++6 is already the newest version (12.2.0-14+deb12u1).
+#11 14.12 libstdc++6 set to manually installed.
+#11 14.12 libgcc-s1 is already the newest version (12.2.0-14+deb12u1).
+#11 14.12 libgcc-s1 set to manually installed.
+#11 14.12 0 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
+#11 DONE 14.2s
+
+#12 [system-certificates 1/1] RUN apt-get -o APT::Update::Error-Mode=any update     && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends ca-certificates     && test -s /etc/ssl/certs/ca-certificates.crt
+#12 0.664 Get:1 https://snapshot.debian.org/archive/debian/20261209T200000Z bookworm InRelease [151 kB]
+#12 0.829 Get:2 https://snapshot.debian.org/archive/debian/20261209T200000Z bookworm-updates InRelease [55.4 kB]
+#12 0.913 Get:3 https://snapshot.debian.org/archive/debian-security/20261209T200000Z bookworm-security InRelease [34.8 kB]
+#12 1.058 Get:4 https://snapshot.debian.org/archive/debian/20261209T200000Z bookworm/main amd64 Packages [8790 kB]
+#12 4.393 Get:5 https://snapshot.debian.org/archive/debian/20261209T200000Z bookworm-updates/main amd64 Packages [6924 B]
+#12 4.471 Get:6 https://snapshot.debian.org/archive/debian-security/20261209T200000Z bookworm-security/main amd64 Packages [391 kB]
+#12 5.188 Fetched 9429 kB in 5s (1910 kB/s)
+#12 5.188 Reading package lists...
+#12 5.751 Reading package lists...
+#12 6.318 Building dependency tree...
+#12 6.457 Reading state information...
+#12 6.604 The following additional packages will be installed:
+#12 6.604   libssl3 openssl
+#12 6.631 The following NEW packages will be installed:
+#12 6.632   ca-certificates libssl3 openssl
+#12 6.902 0 upgraded, 3 newly installed, 0 to remove and 0 not upgraded.
+#12 6.902 Need to get 3643 kB of archives.
+#12 6.902 After this operation, 8955 kB of additional disk space will be used.
+#12 6.902 Get:1 https://snapshot.debian.org/archive/debian-security/20261209T200000Z bookworm-security/main amd64 libssl3 amd64 3.0.22-1~deb12u2 [2040 kB]
+#12 8.082 Get:2 https://snapshot.debian.org/archive/debian-security/20261209T200000Z bookworm-security/main amd64 openssl amd64 3.0.22-1~deb12u2 [1442 kB]
+#12 8.595 Get:3 https://snapshot.debian.org/archive/debian-security/20261209T200000Z bookworm-security/main amd64 ca-certificates all 20250419~deb12u2 [161 kB]
+#12 8.771 debconf: delaying package configuration, since apt-utils is not installed
+#12 8.808 Fetched 3643 kB in 2s (1822 kB/s)
+#12 8.836 Selecting previously unselected package libssl3:amd64.
+#12 8.836 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6096 files and directories currently installed.)
+#12 8.842 Preparing to unpack .../libssl3_3.0.22-1~deb12u2_amd64.deb ...
+#12 8.847 Unpacking libssl3:amd64 (3.0.22-1~deb12u2) ...
+#12 8.983 Selecting previously unselected package openssl.
+#12 8.984 Preparing to unpack .../openssl_3.0.22-1~deb12u2_amd64.deb ...
+#12 8.986 Unpacking openssl (3.0.22-1~deb12u2) ...
+#12 9.085 Selecting previously unselected package ca-certificates.
+#12 9.086 Preparing to unpack .../ca-certificates_20250419~deb12u2_all.deb ...
+#12 9.089 Unpacking ca-certificates (20250419~deb12u2) ...
+#12 9.137 Setting up libssl3:amd64 (3.0.22-1~deb12u2) ...
+#12 9.143 Setting up openssl (3.0.22-1~deb12u2) ...
+#12 9.152 Setting up ca-certificates (20250419~deb12u2) ...
+#12 9.798 Updating certificates in /etc/ssl/certs...
+#12 10.68 rehash: warning: skipping ca-certificates.crt,it does not contain exactly one certificate or CRL
+#12 10.69 148 added, 0 removed; done.
+#12 10.71 Processing triggers for libc-bin (2.36-9+deb12u15) ...
+#12 10.72 Processing triggers for ca-certificates (20250419~deb12u2) ...
+#12 10.73 Updating certificates in /etc/ssl/certs...
+#12 11.42 0 added, 0 removed; done.
+#12 11.42 Running hooks in /etc/ca-certificates/update.d...
+#12 11.42 done.
+#12 DONE 11.5s
+
+#7 [base 2/2] WORKDIR /app
+#7 CACHED
+
+#13 [builder 1/5] COPY package.json package-lock.json ./
+#13 CACHED
+
+#14 [production-dependencies 2/2] RUN sha256sum package-lock.json > /tmp/lock.sha256     && npm ci --omit=dev --ignore-scripts --no-audit --no-fund     && sha256sum --check /tmp/lock.sha256
+#14 CACHED
+
+#15 [builder 4/5] COPY src/ ./src/
+#15 CACHED
+
+#16 [builder 2/5] RUN sha256sum package-lock.json > /tmp/lock.sha256     && npm ci --include=dev --ignore-scripts --no-audit --no-fund     && sha256sum --check /tmp/lock.sha256
+#16 CACHED
+
+#17 [builder 3/5] COPY tsconfig.json tsconfig.build.json ./
+#17 CACHED
+
+#18 [builder 5/5] RUN ./node_modules/.bin/tsc --project tsconfig.build.json     && test -s dist/index.js     && node --check dist/index.js     && node --input-type=module -e 'import { createServer } from "./dist/server.js"; import { DatabaseSync } from "node:sqlite"; const db = new DatabaseSync(":memory:"); db.close(); await createServer().close(); process.exit(0)'
+#18 CACHED
+
+#19 [runtime  1/11] COPY --from=system-certificates /etc/ssl/certs/ /etc/ssl/certs/
+#19 DONE 0.1s
+
+#20 [runtime  2/11] COPY --from=system-certificates /usr/share/ca-certificates/ /usr/share/ca-certificates/
+#20 DONE 0.0s
+
+#21 [runtime  3/11] COPY --from=system-certificates /etc/ca-certificates.conf /etc/ca-certificates.conf
+#21 DONE 0.0s
+
+#22 [runtime  4/11] COPY --from=base /usr/local/bin/node /usr/local/bin/node
+#22 DONE 0.2s
+
+#23 [runtime  5/11] RUN node --version && ldd /usr/local/bin/node     && ! ldd /usr/local/bin/node | grep 'not found'     && node --input-type=module -e 'import { DatabaseSync } from "node:sqlite"; new DatabaseSync(":memory:").close()'
+#23 0.165 v24.24.0
+#23 0.174 	linux-vdso.so.1 (0x00007f1f1d6dc000)
+#23 0.174 	libdl.so.2 => /lib/x86_64-linux-gnu/libdl.so.2 (0x00007f1f1d6cf000)
+#23 0.174 	libstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007f1f1d4b5000)
+#23 0.174 	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f1f1d3d5000)
+#23 0.174 	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007f1f1d3b5000)
+#23 0.174 	libpthread.so.0 => /lib/x86_64-linux-gnu/libpthread.so.0 (0x00007f1f1d3b0000)
+#23 0.174 	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f1f1d1cd000)
+#23 0.174 	/lib64/ld-linux-x86-64.so.2 (0x00007f1f1d6de000)
+#23 DONE 0.2s
+
+#24 [runtime  6/11] WORKDIR /app
+#24 DONE 0.0s
+
+#25 [runtime  7/11] COPY --chmod=0644 package.json package-lock.json ./
+#25 DONE 0.0s
+
+#26 [runtime  8/11] COPY --from=production-dependencies /app/node_modules ./node_modules
+#26 DONE 0.9s
+
+#27 [runtime  9/11] COPY --from=builder /app/dist ./dist
+#27 DONE 0.1s
+
+#28 [runtime 10/11] COPY --chmod=0644 docker/healthcheck.mjs ./healthcheck.mjs
+#28 DONE 0.0s
+
+#29 [runtime 11/11] RUN mkdir -p /app/data && chown node:node /app/data && chmod 0700 /app/data
+#29 DONE 0.2s
+
+#30 exporting to image
+#30 exporting layers
+#30 exporting layers 4.9s done
+#30 exporting manifest sha256:a76f53c156f9182366f463d54300cb9e624636e753d0e446bcc3b4a8992fc9b1 done
+#30 exporting config sha256:aed81419882e30d6c18972c5802fbfa5043e107f0a0fef8b4cf5b9dd4766ef2c done
+#30 exporting attestation manifest sha256:27db904427b77c9758683086c8d0f9a859f69b510f4aa6193df6794d45071cbf 0.0s done
+#30 exporting manifest list sha256:b3e4ba0d5bdd7514535ba36d46efe5c65235430302593d2fc631e06d298e6336 done
+#30 naming to docker.io/library/eyedia-mcp:vulnerability-remediated-20261209 done
+#30 unpacking to docker.io/library/eyedia-mcp:vulnerability-remediated-20261209
+#30 unpacking to docker.io/library/eyedia-mcp:vulnerability-remediated-20261209 1.7s done
+#30 DONE 6.7s

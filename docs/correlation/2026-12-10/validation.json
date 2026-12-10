@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-10",
+  "baseline_tests": 192,
+  "current_tests": 229,
+  "new_tests": 37,
+  "local_node": "v24.15.0",
+  "runtime_node": "v24.24.0",
+  "sdk": "1.32.2",
+  "protocol": "2025-11-25",
+  "service_version": "1.2.1",
+  "local_regression": "passed; 229/229 in 16 files",
+  "linux_regression": "passed; 229/229 in 16 files; network none",
+  "typecheck": "passed",
+  "build": "passed",
+  "docker_build": "passed",
+  "container_smoke": "passed",
+  "container_correlation": "passed",
+  "runtime_inventory": "passed; 101 production packages; 88 OS packages; 148 system CAs",
+  "unchanged_baseline_files": {
+    "Dockerfile": true,
+    "package.json": true,
+    "package-lock.json": true
+  },
+  "unchanged_os_and_application_package_inventory": true,
+  "unchanged_native_runtime_versions": true,
+  "security": {
+    "scanner": "0.77.0",
+    "findings_before": 204,
+    "findings_after": 204,
+    "severity": {
+      "LOW": 89,
+      "MEDIUM": 90,
+      "HIGH": 8,
+      "UNKNOWN": 16,
+      "CRITICAL": 1
+    },
+    "with_fix": 0,
+    "exact_finding_match": true,
+    "db_sha256": "3690d8660810e6b74ff5378ca3625a512e476049a41572f895065923a24c1d20"
+  },
+  "baseline_image_id": "sha256:b3e4ba0d5bdd7514535ba36d46efe5c65235430302593d2fc631e06d298e6336",
+  "image_id": "sha256:f71f09c0e2a7375641c50ebc2ccd533428be58f2e3037e570f0ffdddea94c8f2",
+  "tested_platform": "linux/amd64",
+  "gateway_integration": "simulated dedicated principal only; real joint gateway validation remains separate",
+  "external_provider_calls": 0
+}

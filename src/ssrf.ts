@@ -1,3 +1,4 @@
+import { withSpan } from "./trace.js";
 /**
  * EYEDIA — SSRF-safe HTTP client
  *
@@ -35,17 +36,22 @@ const PRIVATE_IPV4_RANGES: [string, number][] = [
   ["10.0.0.0",        8],  // RFC 1918
   ["100.64.0.0",     10],  // shared/CGN
   ["127.0.0.0",       8],  // loopback
+  ["168.63.129.16",   32], // Azure platform virtual address
   ["169.254.0.0",    16],  // link-local / cloud metadata (169.254.169.254)
   ["172.16.0.0",     12],  // RFC 1918
   ["192.168.0.0",    16],  // RFC 1918
   ["198.18.0.0",     15],  // benchmarking
+  ["224.0.0.0",       4],  // multicast
   ["240.0.0.0",       4],  // reserved
   ["255.255.255.255", 32], // broadcast
 ];
 
 export function isPrivateIp(ip: string): boolean {
   if (net.isIPv6(ip)) {
-    const lower = ip.toLowerCase();
+    const lower = new URL(`http://[${ip}]/`).hostname.slice(1, -1).toLowerCase();
+
+    // Unspecified, multicast and deprecated site-local addresses.
+    if (lower === "::" || lower.startsWith("ff") || /^fe[c-f]/.test(lower)) return true;
 
     // Loopback
     if (lower === "::1") return true;
@@ -90,6 +96,10 @@ interface ResolvedTarget {
 }
 
 async function resolveAndValidate(hostname: string): Promise<ResolvedTarget[]> {
+  return withSpan("website.dns", () => resolveAndValidateTarget(hostname));
+}
+async function resolveAndValidateTarget(hostname: string): Promise<ResolvedTarget[]> {
+  hostname = hostname.replace(/^\[|\]$/g, "");
   // Direct IP literal
   if (net.isIP(hostname) !== 0) {
     if (isPrivateIp(hostname)) throw new Error("Access to private IP ranges is not allowed");
@@ -147,13 +157,17 @@ function createPinnedAgent(
 
 export async function validateUrl(urlStr: string): Promise<void> {
   const parsed = new URL(urlStr);
+  if (parsed.username || parsed.password) throw new Error("URL credentials are not allowed");
   if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
     throw new Error("Only http/https URLs are allowed");
   }
   await resolveAndValidate(parsed.hostname);
 }
 
-export async function tryFetch(url: string): Promise<FetchResult> {
+export function tryFetch(url: string): Promise<FetchResult> {
+  return withSpan("website.fetch", () => fetchWebsite(url));
+}
+async function fetchWebsite(url: string): Promise<FetchResult> {
   let currentUrl: string;
   try {
     currentUrl = new URL(url).toString();
@@ -167,6 +181,8 @@ export async function tryFetch(url: string): Promise<FetchResult> {
     if (parsed.protocol !== "http:" && parsed.protocol !== "https:") {
       return { ok: false, status: 0, text: "Only http/https URLs are allowed" };
     }
+
+    if (parsed.username || parsed.password) return { ok: false, status: 0, text: "URL credentials are not allowed" };
 
     // Resolve DNS and validate — returns pinnable addresses
     let targets: ResolvedTarget[];

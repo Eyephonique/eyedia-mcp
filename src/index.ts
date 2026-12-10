@@ -7,7 +7,15 @@ import { dirname, join } from "path";
 import express, { Request, Response, NextFunction } from "express";
 import { createServer, getToolDefinitions } from "./server.js";
 import { mcpRequestLogger, setSessionClientInfo, deleteSession, touchSession } from "./monitoring.js";
+import { pageSpeedContext } from "./pagespeed/context.js";
+import { metricsDocumentation } from "./pagespeed/mcp.js";
+import { LATEST_PROTOCOL_VERSION, SUPPORTED_PROTOCOL_VERSIONS } from "@modelcontextprotocol/sdk/types.js";
 import { a2aHandler } from "./a2a.js";
+import { registerShutdown } from "./shutdown.js";
+import { closePageSpeedService } from "./pagespeed/service.js";
+import { currentTrace } from "./trace.js";
+import { gatewayVerifier, httpTraceMiddleware } from "./trace-http.js";
+import { traceTransport } from "./trace-transport.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const pkg = JSON.parse(readFileSync(join(__dirname, "..", "package.json"), "utf-8"));
@@ -21,6 +29,8 @@ declare global {
       eyediaAuthVerified?: boolean;
       /** SHA-256 hash prefix (12 chars) of the API key (valid or invalid) */
       eyediaApiKeyId?: string;
+      /** Full key digest used only for PageSpeed ownership; never emitted as a credential. */
+      eyediaOwnerId?: string;
       /** Auth outcome: "valid" | "invalid" | "rate_limited" | "missing" */
       eyediaAuthResult?: string;
     }
@@ -36,10 +46,15 @@ const isStdio =
 
 // ─── Stdio mode (Claude Desktop) ─────────────────────────────────────────────
 if (isStdio) {
-  const server = createServer();
+  const server = createServer({ owner: "local-stdio" });
   const transport = new StdioServerTransport();
-  await server.connect(transport);
+  await server.connect(traceTransport(transport, "stdio"));
   console.error("eyedia-mcp running (stdio)");
+  const shutdown = registerShutdown(async () => {
+    await server.close();
+    await closePageSpeedService();
+  });
+  process.stdin.once("end", shutdown);
 
 // ─── HTTP mode (public server) ───────────────────────────────────────────────
 } else {
@@ -105,10 +120,17 @@ if (isStdio) {
   // ─── Auth middleware ─────────────────────────────────────────────────────────
   // Public Discovery: initialize + tools/list are open (no API key needed).
   // Tool execution: with API key → 60 req/h, without → 3 req/min per IP.
-  const PUBLIC_METHODS = new Set(["initialize", "tools/list", "notifications/initialized"]);
+  const PUBLIC_METHODS = new Set(["initialize", "tools/list", "notifications/initialized", "resources/list", "resources/templates/list", "prompts/list", "prompts/get"]);
 
   function authMiddleware(req: Request, res: Response, next: NextFunction): void {
-    // No keys configured → dev mode, everything open
+    // Validate supplied keys even on discovery; report authorization is request-scoped.
+    const suppliedKey = req.headers.authorization?.startsWith("Bearer ") ? req.headers.authorization.slice(7).trim() : undefined;
+    if (suppliedKey && API_KEYS.has(suppliedKey)) {
+      req.eyediaAuthVerified = true;
+      req.eyediaOwnerId = createHash("sha256").update(suppliedKey).digest("hex");
+      req.eyediaApiKeyId = req.eyediaOwnerId.slice(0, 12);
+    }
+    // No keys configured → dev mode, existing tools remain open; PageSpeed requires a verified key.
     if (API_KEYS.size === 0) {
       next();
       return;
@@ -167,7 +189,8 @@ if (isStdio) {
   }
 
   // ─── Express setup ───────────────────────────────────────────────────────────
-  app.use(express.json());
+  app.use(httpTraceMiddleware(gatewayVerifier(API_KEYS, process.env.TRACE_GATEWAY_KEY_SHA256)));
+  app.use(express.json({ limit: "100kb" }));
   app.use(mcpRequestLogger);
 
   app.get("/", (_req, res) => {
@@ -197,6 +220,10 @@ if (isStdio) {
         "- check_llms_txt: Fetches /llms.txt and returns its content",
         "- check_ai_readiness: Full audit with score and improvement suggestions",
         "",
+        "- check_website_performance: Google PageSpeed/Lighthouse analysis (configuration and verified Bearer key required); stores reports; sends public URLs to Google; cached 1h; default 2 fresh analyses/min/key",
+        "- Resources: pagespeed://metrics; owner-only pagespeed://reports/{report_id}, pagespeed://latest/{url_key}/{strategy}, pagespeed://history/{url_key}/{strategy}",
+        "- Prompt: website_performance_audit; url, strategy=mobile|desktop|both, include_history=true|false, language=de (string arguments)",
+        "",
         "## Auth",
         "",
         "Discovery (initialize, tools/list) is public. Tool execution without API key: 3 req/min.",
@@ -208,6 +235,10 @@ if (isStdio) {
         "https://eyedia.de",
       ].join("\n")
     );
+  });
+
+  app.get("/llms-full.txt", (_req, res) => {
+    res.type("text/plain").send("EYEDIA PageSpeed: check_website_performance requires verified Bearer auth and configured PAGESPEED_API_KEY. Reports are owner-only. URL query strings, credentials and fragments rejected. No A2A PageSpeed skill.\n" + metricsDocumentation);
   });
 
   app.get("/robots.txt", (_req, res) => {
@@ -241,7 +272,11 @@ if (isStdio) {
         type: "bearer",
         description: "Discovery (initialize, tools/list) is public. Tool execution without API key: 3 req/min. With API key: 60 req/h. Contact hallo@eyedia.de for a free API key."
       },
+      resources: ["pagespeed://metrics"],
+      resourceTemplates: ["pagespeed://reports/{report_id}", "pagespeed://latest/{url_key}/{strategy}", "pagespeed://history/{url_key}/{strategy}"],
+      prompts: ["website_performance_audit"],
       tools: [
+        { name: "check_website_performance", description: "Google PageSpeed analysis; verified Bearer key required; cached 1h; internal reports stored; sends public URLs to Google. Deployment configuration required." },
         {
           name: "check_ard",
           description: "Validates ard.json and ai-catalog.json entries (URN format, required fields) and checks rel=\"ard\" in HTML head."
@@ -329,7 +364,9 @@ if (isStdio) {
   app.get("/.well-known/mcp.json", (_req, res) => {
     res.json({
       mcp: {
-        version: "2024-11-05",
+        version: LATEST_PROTOCOL_VERSION,
+        supportedProtocolVersions: SUPPORTED_PROTOCOL_VERSIONS,
+        capabilities: { tools: {}, resources: {}, prompts: {} },
         serverInfo: {
           name: "eyedia-website-checker",
           version: VERSION,
@@ -353,7 +390,9 @@ if (isStdio) {
   }, 5 * 60_000);
 
   // MCP endpoint — POST for JSON-RPC requests
-  app.post("/mcp", authMiddleware, async (req, res) => {
+  app.post("/mcp", authMiddleware, (req, _res, next) => {
+    pageSpeedContext.run({ owner: req.eyediaAuthVerified ? req.eyediaOwnerId : undefined, requestId: currentTrace()?.requestId ?? randomUUID(), isTest: req.headers["x-eyedia-test"] === "true", sessionId: typeof req.headers["mcp-session-id"] === "string" ? req.headers["mcp-session-id"] : undefined }, next);
+  }, async (req, res) => {
     const existingSessionId = req.headers["mcp-session-id"] as string | undefined;
     const body = req.body as Record<string, unknown>;
 
@@ -381,7 +420,7 @@ if (isStdio) {
         sessionIdGenerator: () => sessionId,
       });
       const server = createServer();
-      await server.connect(transport);
+      await server.connect(traceTransport(transport, "streamable_http"));
 
       // Register session immediately so follow-up requests find it
       mcpSessions.set(sessionId, { transport, server });
@@ -431,8 +470,17 @@ if (isStdio) {
     }
   });
 
-  app.listen(PORT, () => {
+  const httpServer = app.listen(PORT, () => {
     const authStatus = API_KEYS.size > 0 ? `auth enabled (${API_KEYS.size} key(s))` : "no auth (dev mode)";
     console.log(`eyedia-mcp HTTP server running on port ${PORT} — ${authStatus}`);
+  });
+  registerShutdown(async () => {
+    const closed = new Promise<void>((resolve, reject) => {
+      httpServer.close(error => error ? reject(error) : resolve());
+    });
+    await Promise.all([...mcpSessions.values()].map(session => session.server.close()));
+    httpServer.closeIdleConnections();
+    await closed;
+    await closePageSpeedService();
   });
 }

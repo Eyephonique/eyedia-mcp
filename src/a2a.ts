@@ -1,3 +1,4 @@
+import { withSpan } from "./trace.js";
 /**
  * EYEDIA A2A 1.0 — Agent-to-Agent Protocol Implementation
  *
@@ -199,7 +200,8 @@ function routeMessageToSkill(message: Message): { skillId: string; args: Record<
 
 async function handleSendMessage(params: Record<string, unknown>): Promise<Task> {
   const message = params.message as Message;
-  if (!message?.parts?.length) {
+  if (!Array.isArray(message?.parts) || !message.parts.length || message.parts.length > 1000 ||
+      message.parts.some(p => !p || typeof p !== "object" || (p.text !== undefined && typeof p.text !== "string"))) {
     throw { code: -32602, message: "Invalid params: message with parts required" };
   }
 
@@ -251,7 +253,7 @@ async function handleSendMessage(params: Record<string, unknown>): Promise<Task>
   }
 
   try {
-    const result = await handler(route.args);
+    const result = await withSpan(`website.${route.skillId}`, () => handler(route.args));
 
     task.artifacts.push({
       id: crypto.randomUUID(),
@@ -307,16 +309,20 @@ function handleCancelTask(params: Record<string, unknown>): Task {
 
 // ─── Express Handler ────────────────────────────────────────────────────────
 
-export async function a2aHandler(req: Request, res: Response): Promise<void> {
+export function a2aHandler(req: Request, res: Response): Promise<void> {
+  const method = ["SendMessage", "GetTask", "CancelTask"].includes(req.body?.method) ? req.body.method : "unknown_method";
+  return withSpan(`a2a.${method}`, () => handleA2aRequest(req, res), value => value ? "success" : "failure").then(() => undefined);
+}
+async function handleA2aRequest(req: Request, res: Response): Promise<boolean> {
   const body = req.body as JsonRpcRequest;
 
-  if (body.jsonrpc !== "2.0" || !body.method) {
+  if (!body || body.jsonrpc !== "2.0" || typeof body.method !== "string" || !body.method) {
     res.status(400).json({
       jsonrpc: "2.0",
       error: { code: -32600, message: "Invalid JSON-RPC 2.0 request" },
       id: body?.id ?? null,
     });
-    return;
+    return false;
   }
 
   try {
@@ -338,10 +344,11 @@ export async function a2aHandler(req: Request, res: Response): Promise<void> {
           error: { code: -32601, message: `Method not found: ${body.method}` },
           id: body.id,
         });
-        return;
+        return false;
     }
 
     res.json({ jsonrpc: "2.0", result, id: body.id });
+    return (result as Task)?.status?.state !== "TASK_STATE_FAILED";
   } catch (err) {
     const error = err as { code?: number; message?: string };
     res.json({
@@ -349,5 +356,6 @@ export async function a2aHandler(req: Request, res: Response): Promise<void> {
       error: { code: error.code || -32603, message: error.message || "Internal error" },
       id: body.id,
     });
+    return false;
   }
 }

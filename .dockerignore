@@ -1,0 +1,17 @@
+# Allowlist: keep credentials, local reports, Git metadata and unrelated files out of context.
+**
+!Dockerfile
+!.dockerignore
+!package.json
+!package-lock.json
+!tsconfig.json
+!tsconfig.build.json
+!src/
+!src/**
+!docker/
+!docker/healthcheck.mjs
+**/*.pem
+**/.env
+**/.env.*
+**/*.sqlite*
+**/.DS_Store

@@ -1,0 +1,31 @@
+{
+  "image_id": "sha256:9c3c7de3fceee6461424479b869d99f935abec60efeb31191669bf979b30a1ee",
+  "os": "linux",
+  "architecture": "amd64",
+  "docker_reported_size_bytes": 86531469,
+  "user": "node",
+  "entrypoint": [
+    "docker-entrypoint.sh"
+  ],
+  "cmd": [
+    "node",
+    "dist/index.js"
+  ],
+  "healthcheck": {
+    "Test": [
+      "CMD",
+      "node",
+      "healthcheck.mjs"
+    ],
+    "Interval": 30000000000,
+    "Timeout": 5000000000,
+    "StartPeriod": 10000000000,
+    "Retries": 3
+  },
+  "stop_signal": "SIGTERM",
+  "volumes": {
+    "/app/data": {}
+  },
+  "lockfile_sha256": "e7f10c2705c4af47e2f9dd8a2dc2588e989fb349b941e9e07fb84b00898a8806",
+  "base_index_digest": "sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f"
+}

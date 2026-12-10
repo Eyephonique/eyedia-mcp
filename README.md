@@ -160,3 +160,53 @@ An ARD entry looks like this:
 ## License
 
 MIT — use freely, attribution appreciated.
+
+## Google PageSpeed connector v1 (repository implementation)
+
+`check_website_performance` analyzes a public URL with Google PageSpeed Insights and
+Lighthouse (`strategy: mobile|desktop`, default mobile; `force_refresh: false`). It
+returns scores, lab metrics, optional separate URL/origin field metrics, diagnostics,
+opportunities, a report ID and a resource link. It stores internal reports and consumes
+Google API quota. Existing tools and A2A skills remain available.
+
+HTTP analysis and stored reports require a valid Bearer key from `API_KEYS`, including
+in development mode. Anonymous users can discover the tool, read `pagespeed://metrics`
+and retrieve the `website_performance_audit` prompt. Local stdio uses a trusted local
+owner. Set `PAGESPEED_API_KEY` server-side; never pass the Google key to MCP clients.
+URLs containing query strings, fragments or embedded credentials are rejected.
+
+Reports are persisted in embedded SQLite (Node >=22.13); Docker requires a persistent
+`/app/data` volume and one application process/replica. Defaults: two fresh analyses
+per minute per owner, one-hour cache, two concurrent analyses, 100 outbound attempts
+per UTC day including retries, and 90-day retention. Existing HTTP limits still apply.
+The default permits one fresh mobile/desktop pair per minute. Each analysis has a
+180-second total deadline (120 seconds per API attempt); configure the MCP client
+and reverse proxy for at least 210 seconds. See the deployment guide for a
+reviewable Compose file with a fixed external named volume.
+
+Resources: `pagespeed://reports/{report_id}`, `pagespeed://latest/{url_key}/{strategy}`,
+`pagespeed://history/{url_key}/{strategy}`; all owner-scoped and read stored data only.
+The tool returns `url_key` (SHA-256 of normalized full URL). History is capped at 20.
+Prompt arguments are strings: `url`, optional `strategy=mobile|desktop|both`,
+`include_history=true|false`, `language=de`. Getting a prompt runs no analysis.
+
+```json
+{"name":"check_website_performance","arguments":{"url":"https://eyedia.de","strategy":"mobile","force_refresh":false}}
+```
+
+See the [technical report, setup, security decisions, Claude examples and manual tests](docs/pagespeed-connector-v1.md)
+and [Grafana LogQL queries](docs/pagespeed-logql.md). This change has not been deployed
+to the public endpoint or tested against a real Google API key.
+
+The audit prompt counts independent lab measurement runs, not tool calls. Responses
+include `delivery.kind` (`new_measurement`, `cache_hit`, `deduplicated`, or
+`stored_report`) and a nullable provider `measurement_at`. Report IDs, measurement
+timestamps and cache/provenance must be checked before statistics. Three reads of
+one cached report count once. When authorized budgets allow, the prompt requests
+at least three comparable runs per strategy through controlled sequential refreshes;
+otherwise it reports the actual verified sample size. Existing rate and quota limits
+still apply; three runs for both strategies can require six new analyses.
+
+## Distributed Request Correlation
+
+HTTP, MCP stdio, A2A und PageSpeed unterstützen request-scoped W3C-v00-Korrelation. Eingehende Trace-IDs werden standardmäßig verworfen; nur ein explizit zugeordneter, autorisierter Gateway-Principal darf sie fortsetzen. Es werden keine Trace-Header an externe Websites oder Provider übertragen. Architektur, Trust-Konfiguration, Testnachweise und Gateway-Vertrag: [Distributed Request Correlation](docs/correlation/2026-12-10/README.md).

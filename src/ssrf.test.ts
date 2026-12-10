@@ -56,6 +56,7 @@ describe("IPv4 private ranges", () => {
 
 describe("IPv6 private ranges", () => {
   const blocked: string[] = [
+    "::", "ff02::1", "fec0::1",
     "::1",                  // loopback
     "fc00::1",              // ULA
     "fd12:3456::1",         // ULA
@@ -73,7 +74,6 @@ describe("IPv6 private ranges", () => {
   const allowed: string[] = [
     "2001:db8::1",
     "2a01:4f9:c010:ecf7::1",  // Hetzner IPv6
-    "fec0::1",                  // just outside fe80::/10
   ];
 
   it.each(allowed)("allows %s", (ip) => {
@@ -144,7 +144,7 @@ describe("fe80::/10 covers fe80 through febf", () => {
   it("blocks feaf::1", () => expect(isPrivateIp("feaf::1")).toBe(true));
   it("blocks feb0::1", () => expect(isPrivateIp("feb0::1")).toBe(true));
   it("blocks febf::1", () => expect(isPrivateIp("febf::1")).toBe(true));
-  it("does NOT block fec0::1", () => expect(isPrivateIp("fec0::1")).toBe(false));
+  it("blocks deprecated site-local fec0::1", () => expect(isPrivateIp("fec0::1")).toBe(true));
 });
 
 // ─── Unknown formats blocked ───────────────────────────────────────────────

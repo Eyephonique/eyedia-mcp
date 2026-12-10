@@ -1,0 +1,11 @@
+npm notice run eyedia-mcp@1.2.1 test
+npm notice run vitest run --silent
+
+ RUN  v5.1.2 <workspace>
+
+
+ Test Files  16 passed (16)
+      Tests  229 passed (229)
+   Start at  14:08:29
+   Duration  6.17s (tests 59%, import 39%, transform 2%, worker 1%)
+

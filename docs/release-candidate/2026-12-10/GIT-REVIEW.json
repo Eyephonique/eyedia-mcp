@@ -1,0 +1,3716 @@
+{
+  "captured_date": "2026-12-10",
+  "head": "f2d59e76fd241b41c8bb0c46050247395dc558cd",
+  "branch": "main",
+  "index_empty": true,
+  "status_counts_at_candidate_preparation_start": {
+    "previously_documented": 155,
+    "additional_prior_assessment_report": 1,
+    "total": 156,
+    "modified": 13,
+    "untracked": 143
+  },
+  "git_diff_stat": " .env.example           |  24 +++\n .gitignore             |   5 +\n Dockerfile             |  77 ++++++++-\n README.md              |  50 ++++++\n package-lock.json      | 440 +++++++++++++++----------------------------------\n package.json           |   8 +-\n src/a2a.ts             |  20 ++-\n src/index.ts           |  66 +++++++-\n src/monitoring.test.ts |   7 +-\n src/monitoring.ts      |  25 ++-\n src/server.ts          |  73 +++++---\n src/ssrf.test.ts       |   4 +-\n src/ssrf.ts            |  20 ++-\n 13 files changed, 452 insertions(+), 367 deletions(-)\n",
+  "git_diff_check": "passed",
+  "scope_status_snapshot_excludes_this_evidence_directory": true,
+  "initial_paths": [
+    {
+      "status": " M",
+      "path": ".env.example",
+      "category": "configuration / manifest",
+      "candidate_disposition": "candidate config; review values; do not include local secrets",
+      "sha256": "f8b6f4e08c1e891086449ef08cef813077a69be19d2a33e6dd28b18e674253cb"
+    },
+    {
+      "status": " M",
+      "path": ".gitignore",
+      "category": "configuration / manifest",
+      "candidate_disposition": "candidate config; review values; do not include local secrets",
+      "sha256": "7ad6b4216d972eda88df5895efb296d0070f07eb9ee1a6027b056135c569be1b"
+    },
+    {
+      "status": " M",
+      "path": "Dockerfile",
+      "category": "configuration / manifest",
+      "candidate_disposition": "candidate config; review values; do not include local secrets",
+      "sha256": "f552203d8edb163a8519aeba8385982a88f091b67dafa89d8b9cd7ce53903fb1"
+    },
+    {
+      "status": " M",
+      "path": "README.md",
+      "category": "other",
+      "candidate_disposition": "manual release review required",
+      "sha256": "6f4ddf732fafad4053ab5721cc6e6aa17b954cedba65631d8d91876639bde6ac"
+    },
+    {
+      "status": " M",
+      "path": "package-lock.json",
+      "category": "configuration / manifest",
+      "candidate_disposition": "candidate config; review values; do not include local secrets",
+      "sha256": "e7f10c2705c4af47e2f9dd8a2dc2588e989fb349b941e9e07fb84b00898a8806"
+    },
+    {
+      "status": " M",
+      "path": "package.json",
+      "category": "configuration / manifest",
+      "candidate_disposition": "candidate config; review values; do not include local secrets",
+      "sha256": "9f81202c42e15a7c6678fd979da56aef38c4cf622207adbc8f073bda52fee8da"
+    },
+    {
+      "status": " M",
+      "path": "src/a2a.ts",
+      "category": "product code / fixture",
+      "candidate_disposition": "candidate source; fixture retained for contract regression",
+      "sha256": "5359a0c33347f4101f739635e3582a16c8f52ded1b4c58c8158945d22335a098"
+    },
+    {
+      "status": " M",
+      "path": "src/index.ts",
+      "category": "product code / fixture",
+      "candidate_disposition": "candidate source; fixture retained for contract regression",
+      "sha256": "c6c7127ef467039a3f8442020bd48ec95b953ad3a7225f8ed2fce82b76b64ace"
+    },
+    {
+      "status": " M",
+      "path": "src/monitoring.test.ts",
+      "category": "tests",
+      "candidate_disposition": "retain in repository; not copied to runtime image",
+      "sha256": "215a377c9f1fdc479597af6624eaeac19b0702ee64dbff13b3722440a05bf323"
+    },
+    {
+      "status": " M",
+      "path": "src/monitoring.ts",
+      "category": "product code / fixture",
+      "candidate_disposition": "candidate source; fixture retained for contract regression",
+      "sha256": "1ea2ba7fd908c78e6b264a82770f1e3f88073bdbced22483a303203c88717b59"
+    },
+    {
+      "status": " M",
+      "path": "src/server.ts",
+      "category": "product code / fixture",
+      "candidate_disposition": "candidate source; fixture retained for contract regression",
+      "sha256": "d450b4ca26c35e239a067fd02ab824ff9c7db8c97fa9b389e237d95b4b68bce2"
+    },
+    {
+      "status": " M",
+      "path": "src/ssrf.test.ts",
+      "category": "tests",
+      "candidate_disposition": "retain in repository; not copied to runtime image",
+      "sha256": "718abd1a234d7ed88f0418804c82136922cba358e1873aeff408e263505772cb"
+    },
+    {
+      "status": " M",
+      "path": "src/ssrf.ts",
+      "category": "product code / fixture",
+      "candidate_disposition": "candidate source; fixture retained for contract regression",
+      "sha256": "f755d238c453e2b269ee6cc064e633433f774e1e554776248f923cc4f3a666dc"
+    },
+    {
+      "status": "??",
+      "path": ".DS_Store",
+      "category": "local artifact",
+      "candidate_disposition": "exclude from release; Finder metadata",
+      "sha256": "ada2d67bf31c406513a0ba00540da6bb0918087eb6ce1ae0dcd541c27d23e605"
+    },
+    {
+      "status": "??",
+      "path": ".dockerignore",
+      "category": "configuration / manifest",
+      "candidate_disposition": "candidate config; review values; do not include local secrets",
+      "sha256": "3a11fdda34ed7141e59dbc206fc56fce5185956ab6782f645b9328ad83fec1fa"
+    },
+    {
+      "status": "??",
+      "path": "MCP_SERVER_GRUNDLAGEN.md",
+      "category": "other",
+      "candidate_disposition": "manual release review required",
+      "sha256": "5ed9d70c0249aac32354858b41119a8ddce78e00df9a75302f403166cf2efc69"
+    },
+    {
+      "status": "??",
+      "path": "compose.pagespeed.yaml",
+      "category": "configuration / manifest",
+      "candidate_disposition": "candidate config; review values; do not include local secrets",
+      "sha256": "439058d803c49d19866956b31438126e64e18f80123cf9dd85d6ed8307f4315f"
+    },
+    {
+      "status": "??",
+      "path": "docker/analyze-trivy.py",
+      "category": "operator validation tooling",
+      "candidate_disposition": "retain for reproducible local acceptance; not copied to runtime image",
+      "sha256": "aa004ce9243141928a2ba36e0522828903d8223f4632bc1358ca3d6e10aed747"
+    },
+    {
+      "status": "??",
+      "path": "docker/healthcheck.mjs",
+      "category": "runtime healthcheck",
+      "candidate_disposition": "included in runtime image",
+      "sha256": "6c4a684faf7dcf22a402d9358fc58ca0b160dfff9ecf1bb8622153c43b584416"
+    },
+    {
+      "status": "??",
+      "path": "docker/inventory-container.mjs",
+      "category": "operator validation tooling",
+      "candidate_disposition": "retain for reproducible local acceptance; not copied to runtime image",
+      "sha256": "6bf43fa65ef1a11eb4802cf23f2d953c292005d9ae69cda6dda3ff81f7ad7517"
+    },
+    {
+      "status": "??",
+      "path": "docker/probe-container.mjs",
+      "category": "operator validation tooling",
+      "candidate_disposition": "retain for reproducible local acceptance; not copied to runtime image",
+      "sha256": "85b51090a4ce5ad8702d465bee3aba754b3b2b829847b76ab49f2f4172ce1276"
+    },
+    {
+      "status": "??",
+      "path": "docker/probe-correlation.mjs",
+      "category": "operator validation tooling",
+      "candidate_disposition": "retain for reproducible local acceptance; not copied to runtime image",
+      "sha256": "76a220f1de01086148d4c04757720e0332cfa18d4a5caf7dd693dccc81be73fd"
+    },
+    {
+      "status": "??",
+      "path": "docker/seed-pagespeed.mjs",
+      "category": "operator validation tooling",
+      "candidate_disposition": "retain for reproducible local acceptance; not copied to runtime image",
+      "sha256": "ed181dc417a3c6f3eeafb3f389f9b86a6cd763ba60e977cf9979e682a97f5af5"
+    },
+    {
+      "status": "??",
+      "path": "docker/verify-container.mjs",
+      "category": "operator validation tooling",
+      "candidate_disposition": "retain for reproducible local acceptance; not copied to runtime image",
+      "sha256": "3d26f833eb02854e61e2909dc32eff06dde4cd4829ce5cefc8e32695f1957c66"
+    },
+    {
+      "status": "??",
+      "path": "docker/verify-correlation.mjs",
+      "category": "operator validation tooling",
+      "candidate_disposition": "retain for reproducible local acceptance; not copied to runtime image",
+      "sha256": "0faaa604d7e51ade40c946e3c369de99ea4aef0592880f81efb0d0200004d293"
+    },
+    {
+      "status": "??",
+      "path": "docs/.DS_Store",
+      "category": "local artifact",
+      "candidate_disposition": "exclude from release; Finder metadata",
+      "sha256": "67109b622c92aa6ca05d0411da99459c916f8c9a02e2b76ce0d49341f3bd532d"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/.env.example.diff",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "d84b65d9d2317bf08c93b1eb52a7bc6d179413d520b58ac599307761dbe069ca"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/README.md",
+      "category": "documentation",
+      "candidate_disposition": "repository documentation; not runtime image",
+      "sha256": "910d741c9cade00dae558cc6c7df4985d5c849e2c834d842ae2e002ae71054eb"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/SHA256SUMS",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "7024c961cc6ca4e5206f7ae86df0651f8443d9e567853680e8952c909835f564"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/baseline-image.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "38560df4c9559d75cd8f37bd0bd68586a9261d59e7a51689b7cee932f408f86b"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/baseline-source/.env.example",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "95e7bf39276d40e6551e2987ea1642cf78205628a94774100d690647c858dd25"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/baseline-source/Dockerfile",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "f552203d8edb163a8519aeba8385982a88f091b67dafa89d8b9cd7ce53903fb1"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/baseline-source/package-lock.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "e7f10c2705c4af47e2f9dd8a2dc2588e989fb349b941e9e07fb84b00898a8806"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/baseline-source/package.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "9f81202c42e15a7c6678fd979da56aef38c4cf622207adbc8f073bda52fee8da"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/baseline-source/src/a2a.ts",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "bad44cbf37963643e709d7cdb67d605b9d5b8951acc482b512e86657340835b0"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/baseline-source/src/connectors/pagespeed.ts",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "6f085665326a7885a94c14d23008e2324b80f994bb90ea43036a2ef7e4e01689"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/baseline-source/src/index.ts",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "86c23cfa592777001eb74b14e05e44e17264ff48f011de7bcf47c53627bc1879"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/baseline-source/src/monitoring.ts",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "1086b1bd63774d7682e87cce3e2ed3a28615ecfe37d9767f4036614beb8ba17f"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/baseline-source/src/pagespeed/service.ts",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "6ff738dfb145e6ac8baf3f866f1d16c93ce37d701909eaa05e4fe5e4a6b064aa"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/baseline-source/src/pagespeed/store.ts",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "54be2835950b5855644adc8b6e779e5a398ac289f990f615f2f302504b61401c"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/baseline-source/src/server.ts",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "b0b75fe3da4fa3b14c6761667720942f1cf4d631a4559b85dcda7c6f4ecfbdef"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/baseline-source/src/ssrf.ts",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "16bb2b16dd4a8cea0ebc970ad35abd6c40154a0b28130d71b0ce78c07b4f4185"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/baseline-tests.log",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "587eb8db1f05c0bbe63044679f332e555ea8ec0a3dce94fd5c4ef980ee2981ef"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/baseline.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "73a251a8f5ca1cd4688f4200854437ea9f2ccfa56281454e99d9cf21b244872a"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/build.log",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "66bf3c454efb22d4628316829eac07e6a4b7cba55dd67c643b83eb66ae8181b4"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/builder-build.log",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "9cde3de672be767474f06a5dcc076c57ddcad50b39b6e8245cb5f40ad043c9b2"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/container-correlation.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "14477a3abf218cf2f33b43e3d909ba6fc8fd3ebf6a504de5cbec31ecbb6380fc"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/container-correlation.log",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "6ef3fc2f5a4d8e4c08a06ed56562a01a5b2223a388032ab125f462121dbacbe4"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/container-events.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "f6cebfd4bb8f6b13f27f23ba86487088b656aa8a66e9b4617ca1e414ea13eab3"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/container-smoke.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "527f5bfe24da0fb21338f65a8ed2acaea9a6c9acc49a489cca429f2edaccb634"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/container-smoke.log",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "527f5bfe24da0fb21338f65a8ed2acaea9a6c9acc49a489cca429f2edaccb634"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/docker-build.log",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "dcb3eb9ed9cc1adb6b77e88c7a2b5538469c0df977c00bcaf7ef63599bd84e77"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/example-trace.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "a4231e4bc8a33f06e2412fd784f8b3bd252df24dd05af2fbf8df4ac3375a65c7"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/frozen-db-volume.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "2c71ac43b986c0036df61265a21488ee5ec0338e049fda68e401feeb3728193b"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/http-trace-tests.log",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "a3e662eea36ac6fdf8df10201a062436d87a915ee4275b6f67836d2c80542f71"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/image-after.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "320ea6bbe2825131e98105e809f1fb46ab06a677441b1835778060830bea42f2"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/image-before.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "8f8ca228320b0f6e6df87fbf03bbba8a55533f855a92face96861ecc738c420a"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/linux-tests.log",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "7f3a848c1f1f88b8d2cf9d8807fc67aad86a3c7fab52d5255dea17705de40e18"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/regression-first.log",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "9ce8513045bb4c7456562ccf817c648c99f710f6fdaea29675945ffb1c787ab4"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/runtime-inventory.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "c4f319137636f9d1a85e8086aea46009ebf90832319cbc55bc66a936ddb5d30e"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/security-comparison.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "8ab0c8dc299032b9c1d06e226c9e437f1c85daf33f89ffc6b791825ade62b1b6"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/security-validation.log",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "72a8bcda6c607145a58a6aa26464d6ebd4c9ebb9bdd3ebdfb12c11423213fb92"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/src-a2a.ts.diff",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "f6a9507df43a4f6b7784ed8689c10dab27749ca0501a401d6259d3c92a3affbf"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/src-connectors-pagespeed.ts.diff",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "a6dccc288c50cfa26b6c0f5c77f991b5e085827b8fe1f2dedb25ca6dd271719b"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/src-index.ts.diff",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "99eae9cfe5bcd617c617af94b373babda6eeedff4d405275fcbabe46884b79f5"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/src-monitoring.ts.diff",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "bacf5ebf135324e6311586cf2661d3561ef4be3e5852d42cfb24a9bee566024a"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/src-pagespeed-service.ts.diff",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "91dbd9d89912219134aabac87389914bd72102591129402b482df728689f7f0c"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/src-pagespeed-store.ts.diff",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "0559f608c1750cca4ecab80c47562c933e4070c7867f2d4991dae2728b292de6"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/src-server.ts.diff",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "bef55e02a81d850388671b706771edec583470e301afb2f964a6d182df4a6d14"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/src-ssrf.ts.diff",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "dd478f3a5191c9b98b5418f0ca120177d98a1948df31b8a7888ff54c2bde1807"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/tests.log",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "2ed71b464e397a78a3079be072ad652b34d0e2c5e3c40e1cba2090ef40b35f87"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/trivy-after.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "88aaae41c3a2b32784b7847c6abac861ad469e3538449099dce40c65f9bd266c"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/trivy-before.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "349ba14cd29496b82043c38a934339a5c7aa5f128b22f312f4b33f8b3a7bc331"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/trivy-db.txt",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "13792203c502ef95e1aa8d5f9705d0978d93354fc78bdc4c33fa08de0fe9e5c3"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/typecheck.log",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "6f667f0ee10a5c77be117082023710f38cf1a636f17222f38be3ca4c6ec15868"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/validation.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "358d0b3ec9f6d2aae695afd81bcba1502aa83ee9883640806e744b19d7f7376f"
+    },
+    {
+      "status": "??",
+      "path": "docs/pagespeed-connector-v1.md",
+      "category": "documentation",
+      "candidate_disposition": "repository documentation; not runtime image",
+      "sha256": "c90de5fc2d4ae3b9514425e32d57055431631aec25c6166750fc17ba43d1591d"
+    },
+    {
+      "status": "??",
+      "path": "docs/pagespeed-logql.md",
+      "category": "documentation",
+      "candidate_disposition": "repository documentation; not runtime image",
+      "sha256": "1f43a355436d2d154c6d94ab629fcbecb20ea5fa6a65c65630dd30b30ed3b77e"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-readiness-2026-12-10.md",
+      "category": "documentation",
+      "candidate_disposition": "repository documentation; not runtime image",
+      "sha256": "5fb5b798d6f4d70bd68c65f29a829de3c02646808807069ff1e9afe297de54a8"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/.DS_Store",
+      "category": "local artifact",
+      "candidate_disposition": "exclude from release; Finder metadata",
+      "sha256": "cb44869893a9c9d5770a23030202d51cc5a7d489b51fe87957d951e93ee8e888"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/container-hardening-2026-12-09.md",
+      "category": "documentation",
+      "candidate_disposition": "repository documentation; not runtime image",
+      "sha256": "2b4a0a56cc6476f0859537d39282ddc1a4c277000fbf107283ab320fb413834f"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/container-image-2026-12-09.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "c355868da81448a795f9486db001e62cd06e55715fb195902bc429ada6f6c50f"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/container-npm-audit-2026-12-09.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "107490f7688fe11090f8eb6d6cbfec64523c6326ae806e381d4e79b64b454045"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/container-runtime-inventory-2026-12-09.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "a719039d244a0c7e350043e0dbd5236a1d224d5c3dcc7e9e816df2dcf951d279"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/container-smoke-2026-12-09.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "7b822019293a412fbd60b744490ad76b89e6231cb50353e1fdc459b4dc192c30"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/dependency-remediation-2026-12-09.md",
+      "category": "documentation",
+      "candidate_disposition": "repository documentation; not runtime image",
+      "sha256": "a45688a9a5c51595e14b35fec080d6a60223139658fff99abd90a866e115ad3d"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/npm-audit-2026-12-09.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "ceb36501bdc63767df7c88972f77cb2dcde96e58247d6c49d0ca6cfa4afdad51"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/npm-audit-production-2026-12-09.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "d6724ec0358c04f2f5a628f81b2bbdcfb799a9663f7e90cd58e01372f874db49"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/npm-audit-vitest-after-2026-12-09.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "107490f7688fe11090f8eb6d6cbfec64523c6326ae806e381d4e79b64b454045"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/npm-audit-vitest-before-2026-12-09.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "ceb36501bdc63767df7c88972f77cb2dcde96e58247d6c49d0ca6cfa4afdad51"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/npm-audit-vitest-production-after-2026-12-09.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "107490f7688fe11090f8eb6d6cbfec64523c6326ae806e381d4e79b64b454045"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/npm-audit-vitest-production-before-2026-12-09.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "d6724ec0358c04f2f5a628f81b2bbdcfb799a9663f7e90cd58e01372f874db49"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/README.md",
+      "category": "documentation",
+      "candidate_disposition": "repository documentation; not runtime image",
+      "sha256": "07f9d5abae1cf21bc8d51fac9c6795dcf8e830a84f3801bcbd9863b66f813ac8"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/SHA256SUMS",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "a7ab93da2b4cf765ef7cdda557197c00a11a4bdc53641f2f220f6ee817ac535f"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/after-findings.csv",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "8d61a82ba19166c3ca488008d67485f17948b7118616aa3fc25a3ff511ea99c9"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/after-findings.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "bd5f171ba992c55fb702e8bbef0a9160e538bd0e11e2bbecc960067afd75dc49"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/after-groups.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "5e909916b7d35cfee26c3a4cdbeae973851dff063bbc99e84617aac8f5d91455"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/applicability-package-content.txt",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "b4f7c48f28d57caa95277dfaf640643d788661d9034715edc8cb41f889b64970"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/before-findings.csv",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "9cbc2b40495cd1e708213bf57feaa9c6bfe4f0f739b546a43a99d41f2b0b3f25"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/before-findings.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "d7e91a7a24a9292a964211c8aeb969d8c1a33d834b6dc8c20b689d77437400f5"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/before-groups.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "ada606444df44346f9b8dceec01e3395f262c477493f6747795e3dcb7059e6a9"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/comparison.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "5349b771e84ddd82de5cbfa5f2e251ea30c207c26b17543606d90c96a564628b"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/container-smoke.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "89f80bc1161e041f2643126a327eca04c3e1cfd31dca1b718ff654c2895dbff1"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/docker-build.log",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "2ccaa076009ec8c79678a80527e9c40a7a12203cb6d605b1b6691dbcc6897173"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/live-security-update-check.txt",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "8217f52a0966e1c53da3eb2e2d63ccc88ec735711ceeaeeacd589747d5c9c392"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/original-global-tools.txt",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "08a829a0ca10702d5d260355edc1b15db196123189906acd08e63d5b88fa5c6b"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/original-image.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "c68c7db3e63f40e43daeed21af6cbdfcddbfdc46971594f16db9921a4b95b0ac"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/original-package-content.txt",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "fab15b0cae4d7f424b058fff10dc93cf9d8660d900f867e8932e3811beb0f568"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/os-package-diff.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "dee583c64abbb96299671e4c83b38a146093eb6b3968e1a8829a0b23a05c4c21"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/perl-package-content.txt",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "d5649760f47a4ef08e98229ee0d30d7320d92b8eef400aa7edf3aa942e557b2e"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/remaining-assessments.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "21afed1ac5d1baa194384b27fd22923ef0c7a27a86f752bb73c219cbe25981da"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/remediated-image.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "8f8ca228320b0f6e6df87fbf03bbba8a55533f855a92face96861ecc738c420a"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/removed-global-package-inventory.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "92fb69965c66e6c41b5148c92604c3f6da0c147f3f7593df6e8882ab0b859d41"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/runtime-inventory.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "502969569b4ab630df414e511760e1ff833e5ebb7260f502802bc3d9c329b417"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/runtime-linkage.txt",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "3f557352eb1887b206291fd66b0791c8fa76a480f19ff70eaea09e407e350caf"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/trivy-after.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "ca5a6666f7ea4e78d30346070b7f36d1492431fc29b66e63d6935ebba20699ed"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/trivy-before.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "644ed53f73ce6b1918661c7fc441d7ed052aa933e55e22497511b3d4c0378f6d"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/trivy-db-after.txt",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "13792203c502ef95e1aa8d5f9705d0978d93354fc78bdc4c33fa08de0fe9e5c3"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/trivy-db.txt",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "13792203c502ef95e1aa8d5f9705d0978d93354fc78bdc4c33fa08de0fe9e5c3"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/validation.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "cf1e615807d3e9ee5ddbc3fea101e7f211fa54b5e74e19b477ed58208468af34"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/vitest-migration-2026-12-09.md",
+      "category": "documentation",
+      "candidate_disposition": "repository documentation; not runtime image",
+      "sha256": "8ce334e6d4a03cf15cea28e44a86c97f419ae41990b78a8340bdb8d2377d5d6c"
+    },
+    {
+      "status": "??",
+      "path": "docs/tool-definition-quality.md",
+      "category": "documentation",
+      "candidate_disposition": "repository documentation; not runtime image",
+      "sha256": "eb7f196069c1b8b4f5a9818572293e72802abbfd29627fd0a8a7a9723f6d6367"
+    },
+    {
+      "status": "??",
+      "path": "src/a2a.test.ts",
+      "category": "tests",
+      "candidate_disposition": "retain in repository; not copied to runtime image",
+      "sha256": "4da14c51e87c53df3517419a412ace8327dff71cd7ec31e6fafef97e38d10035"
+    },
+    {
+      "status": "??",
+      "path": "src/connectors/base.ts",
+      "category": "product code / fixture",
+      "candidate_disposition": "candidate source; fixture retained for contract regression",
+      "sha256": "9bb7f4ca05f172c4cde2276eb0a8e392ec6535c5462cccad71892f469289276a"
+    },
+    {
+      "status": "??",
+      "path": "src/connectors/pagespeed.ts",
+      "category": "product code / fixture",
+      "candidate_disposition": "candidate source; fixture retained for contract regression",
+      "sha256": "3dd120b2838cce17dccbb9a6cde1027642a7323f28a332d5f9cf1a193aead5a9"
+    },
+    {
+      "status": "??",
+      "path": "src/fixtures/mcp-zod3-contract.json",
+      "category": "product code / fixture",
+      "candidate_disposition": "candidate source; fixture retained for contract regression",
+      "sha256": "107ae6bc7d8cbad137c77d4f845b2eb9090b28676d4b0b0c4d7063576aeb0851"
+    },
+    {
+      "status": "??",
+      "path": "src/pagespeed/config.ts",
+      "category": "product code / fixture",
+      "candidate_disposition": "candidate source; fixture retained for contract regression",
+      "sha256": "cfba87fc276f27ce5e5bc185f19a1a7cf66e70298e86a421ac7d61dde87fcf3e"
+    },
+    {
+      "status": "??",
+      "path": "src/pagespeed/connector.test.ts",
+      "category": "tests",
+      "candidate_disposition": "retain in repository; not copied to runtime image",
+      "sha256": "f7cbc408d08e4a5152a5162bd516e0673bb34742a04588d456c29a30766354c2"
+    },
+    {
+      "status": "??",
+      "path": "src/pagespeed/context.ts",
+      "category": "product code / fixture",
+      "candidate_disposition": "candidate source; fixture retained for contract regression",
+      "sha256": "e4469b30c088b62c4ccc0fdc703fc1e1b553b671de10ed2f4b4c0ebf63845c38"
+    },
+    {
+      "status": "??",
+      "path": "src/pagespeed/fixture.test-helper.ts",
+      "category": "tests",
+      "candidate_disposition": "retain in repository; not copied to runtime image",
+      "sha256": "578ef964d3d1bdb6f4e938a6b455fd7201d2754c8cae7c98ab573795ea83554d"
+    },
+    {
+      "status": "??",
+      "path": "src/pagespeed/http.test.ts",
+      "category": "tests",
+      "candidate_disposition": "retain in repository; not copied to runtime image",
+      "sha256": "4fc0f431f0548d08a9d2d505b95c4f5e2e06bc02168a36ec9616f5cb250c42c5"
+    },
+    {
+      "status": "??",
+      "path": "src/pagespeed/mcp.test.ts",
+      "category": "tests",
+      "candidate_disposition": "retain in repository; not copied to runtime image",
+      "sha256": "fe8dd00dec1acbb6e14d694e4926fc01a267e450e1f65149d798adc582dbf239"
+    },
+    {
+      "status": "??",
+      "path": "src/pagespeed/mcp.ts",
+      "category": "product code / fixture",
+      "candidate_disposition": "candidate source; fixture retained for contract regression",
+      "sha256": "b36b30f48bbf1c235ae0a4e3b65ade44d65bd23df8093247c1d2072f9df6ba1a"
+    },
+    {
+      "status": "??",
+      "path": "src/pagespeed/migrations.ts",
+      "category": "product code / fixture",
+      "candidate_disposition": "candidate source; fixture retained for contract regression",
+      "sha256": "de4cbdb4dfb3ae44fa074e149a0890be19812ad39e52747c5260e50a5d32c048"
+    },
+    {
+      "status": "??",
+      "path": "src/pagespeed/model.ts",
+      "category": "product code / fixture",
+      "candidate_disposition": "candidate source; fixture retained for contract regression",
+      "sha256": "0d50142327287490a13abf1c49e9489e03780763edbba4bc54a5e0f58a8966bf"
+    },
+    {
+      "status": "??",
+      "path": "src/pagespeed/monitoring.test.ts",
+      "category": "tests",
+      "candidate_disposition": "retain in repository; not copied to runtime image",
+      "sha256": "3ae59bc55b680d75ab37d6e390c54a0ce10a8cc437251890cce249c69b27736f"
+    },
+    {
+      "status": "??",
+      "path": "src/pagespeed/security.ts",
+      "category": "product code / fixture",
+      "candidate_disposition": "candidate source; fixture retained for contract regression",
+      "sha256": "4a2d8ae8de3439a4e4cbc89a1f629bb147239dd31b18526ca761b89655d4922d"
+    },
+    {
+      "status": "??",
+      "path": "src/pagespeed/service.test.ts",
+      "category": "tests",
+      "candidate_disposition": "retain in repository; not copied to runtime image",
+      "sha256": "ece2c2cb87c9b55bce0d82bfe3bfae38c1d7f85bca5e2e363076499a8f775a31"
+    },
+    {
+      "status": "??",
+      "path": "src/pagespeed/service.ts",
+      "category": "product code / fixture",
+      "candidate_disposition": "candidate source; fixture retained for contract regression",
+      "sha256": "bba3846e7bab2aa35702bf26acfc277d670b026be5b90501c572b20515fa59b9"
+    },
+    {
+      "status": "??",
+      "path": "src/pagespeed/store.ts",
+      "category": "product code / fixture",
+      "candidate_disposition": "candidate source; fixture retained for contract regression",
+      "sha256": "8796ece1a4d665140d7c7714db76c5bd44892c7b59e2f9cd470e341ed5a25cfd"
+    },
+    {
+      "status": "??",
+      "path": "src/pagespeed/trace.test.ts",
+      "category": "tests",
+      "candidate_disposition": "retain in repository; not copied to runtime image",
+      "sha256": "0af140cce76bfc3eb963f1184b3c2bcd976e050edc8e2038d2f0e239f3c60bbf"
+    },
+    {
+      "status": "??",
+      "path": "src/schema-compat.test.ts",
+      "category": "tests",
+      "candidate_disposition": "retain in repository; not copied to runtime image",
+      "sha256": "8d9300eb7e048663b0bbce88aac0faa2dbc484a298a947131abb3ad161ade6ec"
+    },
+    {
+      "status": "??",
+      "path": "src/server.test.ts",
+      "category": "tests",
+      "candidate_disposition": "retain in repository; not copied to runtime image",
+      "sha256": "0c261290bdde3083810cf4c1496b19fcdb8159a472ce5b33de8b7564e9d8c505"
+    },
+    {
+      "status": "??",
+      "path": "src/shutdown.ts",
+      "category": "product code / fixture",
+      "candidate_disposition": "candidate source; fixture retained for contract regression",
+      "sha256": "7bb0062222cde79116d19209a30478029d61eacce3a6f59aec0791b11f71d940"
+    },
+    {
+      "status": "??",
+      "path": "src/stdio.test.ts",
+      "category": "tests",
+      "candidate_disposition": "retain in repository; not copied to runtime image",
+      "sha256": "c6ab7a84764b0ea7fde98168932be31311151a443cc59161de11bef6faa51b4c"
+    },
+    {
+      "status": "??",
+      "path": "src/trace-http.test.ts",
+      "category": "tests",
+      "candidate_disposition": "retain in repository; not copied to runtime image",
+      "sha256": "011dcd43addf8acf1f7c2a95a5301faea06656191611e780185292bf344c1a93"
+    },
+    {
+      "status": "??",
+      "path": "src/trace-http.ts",
+      "category": "product code / fixture",
+      "candidate_disposition": "candidate source; fixture retained for contract regression",
+      "sha256": "fbcbfe156cb523e26c965f6203701295be4aed01512326b8c7618427843b71ce"
+    },
+    {
+      "status": "??",
+      "path": "src/trace-ssrf.test.ts",
+      "category": "tests",
+      "candidate_disposition": "retain in repository; not copied to runtime image",
+      "sha256": "0f61827832143f9197ef8cebb4e1b37903815cd276b9250f9cd99a3b6b723a77"
+    },
+    {
+      "status": "??",
+      "path": "src/trace-transport.ts",
+      "category": "product code / fixture",
+      "candidate_disposition": "candidate source; fixture retained for contract regression",
+      "sha256": "b451be58b5afa1ad76e7ff671e2d94b2ed84f4a090b3e2ceaa40e819d6f84549"
+    },
+    {
+      "status": "??",
+      "path": "src/trace.test.ts",
+      "category": "tests",
+      "candidate_disposition": "retain in repository; not copied to runtime image",
+      "sha256": "68719114576e31af5853e59d09f1481c35a99c9e70d1db436ccc38f16b9d5a94"
+    },
+    {
+      "status": "??",
+      "path": "src/trace.ts",
+      "category": "product code / fixture",
+      "candidate_disposition": "candidate source; fixture retained for contract regression",
+      "sha256": "a428aaf4f59555f10e52c86e4d8d8178c2ad7db19d92be4a373fdec8939603d9"
+    },
+    {
+      "status": "??",
+      "path": "src/validation.test.ts",
+      "category": "tests",
+      "candidate_disposition": "retain in repository; not copied to runtime image",
+      "sha256": "4f50f349ecc5b77edf17c69f9fb9fc8b892e7f92054c4983dbf3b83c3c83b0a4"
+    },
+    {
+      "status": "??",
+      "path": "src/validation.ts",
+      "category": "product code / fixture",
+      "candidate_disposition": "candidate source; fixture retained for contract regression",
+      "sha256": "9148d00811b0d10bbac43d822f95572c17e44c1fa8ca2e37a6f20a9bc105db43"
+    },
+    {
+      "status": "??",
+      "path": "trivy-website-mcp-report.json",
+      "category": "historical source report",
+      "candidate_disposition": "preserve original; evidence only, not runtime image",
+      "sha256": "ea6306bf2f378c8a6aab7aa7a3129e302263fd98247a78a9bab03fd2fd6c055d"
+    },
+    {
+      "status": "??",
+      "path": "tsconfig.build.json",
+      "category": "configuration / manifest",
+      "candidate_disposition": "candidate config; review values; do not include local secrets",
+      "sha256": "6b81614e9c5ee047b3c639bd4d8a5a0b8aaf4098cff5d420aa618b432aeb74bd"
+    },
+    {
+      "status": "??",
+      "path": "vitest.config.ts",
+      "category": "configuration / manifest",
+      "candidate_disposition": "candidate config; review values; do not include local secrets",
+      "sha256": "c40dde28b7b16cc4d7ad75efa0b255e7e3682142aa0b64e92e4e8a0d223de860"
+    }
+  ],
+  "current_paths_at_review_generation": [
+    {
+      "status": " M",
+      "path": ".env.example",
+      "category": "configuration / manifest",
+      "candidate_disposition": "candidate config; review values; do not include local secrets",
+      "sha256": "f8b6f4e08c1e891086449ef08cef813077a69be19d2a33e6dd28b18e674253cb"
+    },
+    {
+      "status": " M",
+      "path": ".gitignore",
+      "category": "configuration / manifest",
+      "candidate_disposition": "candidate config; review values; do not include local secrets",
+      "sha256": "7ad6b4216d972eda88df5895efb296d0070f07eb9ee1a6027b056135c569be1b"
+    },
+    {
+      "status": " M",
+      "path": "Dockerfile",
+      "category": "configuration / manifest",
+      "candidate_disposition": "candidate config; review values; do not include local secrets",
+      "sha256": "f552203d8edb163a8519aeba8385982a88f091b67dafa89d8b9cd7ce53903fb1"
+    },
+    {
+      "status": " M",
+      "path": "README.md",
+      "category": "other",
+      "candidate_disposition": "manual release review required",
+      "sha256": "6f4ddf732fafad4053ab5721cc6e6aa17b954cedba65631d8d91876639bde6ac"
+    },
+    {
+      "status": " M",
+      "path": "package-lock.json",
+      "category": "configuration / manifest",
+      "candidate_disposition": "candidate config; review values; do not include local secrets",
+      "sha256": "e7f10c2705c4af47e2f9dd8a2dc2588e989fb349b941e9e07fb84b00898a8806"
+    },
+    {
+      "status": " M",
+      "path": "package.json",
+      "category": "configuration / manifest",
+      "candidate_disposition": "candidate config; review values; do not include local secrets",
+      "sha256": "9f81202c42e15a7c6678fd979da56aef38c4cf622207adbc8f073bda52fee8da"
+    },
+    {
+      "status": " M",
+      "path": "src/a2a.ts",
+      "category": "product code / fixture",
+      "candidate_disposition": "candidate source; fixture retained for contract regression",
+      "sha256": "5359a0c33347f4101f739635e3582a16c8f52ded1b4c58c8158945d22335a098"
+    },
+    {
+      "status": " M",
+      "path": "src/index.ts",
+      "category": "product code / fixture",
+      "candidate_disposition": "candidate source; fixture retained for contract regression",
+      "sha256": "c6c7127ef467039a3f8442020bd48ec95b953ad3a7225f8ed2fce82b76b64ace"
+    },
+    {
+      "status": " M",
+      "path": "src/monitoring.test.ts",
+      "category": "tests",
+      "candidate_disposition": "retain in repository; not copied to runtime image",
+      "sha256": "215a377c9f1fdc479597af6624eaeac19b0702ee64dbff13b3722440a05bf323"
+    },
+    {
+      "status": " M",
+      "path": "src/monitoring.ts",
+      "category": "product code / fixture",
+      "candidate_disposition": "candidate source; fixture retained for contract regression",
+      "sha256": "1ea2ba7fd908c78e6b264a82770f1e3f88073bdbced22483a303203c88717b59"
+    },
+    {
+      "status": " M",
+      "path": "src/server.ts",
+      "category": "product code / fixture",
+      "candidate_disposition": "candidate source; fixture retained for contract regression",
+      "sha256": "d450b4ca26c35e239a067fd02ab824ff9c7db8c97fa9b389e237d95b4b68bce2"
+    },
+    {
+      "status": " M",
+      "path": "src/ssrf.test.ts",
+      "category": "tests",
+      "candidate_disposition": "retain in repository; not copied to runtime image",
+      "sha256": "718abd1a234d7ed88f0418804c82136922cba358e1873aeff408e263505772cb"
+    },
+    {
+      "status": " M",
+      "path": "src/ssrf.ts",
+      "category": "product code / fixture",
+      "candidate_disposition": "candidate source; fixture retained for contract regression",
+      "sha256": "f755d238c453e2b269ee6cc064e633433f774e1e554776248f923cc4f3a666dc"
+    },
+    {
+      "status": "??",
+      "path": ".DS_Store",
+      "category": "local artifact",
+      "candidate_disposition": "exclude from release; Finder metadata",
+      "sha256": "ada2d67bf31c406513a0ba00540da6bb0918087eb6ce1ae0dcd541c27d23e605"
+    },
+    {
+      "status": "??",
+      "path": ".dockerignore",
+      "category": "configuration / manifest",
+      "candidate_disposition": "candidate config; review values; do not include local secrets",
+      "sha256": "3a11fdda34ed7141e59dbc206fc56fce5185956ab6782f645b9328ad83fec1fa"
+    },
+    {
+      "status": "??",
+      "path": "MCP_SERVER_GRUNDLAGEN.md",
+      "category": "other",
+      "candidate_disposition": "manual release review required",
+      "sha256": "5ed9d70c0249aac32354858b41119a8ddce78e00df9a75302f403166cf2efc69"
+    },
+    {
+      "status": "??",
+      "path": "compose.pagespeed.yaml",
+      "category": "configuration / manifest",
+      "candidate_disposition": "candidate config; review values; do not include local secrets",
+      "sha256": "439058d803c49d19866956b31438126e64e18f80123cf9dd85d6ed8307f4315f"
+    },
+    {
+      "status": "??",
+      "path": "docker/analyze-trivy.py",
+      "category": "operator validation tooling",
+      "candidate_disposition": "retain for reproducible local acceptance; not copied to runtime image",
+      "sha256": "aa004ce9243141928a2ba36e0522828903d8223f4632bc1358ca3d6e10aed747"
+    },
+    {
+      "status": "??",
+      "path": "docker/healthcheck.mjs",
+      "category": "runtime healthcheck",
+      "candidate_disposition": "included in runtime image",
+      "sha256": "6c4a684faf7dcf22a402d9358fc58ca0b160dfff9ecf1bb8622153c43b584416"
+    },
+    {
+      "status": "??",
+      "path": "docker/inventory-container.mjs",
+      "category": "operator validation tooling",
+      "candidate_disposition": "retain for reproducible local acceptance; not copied to runtime image",
+      "sha256": "6bf43fa65ef1a11eb4802cf23f2d953c292005d9ae69cda6dda3ff81f7ad7517"
+    },
+    {
+      "status": "??",
+      "path": "docker/probe-container.mjs",
+      "category": "operator validation tooling",
+      "candidate_disposition": "retain for reproducible local acceptance; not copied to runtime image",
+      "sha256": "85b51090a4ce5ad8702d465bee3aba754b3b2b829847b76ab49f2f4172ce1276"
+    },
+    {
+      "status": "??",
+      "path": "docker/probe-correlation.mjs",
+      "category": "operator validation tooling",
+      "candidate_disposition": "retain for reproducible local acceptance; not copied to runtime image",
+      "sha256": "76a220f1de01086148d4c04757720e0332cfa18d4a5caf7dd693dccc81be73fd"
+    },
+    {
+      "status": "??",
+      "path": "docker/seed-pagespeed.mjs",
+      "category": "operator validation tooling",
+      "candidate_disposition": "retain for reproducible local acceptance; not copied to runtime image",
+      "sha256": "ed181dc417a3c6f3eeafb3f389f9b86a6cd763ba60e977cf9979e682a97f5af5"
+    },
+    {
+      "status": "??",
+      "path": "docker/verify-container.mjs",
+      "category": "operator validation tooling",
+      "candidate_disposition": "retain for reproducible local acceptance; not copied to runtime image",
+      "sha256": "3d26f833eb02854e61e2909dc32eff06dde4cd4829ce5cefc8e32695f1957c66"
+    },
+    {
+      "status": "??",
+      "path": "docker/verify-correlation.mjs",
+      "category": "operator validation tooling",
+      "candidate_disposition": "retain for reproducible local acceptance; not copied to runtime image",
+      "sha256": "0faaa604d7e51ade40c946e3c369de99ea4aef0592880f81efb0d0200004d293"
+    },
+    {
+      "status": "??",
+      "path": "docs/.DS_Store",
+      "category": "local artifact",
+      "candidate_disposition": "exclude from release; Finder metadata",
+      "sha256": "67109b622c92aa6ca05d0411da99459c916f8c9a02e2b76ce0d49341f3bd532d"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/.env.example.diff",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "d84b65d9d2317bf08c93b1eb52a7bc6d179413d520b58ac599307761dbe069ca"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/README.md",
+      "category": "documentation",
+      "candidate_disposition": "repository documentation; not runtime image",
+      "sha256": "910d741c9cade00dae558cc6c7df4985d5c849e2c834d842ae2e002ae71054eb"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/SHA256SUMS",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "7024c961cc6ca4e5206f7ae86df0651f8443d9e567853680e8952c909835f564"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/baseline-image.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "38560df4c9559d75cd8f37bd0bd68586a9261d59e7a51689b7cee932f408f86b"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/baseline-source/.env.example",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "95e7bf39276d40e6551e2987ea1642cf78205628a94774100d690647c858dd25"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/baseline-source/Dockerfile",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "f552203d8edb163a8519aeba8385982a88f091b67dafa89d8b9cd7ce53903fb1"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/baseline-source/package-lock.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "e7f10c2705c4af47e2f9dd8a2dc2588e989fb349b941e9e07fb84b00898a8806"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/baseline-source/package.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "9f81202c42e15a7c6678fd979da56aef38c4cf622207adbc8f073bda52fee8da"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/baseline-source/src/a2a.ts",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "bad44cbf37963643e709d7cdb67d605b9d5b8951acc482b512e86657340835b0"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/baseline-source/src/connectors/pagespeed.ts",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "6f085665326a7885a94c14d23008e2324b80f994bb90ea43036a2ef7e4e01689"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/baseline-source/src/index.ts",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "86c23cfa592777001eb74b14e05e44e17264ff48f011de7bcf47c53627bc1879"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/baseline-source/src/monitoring.ts",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "1086b1bd63774d7682e87cce3e2ed3a28615ecfe37d9767f4036614beb8ba17f"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/baseline-source/src/pagespeed/service.ts",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "6ff738dfb145e6ac8baf3f866f1d16c93ce37d701909eaa05e4fe5e4a6b064aa"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/baseline-source/src/pagespeed/store.ts",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "54be2835950b5855644adc8b6e779e5a398ac289f990f615f2f302504b61401c"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/baseline-source/src/server.ts",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "b0b75fe3da4fa3b14c6761667720942f1cf4d631a4559b85dcda7c6f4ecfbdef"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/baseline-source/src/ssrf.ts",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "16bb2b16dd4a8cea0ebc970ad35abd6c40154a0b28130d71b0ce78c07b4f4185"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/baseline-tests.log",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "587eb8db1f05c0bbe63044679f332e555ea8ec0a3dce94fd5c4ef980ee2981ef"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/baseline.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "73a251a8f5ca1cd4688f4200854437ea9f2ccfa56281454e99d9cf21b244872a"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/build.log",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "66bf3c454efb22d4628316829eac07e6a4b7cba55dd67c643b83eb66ae8181b4"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/builder-build.log",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "9cde3de672be767474f06a5dcc076c57ddcad50b39b6e8245cb5f40ad043c9b2"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/container-correlation.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "14477a3abf218cf2f33b43e3d909ba6fc8fd3ebf6a504de5cbec31ecbb6380fc"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/container-correlation.log",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "6ef3fc2f5a4d8e4c08a06ed56562a01a5b2223a388032ab125f462121dbacbe4"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/container-events.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "f6cebfd4bb8f6b13f27f23ba86487088b656aa8a66e9b4617ca1e414ea13eab3"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/container-smoke.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "527f5bfe24da0fb21338f65a8ed2acaea9a6c9acc49a489cca429f2edaccb634"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/container-smoke.log",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "527f5bfe24da0fb21338f65a8ed2acaea9a6c9acc49a489cca429f2edaccb634"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/docker-build.log",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "dcb3eb9ed9cc1adb6b77e88c7a2b5538469c0df977c00bcaf7ef63599bd84e77"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/example-trace.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "a4231e4bc8a33f06e2412fd784f8b3bd252df24dd05af2fbf8df4ac3375a65c7"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/frozen-db-volume.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "2c71ac43b986c0036df61265a21488ee5ec0338e049fda68e401feeb3728193b"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/http-trace-tests.log",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "a3e662eea36ac6fdf8df10201a062436d87a915ee4275b6f67836d2c80542f71"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/image-after.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "320ea6bbe2825131e98105e809f1fb46ab06a677441b1835778060830bea42f2"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/image-before.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "8f8ca228320b0f6e6df87fbf03bbba8a55533f855a92face96861ecc738c420a"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/linux-tests.log",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "7f3a848c1f1f88b8d2cf9d8807fc67aad86a3c7fab52d5255dea17705de40e18"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/regression-first.log",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "9ce8513045bb4c7456562ccf817c648c99f710f6fdaea29675945ffb1c787ab4"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/runtime-inventory.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "c4f319137636f9d1a85e8086aea46009ebf90832319cbc55bc66a936ddb5d30e"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/security-comparison.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "8ab0c8dc299032b9c1d06e226c9e437f1c85daf33f89ffc6b791825ade62b1b6"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/security-validation.log",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "72a8bcda6c607145a58a6aa26464d6ebd4c9ebb9bdd3ebdfb12c11423213fb92"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/src-a2a.ts.diff",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "f6a9507df43a4f6b7784ed8689c10dab27749ca0501a401d6259d3c92a3affbf"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/src-connectors-pagespeed.ts.diff",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "a6dccc288c50cfa26b6c0f5c77f991b5e085827b8fe1f2dedb25ca6dd271719b"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/src-index.ts.diff",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "99eae9cfe5bcd617c617af94b373babda6eeedff4d405275fcbabe46884b79f5"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/src-monitoring.ts.diff",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "bacf5ebf135324e6311586cf2661d3561ef4be3e5852d42cfb24a9bee566024a"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/src-pagespeed-service.ts.diff",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "91dbd9d89912219134aabac87389914bd72102591129402b482df728689f7f0c"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/src-pagespeed-store.ts.diff",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "0559f608c1750cca4ecab80c47562c933e4070c7867f2d4991dae2728b292de6"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/src-server.ts.diff",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "bef55e02a81d850388671b706771edec583470e301afb2f964a6d182df4a6d14"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/src-ssrf.ts.diff",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "dd478f3a5191c9b98b5418f0ca120177d98a1948df31b8a7888ff54c2bde1807"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/tests.log",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "2ed71b464e397a78a3079be072ad652b34d0e2c5e3c40e1cba2090ef40b35f87"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/trivy-after.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "88aaae41c3a2b32784b7847c6abac861ad469e3538449099dce40c65f9bd266c"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/trivy-before.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "349ba14cd29496b82043c38a934339a5c7aa5f128b22f312f4b33f8b3a7bc331"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/trivy-db.txt",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "13792203c502ef95e1aa8d5f9705d0978d93354fc78bdc4c33fa08de0fe9e5c3"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/typecheck.log",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "6f667f0ee10a5c77be117082023710f38cf1a636f17222f38be3ca4c6ec15868"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/validation.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "358d0b3ec9f6d2aae695afd81bcba1502aa83ee9883640806e744b19d7f7376f"
+    },
+    {
+      "status": "??",
+      "path": "docs/pagespeed-connector-v1.md",
+      "category": "documentation",
+      "candidate_disposition": "repository documentation; not runtime image",
+      "sha256": "c90de5fc2d4ae3b9514425e32d57055431631aec25c6166750fc17ba43d1591d"
+    },
+    {
+      "status": "??",
+      "path": "docs/pagespeed-logql.md",
+      "category": "documentation",
+      "candidate_disposition": "repository documentation; not runtime image",
+      "sha256": "1f43a355436d2d154c6d94ab629fcbecb20ea5fa6a65c65630dd30b30ed3b77e"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/build.log",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/container-acceptance.log",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/container-smoke.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/container-source-match.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/correlation-acceptance.log",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/correlation/container-correlation.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/correlation/container-events.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/correlation/example-trace.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/docker-build.log",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/image-dist-hashes.txt",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/image-identity.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/libacl-runtime-review.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/libacl-runtime-review.mjs",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/linux-builder-build.log",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/npm-audit-full.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/npm-audit-production.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/npm-tree.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/regression-linux.log",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/regression-local-verified.log",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/regression-local.log",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/runtime-inventory.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/source-dist-hashes.txt",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/sqlite-backup-restore-test.mjs",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/sqlite-backup-restore.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/sqlite-backup-restore.log",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/trivy-comparison-summary.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/trivy-comparison/after-findings.csv",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/trivy-comparison/after-findings.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/trivy-comparison/after-groups.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/trivy-comparison/before-findings.csv",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/trivy-comparison/before-findings.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/trivy-comparison/before-groups.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/trivy-comparison/comparison.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/trivy-current-db-download.log",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/trivy-current.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/trivy-frozen.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/typecheck.log",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-readiness-2026-12-10.md",
+      "category": "documentation",
+      "candidate_disposition": "repository documentation; not runtime image",
+      "sha256": "5fb5b798d6f4d70bd68c65f29a829de3c02646808807069ff1e9afe297de54a8"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/.DS_Store",
+      "category": "local artifact",
+      "candidate_disposition": "exclude from release; Finder metadata",
+      "sha256": "cb44869893a9c9d5770a23030202d51cc5a7d489b51fe87957d951e93ee8e888"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/container-hardening-2026-12-09.md",
+      "category": "documentation",
+      "candidate_disposition": "repository documentation; not runtime image",
+      "sha256": "2b4a0a56cc6476f0859537d39282ddc1a4c277000fbf107283ab320fb413834f"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/container-image-2026-12-09.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "c355868da81448a795f9486db001e62cd06e55715fb195902bc429ada6f6c50f"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/container-npm-audit-2026-12-09.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "107490f7688fe11090f8eb6d6cbfec64523c6326ae806e381d4e79b64b454045"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/container-runtime-inventory-2026-12-09.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "a719039d244a0c7e350043e0dbd5236a1d224d5c3dcc7e9e816df2dcf951d279"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/container-smoke-2026-12-09.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "7b822019293a412fbd60b744490ad76b89e6231cb50353e1fdc459b4dc192c30"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/dependency-remediation-2026-12-09.md",
+      "category": "documentation",
+      "candidate_disposition": "repository documentation; not runtime image",
+      "sha256": "a45688a9a5c51595e14b35fec080d6a60223139658fff99abd90a866e115ad3d"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/npm-audit-2026-12-09.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "ceb36501bdc63767df7c88972f77cb2dcde96e58247d6c49d0ca6cfa4afdad51"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/npm-audit-production-2026-12-09.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "d6724ec0358c04f2f5a628f81b2bbdcfb799a9663f7e90cd58e01372f874db49"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/npm-audit-vitest-after-2026-12-09.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "107490f7688fe11090f8eb6d6cbfec64523c6326ae806e381d4e79b64b454045"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/npm-audit-vitest-before-2026-12-09.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "ceb36501bdc63767df7c88972f77cb2dcde96e58247d6c49d0ca6cfa4afdad51"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/npm-audit-vitest-production-after-2026-12-09.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "107490f7688fe11090f8eb6d6cbfec64523c6326ae806e381d4e79b64b454045"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/npm-audit-vitest-production-before-2026-12-09.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "d6724ec0358c04f2f5a628f81b2bbdcfb799a9663f7e90cd58e01372f874db49"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/README.md",
+      "category": "documentation",
+      "candidate_disposition": "repository documentation; not runtime image",
+      "sha256": "07f9d5abae1cf21bc8d51fac9c6795dcf8e830a84f3801bcbd9863b66f813ac8"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/SHA256SUMS",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "a7ab93da2b4cf765ef7cdda557197c00a11a4bdc53641f2f220f6ee817ac535f"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/after-findings.csv",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "8d61a82ba19166c3ca488008d67485f17948b7118616aa3fc25a3ff511ea99c9"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/after-findings.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "bd5f171ba992c55fb702e8bbef0a9160e538bd0e11e2bbecc960067afd75dc49"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/after-groups.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "5e909916b7d35cfee26c3a4cdbeae973851dff063bbc99e84617aac8f5d91455"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/applicability-package-content.txt",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "b4f7c48f28d57caa95277dfaf640643d788661d9034715edc8cb41f889b64970"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/before-findings.csv",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "9cbc2b40495cd1e708213bf57feaa9c6bfe4f0f739b546a43a99d41f2b0b3f25"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/before-findings.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "d7e91a7a24a9292a964211c8aeb969d8c1a33d834b6dc8c20b689d77437400f5"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/before-groups.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "ada606444df44346f9b8dceec01e3395f262c477493f6747795e3dcb7059e6a9"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/comparison.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "5349b771e84ddd82de5cbfa5f2e251ea30c207c26b17543606d90c96a564628b"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/container-smoke.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "89f80bc1161e041f2643126a327eca04c3e1cfd31dca1b718ff654c2895dbff1"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/docker-build.log",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "2ccaa076009ec8c79678a80527e9c40a7a12203cb6d605b1b6691dbcc6897173"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/live-security-update-check.txt",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "8217f52a0966e1c53da3eb2e2d63ccc88ec735711ceeaeeacd589747d5c9c392"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/original-global-tools.txt",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "08a829a0ca10702d5d260355edc1b15db196123189906acd08e63d5b88fa5c6b"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/original-image.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "c68c7db3e63f40e43daeed21af6cbdfcddbfdc46971594f16db9921a4b95b0ac"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/original-package-content.txt",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "fab15b0cae4d7f424b058fff10dc93cf9d8660d900f867e8932e3811beb0f568"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/os-package-diff.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "dee583c64abbb96299671e4c83b38a146093eb6b3968e1a8829a0b23a05c4c21"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/perl-package-content.txt",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "d5649760f47a4ef08e98229ee0d30d7320d92b8eef400aa7edf3aa942e557b2e"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/remaining-assessments.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "21afed1ac5d1baa194384b27fd22923ef0c7a27a86f752bb73c219cbe25981da"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/remediated-image.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "8f8ca228320b0f6e6df87fbf03bbba8a55533f855a92face96861ecc738c420a"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/removed-global-package-inventory.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "92fb69965c66e6c41b5148c92604c3f6da0c147f3f7593df6e8882ab0b859d41"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/runtime-inventory.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "502969569b4ab630df414e511760e1ff833e5ebb7260f502802bc3d9c329b417"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/runtime-linkage.txt",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "3f557352eb1887b206291fd66b0791c8fa76a480f19ff70eaea09e407e350caf"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/trivy-after.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "ca5a6666f7ea4e78d30346070b7f36d1492431fc29b66e63d6935ebba20699ed"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/trivy-before.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "644ed53f73ce6b1918661c7fc441d7ed052aa933e55e22497511b3d4c0378f6d"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/trivy-db-after.txt",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "13792203c502ef95e1aa8d5f9705d0978d93354fc78bdc4c33fa08de0fe9e5c3"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/trivy-db.txt",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "13792203c502ef95e1aa8d5f9705d0978d93354fc78bdc4c33fa08de0fe9e5c3"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/validation.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve byte-for-byte; evidence only, not runtime image",
+      "sha256": "cf1e615807d3e9ee5ddbc3fea101e7f211fa54b5e74e19b477ed58208468af34"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/vitest-migration-2026-12-09.md",
+      "category": "documentation",
+      "candidate_disposition": "repository documentation; not runtime image",
+      "sha256": "8ce334e6d4a03cf15cea28e44a86c97f419ae41990b78a8340bdb8d2377d5d6c"
+    },
+    {
+      "status": "??",
+      "path": "docs/tool-definition-quality.md",
+      "category": "documentation",
+      "candidate_disposition": "repository documentation; not runtime image",
+      "sha256": "eb7f196069c1b8b4f5a9818572293e72802abbfd29627fd0a8a7a9723f6d6367"
+    },
+    {
+      "status": "??",
+      "path": "src/a2a.test.ts",
+      "category": "tests",
+      "candidate_disposition": "retain in repository; not copied to runtime image",
+      "sha256": "4da14c51e87c53df3517419a412ace8327dff71cd7ec31e6fafef97e38d10035"
+    },
+    {
+      "status": "??",
+      "path": "src/connectors/base.ts",
+      "category": "product code / fixture",
+      "candidate_disposition": "candidate source; fixture retained for contract regression",
+      "sha256": "9bb7f4ca05f172c4cde2276eb0a8e392ec6535c5462cccad71892f469289276a"
+    },
+    {
+      "status": "??",
+      "path": "src/connectors/pagespeed.ts",
+      "category": "product code / fixture",
+      "candidate_disposition": "candidate source; fixture retained for contract regression",
+      "sha256": "3dd120b2838cce17dccbb9a6cde1027642a7323f28a332d5f9cf1a193aead5a9"
+    },
+    {
+      "status": "??",
+      "path": "src/fixtures/mcp-zod3-contract.json",
+      "category": "product code / fixture",
+      "candidate_disposition": "candidate source; fixture retained for contract regression",
+      "sha256": "107ae6bc7d8cbad137c77d4f845b2eb9090b28676d4b0b0c4d7063576aeb0851"
+    },
+    {
+      "status": "??",
+      "path": "src/pagespeed/config.ts",
+      "category": "product code / fixture",
+      "candidate_disposition": "candidate source; fixture retained for contract regression",
+      "sha256": "cfba87fc276f27ce5e5bc185f19a1a7cf66e70298e86a421ac7d61dde87fcf3e"
+    },
+    {
+      "status": "??",
+      "path": "src/pagespeed/connector.test.ts",
+      "category": "tests",
+      "candidate_disposition": "retain in repository; not copied to runtime image",
+      "sha256": "f7cbc408d08e4a5152a5162bd516e0673bb34742a04588d456c29a30766354c2"
+    },
+    {
+      "status": "??",
+      "path": "src/pagespeed/context.ts",
+      "category": "product code / fixture",
+      "candidate_disposition": "candidate source; fixture retained for contract regression",
+      "sha256": "e4469b30c088b62c4ccc0fdc703fc1e1b553b671de10ed2f4b4c0ebf63845c38"
+    },
+    {
+      "status": "??",
+      "path": "src/pagespeed/fixture.test-helper.ts",
+      "category": "tests",
+      "candidate_disposition": "retain in repository; not copied to runtime image",
+      "sha256": "578ef964d3d1bdb6f4e938a6b455fd7201d2754c8cae7c98ab573795ea83554d"
+    },
+    {
+      "status": "??",
+      "path": "src/pagespeed/http.test.ts",
+      "category": "tests",
+      "candidate_disposition": "retain in repository; not copied to runtime image",
+      "sha256": "4fc0f431f0548d08a9d2d505b95c4f5e2e06bc02168a36ec9616f5cb250c42c5"
+    },
+    {
+      "status": "??",
+      "path": "src/pagespeed/mcp.test.ts",
+      "category": "tests",
+      "candidate_disposition": "retain in repository; not copied to runtime image",
+      "sha256": "fe8dd00dec1acbb6e14d694e4926fc01a267e450e1f65149d798adc582dbf239"
+    },
+    {
+      "status": "??",
+      "path": "src/pagespeed/mcp.ts",
+      "category": "product code / fixture",
+      "candidate_disposition": "candidate source; fixture retained for contract regression",
+      "sha256": "b36b30f48bbf1c235ae0a4e3b65ade44d65bd23df8093247c1d2072f9df6ba1a"
+    },
+    {
+      "status": "??",
+      "path": "src/pagespeed/migrations.ts",
+      "category": "product code / fixture",
+      "candidate_disposition": "candidate source; fixture retained for contract regression",
+      "sha256": "de4cbdb4dfb3ae44fa074e149a0890be19812ad39e52747c5260e50a5d32c048"
+    },
+    {
+      "status": "??",
+      "path": "src/pagespeed/model.ts",
+      "category": "product code / fixture",
+      "candidate_disposition": "candidate source; fixture retained for contract regression",
+      "sha256": "0d50142327287490a13abf1c49e9489e03780763edbba4bc54a5e0f58a8966bf"
+    },
+    {
+      "status": "??",
+      "path": "src/pagespeed/monitoring.test.ts",
+      "category": "tests",
+      "candidate_disposition": "retain in repository; not copied to runtime image",
+      "sha256": "3ae59bc55b680d75ab37d6e390c54a0ce10a8cc437251890cce249c69b27736f"
+    },
+    {
+      "status": "??",
+      "path": "src/pagespeed/security.ts",
+      "category": "product code / fixture",
+      "candidate_disposition": "candidate source; fixture retained for contract regression",
+      "sha256": "4a2d8ae8de3439a4e4cbc89a1f629bb147239dd31b18526ca761b89655d4922d"
+    },
+    {
+      "status": "??",
+      "path": "src/pagespeed/service.test.ts",
+      "category": "tests",
+      "candidate_disposition": "retain in repository; not copied to runtime image",
+      "sha256": "ece2c2cb87c9b55bce0d82bfe3bfae38c1d7f85bca5e2e363076499a8f775a31"
+    },
+    {
+      "status": "??",
+      "path": "src/pagespeed/service.ts",
+      "category": "product code / fixture",
+      "candidate_disposition": "candidate source; fixture retained for contract regression",
+      "sha256": "bba3846e7bab2aa35702bf26acfc277d670b026be5b90501c572b20515fa59b9"
+    },
+    {
+      "status": "??",
+      "path": "src/pagespeed/store.ts",
+      "category": "product code / fixture",
+      "candidate_disposition": "candidate source; fixture retained for contract regression",
+      "sha256": "8796ece1a4d665140d7c7714db76c5bd44892c7b59e2f9cd470e341ed5a25cfd"
+    },
+    {
+      "status": "??",
+      "path": "src/pagespeed/trace.test.ts",
+      "category": "tests",
+      "candidate_disposition": "retain in repository; not copied to runtime image",
+      "sha256": "0af140cce76bfc3eb963f1184b3c2bcd976e050edc8e2038d2f0e239f3c60bbf"
+    },
+    {
+      "status": "??",
+      "path": "src/schema-compat.test.ts",
+      "category": "tests",
+      "candidate_disposition": "retain in repository; not copied to runtime image",
+      "sha256": "8d9300eb7e048663b0bbce88aac0faa2dbc484a298a947131abb3ad161ade6ec"
+    },
+    {
+      "status": "??",
+      "path": "src/server.test.ts",
+      "category": "tests",
+      "candidate_disposition": "retain in repository; not copied to runtime image",
+      "sha256": "0c261290bdde3083810cf4c1496b19fcdb8159a472ce5b33de8b7564e9d8c505"
+    },
+    {
+      "status": "??",
+      "path": "src/shutdown.ts",
+      "category": "product code / fixture",
+      "candidate_disposition": "candidate source; fixture retained for contract regression",
+      "sha256": "7bb0062222cde79116d19209a30478029d61eacce3a6f59aec0791b11f71d940"
+    },
+    {
+      "status": "??",
+      "path": "src/stdio.test.ts",
+      "category": "tests",
+      "candidate_disposition": "retain in repository; not copied to runtime image",
+      "sha256": "c6ab7a84764b0ea7fde98168932be31311151a443cc59161de11bef6faa51b4c"
+    },
+    {
+      "status": "??",
+      "path": "src/trace-http.test.ts",
+      "category": "tests",
+      "candidate_disposition": "retain in repository; not copied to runtime image",
+      "sha256": "011dcd43addf8acf1f7c2a95a5301faea06656191611e780185292bf344c1a93"
+    },
+    {
+      "status": "??",
+      "path": "src/trace-http.ts",
+      "category": "product code / fixture",
+      "candidate_disposition": "candidate source; fixture retained for contract regression",
+      "sha256": "fbcbfe156cb523e26c965f6203701295be4aed01512326b8c7618427843b71ce"
+    },
+    {
+      "status": "??",
+      "path": "src/trace-ssrf.test.ts",
+      "category": "tests",
+      "candidate_disposition": "retain in repository; not copied to runtime image",
+      "sha256": "0f61827832143f9197ef8cebb4e1b37903815cd276b9250f9cd99a3b6b723a77"
+    },
+    {
+      "status": "??",
+      "path": "src/trace-transport.ts",
+      "category": "product code / fixture",
+      "candidate_disposition": "candidate source; fixture retained for contract regression",
+      "sha256": "b451be58b5afa1ad76e7ff671e2d94b2ed84f4a090b3e2ceaa40e819d6f84549"
+    },
+    {
+      "status": "??",
+      "path": "src/trace.test.ts",
+      "category": "tests",
+      "candidate_disposition": "retain in repository; not copied to runtime image",
+      "sha256": "68719114576e31af5853e59d09f1481c35a99c9e70d1db436ccc38f16b9d5a94"
+    },
+    {
+      "status": "??",
+      "path": "src/trace.ts",
+      "category": "product code / fixture",
+      "candidate_disposition": "candidate source; fixture retained for contract regression",
+      "sha256": "a428aaf4f59555f10e52c86e4d8d8178c2ad7db19d92be4a373fdec8939603d9"
+    },
+    {
+      "status": "??",
+      "path": "src/validation.test.ts",
+      "category": "tests",
+      "candidate_disposition": "retain in repository; not copied to runtime image",
+      "sha256": "4f50f349ecc5b77edf17c69f9fb9fc8b892e7f92054c4983dbf3b83c3c83b0a4"
+    },
+    {
+      "status": "??",
+      "path": "src/validation.ts",
+      "category": "product code / fixture",
+      "candidate_disposition": "candidate source; fixture retained for contract regression",
+      "sha256": "9148d00811b0d10bbac43d822f95572c17e44c1fa8ca2e37a6f20a9bc105db43"
+    },
+    {
+      "status": "??",
+      "path": "trivy-website-mcp-report.json",
+      "category": "historical source report",
+      "candidate_disposition": "preserve original; evidence only, not runtime image",
+      "sha256": "ea6306bf2f378c8a6aab7aa7a3129e302263fd98247a78a9bab03fd2fd6c055d"
+    },
+    {
+      "status": "??",
+      "path": "tsconfig.build.json",
+      "category": "configuration / manifest",
+      "candidate_disposition": "candidate config; review values; do not include local secrets",
+      "sha256": "6b81614e9c5ee047b3c639bd4d8a5a0b8aaf4098cff5d420aa618b432aeb74bd"
+    },
+    {
+      "status": "??",
+      "path": "vitest.config.ts",
+      "category": "configuration / manifest",
+      "candidate_disposition": "candidate config; review values; do not include local secrets",
+      "sha256": "c40dde28b7b16cc4d7ad75efa0b255e7e3682142aa0b64e92e4e8a0d223de860"
+    }
+  ],
+  "credential_pattern_hits": [],
+  "absolute_user_path_hits": [
+    "docs/correlation/2026-12-10/baseline-tests.log",
+    "docs/correlation/2026-12-10/http-trace-tests.log",
+    "docs/correlation/2026-12-10/regression-first.log",
+    "docs/correlation/2026-12-10/tests.log",
+    "docs/release-readiness-2026-12-10.md"
+  ],
+  "local_artifacts_excluded": [
+    ".DS_Store",
+    "docs/.DS_Store",
+    "docs/security/.DS_Store"
+  ],
+  "container_archives_and_scanner_databases": "not present in Git status; image archive remains under /tmp, Trivy databases are Docker volumes",
+  "notes": [
+    "No path was reset, staged, committed, tagged, or pushed.",
+    "mcp-registry-key.pem was not read; it is excluded by .gitignore and absent from status.",
+    "API-key strings in .env.example and README are examples/placeholders, not secrets."
+  ],
+  "current_status_count_at_review_update": 208,
+  "current_paths_at_review_update": [
+    {
+      "status": " M",
+      "path": ".env.example",
+      "category": "configuration / manifests",
+      "candidate_disposition": "candidate configuration; never include local secrets"
+    },
+    {
+      "status": " M",
+      "path": ".gitignore",
+      "category": "configuration / manifests",
+      "candidate_disposition": "candidate configuration; never include local secrets"
+    },
+    {
+      "status": " M",
+      "path": "Dockerfile",
+      "category": "configuration / manifests",
+      "candidate_disposition": "candidate configuration; never include local secrets"
+    },
+    {
+      "status": " M",
+      "path": "README.md",
+      "category": "other",
+      "candidate_disposition": "manual release review required"
+    },
+    {
+      "status": " M",
+      "path": "package-lock.json",
+      "category": "configuration / manifests",
+      "candidate_disposition": "candidate configuration; never include local secrets"
+    },
+    {
+      "status": " M",
+      "path": "package.json",
+      "category": "configuration / manifests",
+      "candidate_disposition": "candidate configuration; never include local secrets"
+    },
+    {
+      "status": " M",
+      "path": "src/a2a.ts",
+      "category": "product code / fixture",
+      "candidate_disposition": "candidate source; fixture retained for contract regression"
+    },
+    {
+      "status": " M",
+      "path": "src/index.ts",
+      "category": "product code / fixture",
+      "candidate_disposition": "candidate source; fixture retained for contract regression"
+    },
+    {
+      "status": " M",
+      "path": "src/monitoring.test.ts",
+      "category": "tests",
+      "candidate_disposition": "retain in repository; not copied to runtime image"
+    },
+    {
+      "status": " M",
+      "path": "src/monitoring.ts",
+      "category": "product code / fixture",
+      "candidate_disposition": "candidate source; fixture retained for contract regression"
+    },
+    {
+      "status": " M",
+      "path": "src/server.ts",
+      "category": "product code / fixture",
+      "candidate_disposition": "candidate source; fixture retained for contract regression"
+    },
+    {
+      "status": " M",
+      "path": "src/ssrf.test.ts",
+      "category": "tests",
+      "candidate_disposition": "retain in repository; not copied to runtime image"
+    },
+    {
+      "status": " M",
+      "path": "src/ssrf.ts",
+      "category": "product code / fixture",
+      "candidate_disposition": "candidate source; fixture retained for contract regression"
+    },
+    {
+      "status": "??",
+      "path": ".DS_Store",
+      "category": "local artifact",
+      "candidate_disposition": "exclude from release; Finder metadata"
+    },
+    {
+      "status": "??",
+      "path": ".dockerignore",
+      "category": "configuration / manifests",
+      "candidate_disposition": "candidate configuration; never include local secrets"
+    },
+    {
+      "status": "??",
+      "path": "MCP_SERVER_GRUNDLAGEN.md",
+      "category": "other",
+      "candidate_disposition": "manual release review required"
+    },
+    {
+      "status": "??",
+      "path": "compose.pagespeed.yaml",
+      "category": "configuration / manifests",
+      "candidate_disposition": "candidate configuration; never include local secrets"
+    },
+    {
+      "status": "??",
+      "path": "docker/analyze-trivy.py",
+      "category": "operator validation tooling",
+      "candidate_disposition": "retain for reproducible local acceptance; not copied to runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docker/healthcheck.mjs",
+      "category": "runtime healthcheck",
+      "candidate_disposition": "included in runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docker/inventory-container.mjs",
+      "category": "operator validation tooling",
+      "candidate_disposition": "retain for reproducible local acceptance; not copied to runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docker/probe-container.mjs",
+      "category": "operator validation tooling",
+      "candidate_disposition": "retain for reproducible local acceptance; not copied to runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docker/probe-correlation.mjs",
+      "category": "operator validation tooling",
+      "candidate_disposition": "retain for reproducible local acceptance; not copied to runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docker/seed-pagespeed.mjs",
+      "category": "operator validation tooling",
+      "candidate_disposition": "retain for reproducible local acceptance; not copied to runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docker/verify-container.mjs",
+      "category": "operator validation tooling",
+      "candidate_disposition": "retain for reproducible local acceptance; not copied to runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docker/verify-correlation.mjs",
+      "category": "operator validation tooling",
+      "candidate_disposition": "retain for reproducible local acceptance; not copied to runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/.DS_Store",
+      "category": "local artifact",
+      "candidate_disposition": "exclude from release; Finder metadata"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/.env.example.diff",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/README.md",
+      "category": "documentation",
+      "candidate_disposition": "repository documentation; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/SHA256SUMS",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/baseline-image.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/baseline-source/.env.example",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/baseline-source/Dockerfile",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/baseline-source/package-lock.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/baseline-source/package.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/baseline-source/src/a2a.ts",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/baseline-source/src/connectors/pagespeed.ts",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/baseline-source/src/index.ts",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/baseline-source/src/monitoring.ts",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/baseline-source/src/pagespeed/service.ts",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/baseline-source/src/pagespeed/store.ts",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/baseline-source/src/server.ts",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/baseline-source/src/ssrf.ts",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/baseline-tests.log",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/baseline.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/build.log",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/builder-build.log",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/container-correlation.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/container-correlation.log",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/container-events.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/container-smoke.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/container-smoke.log",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/docker-build.log",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/example-trace.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/frozen-db-volume.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/http-trace-tests.log",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/image-after.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/image-before.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/linux-tests.log",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/regression-first.log",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/runtime-inventory.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/security-comparison.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/security-validation.log",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/src-a2a.ts.diff",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/src-connectors-pagespeed.ts.diff",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/src-index.ts.diff",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/src-monitoring.ts.diff",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/src-pagespeed-service.ts.diff",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/src-pagespeed-store.ts.diff",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/src-server.ts.diff",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/src-ssrf.ts.diff",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/tests.log",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/trivy-after.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/trivy-before.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/trivy-db.txt",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/typecheck.log",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/correlation/2026-12-10/validation.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/pagespeed-connector-v1.md",
+      "category": "documentation",
+      "candidate_disposition": "repository documentation; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/pagespeed-logql.md",
+      "category": "documentation",
+      "candidate_disposition": "repository documentation; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/CONTAINER-ACCEPTANCE.md",
+      "category": "documentation",
+      "candidate_disposition": "repository documentation; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/DEPENDENCY-AUDIT.md",
+      "category": "documentation",
+      "candidate_disposition": "repository documentation; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/GIT-REVIEW.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/OPERATIONS-RUNBOOK.md",
+      "category": "documentation",
+      "candidate_disposition": "repository documentation; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/REGRESSION-RESULTS.md",
+      "category": "documentation",
+      "candidate_disposition": "repository documentation; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/RELEASE-CANDIDATE-SCOPE.md",
+      "category": "documentation",
+      "candidate_disposition": "repository documentation; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/RELEASE-GATE-STATUS.md",
+      "category": "documentation",
+      "candidate_disposition": "repository documentation; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/SECURITY-ASSESSMENT.md",
+      "category": "documentation",
+      "candidate_disposition": "repository documentation; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/SHA256SUMS",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/SOURCE-MANIFEST.sha256",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/SQLITE-BACKUP-RESTORE.md",
+      "category": "documentation",
+      "candidate_disposition": "repository documentation; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/build.log",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/container-acceptance.log",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/container-smoke.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/container-source-match.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/correlation-acceptance.log",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/correlation/container-correlation.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/correlation/container-events.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/correlation/example-trace.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/docker-build.log",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/image-dist-hashes.txt",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/image-identity.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/libacl-runtime-review.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/libacl-runtime-review.mjs",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/linux-builder-build.log",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/npm-audit-full.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/npm-audit-production.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/npm-tree.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/regression-linux.log",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/regression-local-verified.log",
+      "category": "local-only raw evidence",
+      "candidate_disposition": "exclude; local absolute path, use sanitized copy"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/regression-local-verified.sanitized.log",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/regression-local.log",
+      "category": "local-only raw evidence",
+      "candidate_disposition": "exclude; local absolute path, use sanitized copy"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/regression-local.sanitized.log",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/runtime-inventory.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/security-tuple-comparison.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/source-dist-hashes.txt",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/sqlite-backup-restore-test.mjs",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/sqlite-backup-restore.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/sqlite-backup-restore.log",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/sqlite-backup-restore.sanitized.log",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/trivy-comparison-summary.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/trivy-comparison/after-findings.csv",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/trivy-comparison/after-findings.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/trivy-comparison/after-groups.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/trivy-comparison/before-findings.csv",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/trivy-comparison/before-findings.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/trivy-comparison/before-groups.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/trivy-comparison/comparison.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/trivy-current-db-download.log",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/trivy-current.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/trivy-frozen.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-candidate/2026-12-10/typecheck.log",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/release-readiness-2026-12-10.md",
+      "category": "documentation",
+      "candidate_disposition": "repository documentation; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/.DS_Store",
+      "category": "local artifact",
+      "candidate_disposition": "exclude from release; Finder metadata"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/container-hardening-2026-12-09.md",
+      "category": "documentation",
+      "candidate_disposition": "repository documentation; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/container-image-2026-12-09.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/container-npm-audit-2026-12-09.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/container-runtime-inventory-2026-12-09.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/container-smoke-2026-12-09.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/dependency-remediation-2026-12-09.md",
+      "category": "documentation",
+      "candidate_disposition": "repository documentation; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/npm-audit-2026-12-09.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/npm-audit-production-2026-12-09.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/npm-audit-vitest-after-2026-12-09.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/npm-audit-vitest-before-2026-12-09.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/npm-audit-vitest-production-after-2026-12-09.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/npm-audit-vitest-production-before-2026-12-09.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/README.md",
+      "category": "documentation",
+      "candidate_disposition": "repository documentation; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/SHA256SUMS",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/after-findings.csv",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/after-findings.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/after-groups.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/applicability-package-content.txt",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/before-findings.csv",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/before-findings.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/before-groups.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/comparison.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/container-smoke.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/docker-build.log",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/live-security-update-check.txt",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/original-global-tools.txt",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/original-image.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/original-package-content.txt",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/os-package-diff.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/perl-package-content.txt",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/remaining-assessments.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/remediated-image.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/removed-global-package-inventory.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/runtime-inventory.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/runtime-linkage.txt",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/trivy-after.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/trivy-before.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/trivy-db-after.txt",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/trivy-db.txt",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/remediation-2026-12-09/validation.json",
+      "category": "historical evidence",
+      "candidate_disposition": "preserve as evidence; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/security/vitest-migration-2026-12-09.md",
+      "category": "documentation",
+      "candidate_disposition": "repository documentation; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "docs/tool-definition-quality.md",
+      "category": "documentation",
+      "candidate_disposition": "repository documentation; not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "src/a2a.test.ts",
+      "category": "tests",
+      "candidate_disposition": "retain in repository; not copied to runtime image"
+    },
+    {
+      "status": "??",
+      "path": "src/connectors/base.ts",
+      "category": "product code / fixture",
+      "candidate_disposition": "candidate source; fixture retained for contract regression"
+    },
+    {
+      "status": "??",
+      "path": "src/connectors/pagespeed.ts",
+      "category": "product code / fixture",
+      "candidate_disposition": "candidate source; fixture retained for contract regression"
+    },
+    {
+      "status": "??",
+      "path": "src/fixtures/mcp-zod3-contract.json",
+      "category": "product code / fixture",
+      "candidate_disposition": "candidate source; fixture retained for contract regression"
+    },
+    {
+      "status": "??",
+      "path": "src/pagespeed/config.ts",
+      "category": "product code / fixture",
+      "candidate_disposition": "candidate source; fixture retained for contract regression"
+    },
+    {
+      "status": "??",
+      "path": "src/pagespeed/connector.test.ts",
+      "category": "tests",
+      "candidate_disposition": "retain in repository; not copied to runtime image"
+    },
+    {
+      "status": "??",
+      "path": "src/pagespeed/context.ts",
+      "category": "product code / fixture",
+      "candidate_disposition": "candidate source; fixture retained for contract regression"
+    },
+    {
+      "status": "??",
+      "path": "src/pagespeed/fixture.test-helper.ts",
+      "category": "tests",
+      "candidate_disposition": "retain in repository; not copied to runtime image"
+    },
+    {
+      "status": "??",
+      "path": "src/pagespeed/http.test.ts",
+      "category": "tests",
+      "candidate_disposition": "retain in repository; not copied to runtime image"
+    },
+    {
+      "status": "??",
+      "path": "src/pagespeed/mcp.test.ts",
+      "category": "tests",
+      "candidate_disposition": "retain in repository; not copied to runtime image"
+    },
+    {
+      "status": "??",
+      "path": "src/pagespeed/mcp.ts",
+      "category": "product code / fixture",
+      "candidate_disposition": "candidate source; fixture retained for contract regression"
+    },
+    {
+      "status": "??",
+      "path": "src/pagespeed/migrations.ts",
+      "category": "product code / fixture",
+      "candidate_disposition": "candidate source; fixture retained for contract regression"
+    },
+    {
+      "status": "??",
+      "path": "src/pagespeed/model.ts",
+      "category": "product code / fixture",
+      "candidate_disposition": "candidate source; fixture retained for contract regression"
+    },
+    {
+      "status": "??",
+      "path": "src/pagespeed/monitoring.test.ts",
+      "category": "tests",
+      "candidate_disposition": "retain in repository; not copied to runtime image"
+    },
+    {
+      "status": "??",
+      "path": "src/pagespeed/security.ts",
+      "category": "product code / fixture",
+      "candidate_disposition": "candidate source; fixture retained for contract regression"
+    },
+    {
+      "status": "??",
+      "path": "src/pagespeed/service.test.ts",
+      "category": "tests",
+      "candidate_disposition": "retain in repository; not copied to runtime image"
+    },
+    {
+      "status": "??",
+      "path": "src/pagespeed/service.ts",
+      "category": "product code / fixture",
+      "candidate_disposition": "candidate source; fixture retained for contract regression"
+    },
+    {
+      "status": "??",
+      "path": "src/pagespeed/store.ts",
+      "category": "product code / fixture",
+      "candidate_disposition": "candidate source; fixture retained for contract regression"
+    },
+    {
+      "status": "??",
+      "path": "src/pagespeed/trace.test.ts",
+      "category": "tests",
+      "candidate_disposition": "retain in repository; not copied to runtime image"
+    },
+    {
+      "status": "??",
+      "path": "src/schema-compat.test.ts",
+      "category": "tests",
+      "candidate_disposition": "retain in repository; not copied to runtime image"
+    },
+    {
+      "status": "??",
+      "path": "src/server.test.ts",
+      "category": "tests",
+      "candidate_disposition": "retain in repository; not copied to runtime image"
+    },
+    {
+      "status": "??",
+      "path": "src/shutdown.ts",
+      "category": "product code / fixture",
+      "candidate_disposition": "candidate source; fixture retained for contract regression"
+    },
+    {
+      "status": "??",
+      "path": "src/stdio.test.ts",
+      "category": "tests",
+      "candidate_disposition": "retain in repository; not copied to runtime image"
+    },
+    {
+      "status": "??",
+      "path": "src/trace-http.test.ts",
+      "category": "tests",
+      "candidate_disposition": "retain in repository; not copied to runtime image"
+    },
+    {
+      "status": "??",
+      "path": "src/trace-http.ts",
+      "category": "product code / fixture",
+      "candidate_disposition": "candidate source; fixture retained for contract regression"
+    },
+    {
+      "status": "??",
+      "path": "src/trace-ssrf.test.ts",
+      "category": "tests",
+      "candidate_disposition": "retain in repository; not copied to runtime image"
+    },
+    {
+      "status": "??",
+      "path": "src/trace-transport.ts",
+      "category": "product code / fixture",
+      "candidate_disposition": "candidate source; fixture retained for contract regression"
+    },
+    {
+      "status": "??",
+      "path": "src/trace.test.ts",
+      "category": "tests",
+      "candidate_disposition": "retain in repository; not copied to runtime image"
+    },
+    {
+      "status": "??",
+      "path": "src/trace.ts",
+      "category": "product code / fixture",
+      "candidate_disposition": "candidate source; fixture retained for contract regression"
+    },
+    {
+      "status": "??",
+      "path": "src/validation.test.ts",
+      "category": "tests",
+      "candidate_disposition": "retain in repository; not copied to runtime image"
+    },
+    {
+      "status": "??",
+      "path": "src/validation.ts",
+      "category": "product code / fixture",
+      "candidate_disposition": "candidate source; fixture retained for contract regression"
+    },
+    {
+      "status": "??",
+      "path": "trivy-website-mcp-report.json",
+      "category": "historical source report",
+      "candidate_disposition": "preserve original; evidence only, not runtime image"
+    },
+    {
+      "status": "??",
+      "path": "tsconfig.build.json",
+      "category": "configuration / manifests",
+      "candidate_disposition": "candidate configuration; never include local secrets"
+    },
+    {
+      "status": "??",
+      "path": "vitest.config.ts",
+      "category": "configuration / manifests",
+      "candidate_disposition": "candidate configuration; never include local secrets"
+    }
+  ],
+  "credential_pattern_scan_current_changed_files": {
+    "patterns_found": [],
+    "result": "no credential patterns found"
+  },
+  "absolute_user_path_files_current_changed_files": [
+    "docs/correlation/2026-12-10/baseline-tests.log",
+    "docs/correlation/2026-12-10/http-trace-tests.log",
+    "docs/correlation/2026-12-10/regression-first.log",
+    "docs/correlation/2026-12-10/tests.log",
+    "docs/release-candidate/2026-12-10/regression-local-verified.log",
+    "docs/release-candidate/2026-12-10/regression-local.log",
+    "docs/release-readiness-2026-12-10.md"
+  ],
+  "absolute_user_path_policy": "Do not distribute raw path-bearing logs/reports; use only separately generated sanitized copies. Historical files were not edited.",
+  "local_current_db_cache": "A temporary current-DB Trivy volume may remain outside the repository because the Docker daemon stopped before cleanup could be confirmed; it is not in Git status.",
+  "docker_archive": {
+    "path": "/tmp/eyedia-rc-20261210.tar",
+    "sha256": "541837b497ff2e5e864e70fe86634c955241db18256a26526657163e4a449ab5",
+    "in_repository": false
+  }
+}

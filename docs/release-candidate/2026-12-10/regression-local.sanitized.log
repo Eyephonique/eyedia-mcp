@@ -1,0 +1,70 @@
+npm notice run eyedia-mcp@1.2.1 test
+npm notice run vitest run --silent
+
+ RUN  v5.1.2 <workspace>
+
+ ❯ src/pagespeed/http.test.ts (1 test | 1 failed) 1090ms
+   × HTTP uses current verified Bearer owner even when reusing another owner's MCP session 1087ms
+ ❯ src/trace-http.test.ts (6 tests | 6 skipped) 15009ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/trace-http.test.ts [ src/trace-http.test.ts ]
+HookTimeoutError: Hook timed out in 15000ms.
+If this is a long-running hook, pass a timeout value as the last argument or configure it globally with "hookTimeout".
+ ❯ src/trace-http.test.ts:21:1
+     19| function events():Record<string,any>[] { return logs.split("\n").flatM…
+     20| async function waitFor(test:()=>boolean) {for(let n=0;n<500;n++){if(te…
+     21| beforeAll(async()=> {
+       | ^
+     22|  dir=mkdtempSync(join(tmpdir(),"eyedia-trace-http-"));const storePath=…
+     23|  const service=new PageSpeedService({...config(),storePath},undefined,…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/pagespeed/http.test.ts > HTTP uses current verified Bearer owner even when reusing another owner's MCP session
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ src/pagespeed/http.test.ts:65:28
+     63|     await client.close().catch(() => {});
+     64|     child.kill("SIGTERM"); await new Promise<void>(resolve => { if (ch…
+     65|     expect(child.exitCode).toBe(0);
+       |                            ^
+     66|     expect(child.signalCode).toBeNull();
+     67|     rmSync(dir, { recursive: true });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 1 unhandled error during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯⎯ Uncaught Exception ⎯⎯⎯⎯⎯
+Error: listen EPERM: operation not permitted 127.0.0.1
+ ❯ Server.setupListenHandle [as _listen2] node:net:1986:21
+ ❯ listenInCluster node:net:2065:12
+ ❯ node:net:2274:7
+ ❯ processTicksAndRejections node:internal/process/task_queues:90:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'EPERM', errno: -1, syscall: 'listen', address: '127.0.0.1' }
+This error originated in "src/trace-http.test.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  2 failed | 14 passed (16)
+      Tests  1 failed | 222 passed | 6 skipped (229)
+     Errors  1 error
+   Start at  14:07:52
+   Duration  16.08s (tests 76%, import 22%, transform 2%, worker 1%)
+

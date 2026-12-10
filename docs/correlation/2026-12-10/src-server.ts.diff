@@ -1,0 +1,59 @@
+--- docs/correlation/2026-12-10/baseline-source/src/server.ts	2026-12-10 01:22:05
++++ src/server.ts	2026-12-10 01:25:18
+@@ -1,3 +1,4 @@
++import { withSpan } from "./trace.js";
+ import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+ import { z } from "zod";
+ import { registerPageSpeed, performanceDescription, performanceAnnotations, performanceInputSchema } from "./pagespeed/mcp.js";
+@@ -36,7 +37,7 @@
+   server.registerTool(
+     "check_ard",
+     { description: websiteDescriptions.check_ard, inputSchema: websiteInput, annotations: websiteAnnotations },
+-    async ({ url }) => {
++    ({ url }) => withSpan("website.check_ard", async () => {
+       const base = new URL(url).origin;
+       const lines: string[] = [`🔍 ARD Check for ${base}\n`];
+ 
+@@ -94,14 +95,14 @@
+       }
+ 
+       return { content: [{ type: "text", text: lines.join("\n") }] };
+-    }
++    })
+   );
+ 
+   // ─── check_llms_txt ─────────────────────────────────────────────────────────
+   server.registerTool(
+     "check_llms_txt",
+     { description: websiteDescriptions.check_llms_txt, inputSchema: websiteInput, annotations: websiteAnnotations },
+-    async ({ url }) => {
++    ({ url }) => withSpan("website.check_llms_txt", async () => {
+       const base = new URL(url).origin;
+       const llmsUrl = `${base}/llms.txt`;
+       const result = await tryFetch(llmsUrl);
+@@ -114,14 +115,14 @@
+       return {
+         content: [{ type: "text", text: `✅ llms.txt found: ${llmsUrl}\n\n---\n${content}` }],
+       };
+-    }
++    })
+   );
+ 
+   // ─── check_ai_readiness ─────────────────────────────────────────────────────
+   server.registerTool(
+     "check_ai_readiness",
+     { description: websiteDescriptions.check_ai_readiness, inputSchema: websiteInput, annotations: websiteAnnotations },
+-    async ({ url }) => {
++    ({ url }) => withSpan("website.check_ai_readiness", async () => {
+       const base = new URL(url).origin;
+       const checks: { label: string; ok: boolean; detail: string }[] = [];
+ 
+@@ -185,7 +186,7 @@
+       }
+ 
+       return { content: [{ type: "text", text: lines.join("\n") }] };
+-    }
++    })
+   );
+ 
+   registerPageSpeed(server, context, pagespeed);
