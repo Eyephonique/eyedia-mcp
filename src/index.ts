@@ -268,26 +268,26 @@ if (isStdio) {
     res.json({
       name: "eyedia Website Checker",
       description: "AI-readiness audit agent: validates ARD discovery files, llms.txt, Schema.org JSON-LD, and rel=\"ard\" link tags.",
-      url: "https://mcp.eyedia.de",
+      url: "https://mcp.eyedia.de/a2a",
+      version: VERSION,
+      protocolVersion: "0.2.1",
       provider: {
         organization: "eyedia",
         url: "https://eyedia.de",
       },
-      supportedInterfaces: [
-        {
-          protocol: "json-rpc",
-          url: "https://mcp.eyedia.de/a2a",
-        },
-      ],
       capabilities: {
         streaming: false,
         pushNotifications: false,
       },
+      defaultInputModes: ["application/json", "text/plain"],
+      defaultOutputModes: ["application/json", "text/plain"],
       skills: [
         {
           id: "check_ard",
           name: "ARD Validation",
           description: "Validates ard.json and ai-catalog.json entries (URN format, required fields) and checks rel=\"ard\" in HTML head.",
+          inputModes: ["application/json", "text/plain"],
+          outputModes: ["text/plain"],
           inputSchema: {
             type: "object",
             properties: { url: { type: "string", format: "uri", description: "Website URL to check" } },
@@ -298,6 +298,8 @@ if (isStdio) {
           id: "check_llms_txt",
           name: "llms.txt Check",
           description: "Fetches /llms.txt and returns its content.",
+          inputModes: ["application/json", "text/plain"],
+          outputModes: ["text/plain"],
           inputSchema: {
             type: "object",
             properties: { url: { type: "string", format: "uri", description: "Website URL to check" } },
@@ -308,6 +310,8 @@ if (isStdio) {
           id: "check_ai_readiness",
           name: "AI Readiness Audit",
           description: "Full audit: ARD, llms.txt, robots.txt, Schema.org JSON-LD, rel=\"ard\". Returns score and improvement suggestions.",
+          inputModes: ["application/json", "text/plain"],
+          outputModes: ["text/plain"],
           inputSchema: {
             type: "object",
             properties: { url: { type: "string", format: "uri", description: "Website URL to audit" } },
@@ -315,13 +319,10 @@ if (isStdio) {
           },
         },
       ],
-      securitySchemes: {
-        apiKey: {
-          type: "apiKey",
-          description: "Discovery is public. Tool execution without API key: 3 req/min. With Bearer API key: 60 req/h. Contact hallo@eyedia.de for a free key.",
-        },
+      authentication: {
+        schemes: ["apiKey"],
+        credentials: "Discovery is public. Tool execution without API key: 3 req/min. With Bearer API key: 60 req/h. Contact hallo@eyedia.de for a free key.",
       },
-      security: [{ apiKey: [] }],
     });
   });
 
