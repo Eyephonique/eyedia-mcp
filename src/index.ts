@@ -8,6 +8,8 @@ import express, { Request, Response, NextFunction } from "express";
 import { createServer, getToolDefinitions } from "./server.js";
 import { mcpRequestLogger, setSessionClientInfo, deleteSession, touchSession } from "./monitoring.js";
 import { a2aHandler } from "./a2a.js";
+import { createAgentCard } from "./agent-card.js";
+import { initializeMetadataError } from "./mcp-input.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const pkg = JSON.parse(readFileSync(join(__dirname, "..", "package.json"), "utf-8"));
@@ -258,72 +260,14 @@ if (isStdio) {
     });
   });
 
-  // ─── A2A 1.0 Endpoint ────────────────────────────────────────────────────────
+  // ─── A2A JSON-RPC Endpoint ────────────────────────────────────────────────────────
   app.post("/a2a", authMiddleware, async (req, res) => {
     await a2aHandler(req, res);
   });
 
   // ─── A2A Agent Card ─────────────────────────────────────────────────────────
   app.get("/.well-known/agent-card.json", (_req, res) => {
-    res.json({
-      name: "eyedia Website Checker",
-      description: "AI-readiness audit agent: validates ARD discovery files, llms.txt, Schema.org JSON-LD, and rel=\"ard\" link tags.",
-      url: "https://mcp.eyedia.de/a2a",
-      version: VERSION,
-      protocolVersion: "0.2.1",
-      provider: {
-        organization: "eyedia",
-        url: "https://eyedia.de",
-      },
-      capabilities: {
-        streaming: false,
-        pushNotifications: false,
-      },
-      defaultInputModes: ["application/json", "text/plain"],
-      defaultOutputModes: ["application/json", "text/plain"],
-      skills: [
-        {
-          id: "check_ard",
-          name: "ARD Validation",
-          description: "Validates ard.json and ai-catalog.json entries (URN format, required fields) and checks rel=\"ard\" in HTML head.",
-          inputModes: ["application/json", "text/plain"],
-          outputModes: ["text/plain"],
-          inputSchema: {
-            type: "object",
-            properties: { url: { type: "string", format: "uri", description: "Website URL to check" } },
-            required: ["url"],
-          },
-        },
-        {
-          id: "check_llms_txt",
-          name: "llms.txt Check",
-          description: "Fetches /llms.txt and returns its content.",
-          inputModes: ["application/json", "text/plain"],
-          outputModes: ["text/plain"],
-          inputSchema: {
-            type: "object",
-            properties: { url: { type: "string", format: "uri", description: "Website URL to check" } },
-            required: ["url"],
-          },
-        },
-        {
-          id: "check_ai_readiness",
-          name: "AI Readiness Audit",
-          description: "Full audit: ARD, llms.txt, robots.txt, Schema.org JSON-LD, rel=\"ard\". Returns score and improvement suggestions.",
-          inputModes: ["application/json", "text/plain"],
-          outputModes: ["text/plain"],
-          inputSchema: {
-            type: "object",
-            properties: { url: { type: "string", format: "uri", description: "Website URL to audit" } },
-            required: ["url"],
-          },
-        },
-      ],
-      authentication: {
-        schemes: ["apiKey"],
-        credentials: "Discovery is public. Tool execution without API key: 3 req/min. With Bearer API key: 60 req/h. Contact hallo@eyedia.de for a free key.",
-      },
-    });
+    res.json(createAgentCard(VERSION));
   });
 
   // ─── /.well-known/mcp.json — newer MCP discovery format ────────────────────
@@ -355,6 +299,16 @@ if (isStdio) {
 
   // MCP endpoint — POST for JSON-RPC requests
   app.post("/mcp", authMiddleware, async (req, res) => {
+    const metadataError = initializeMetadataError(req.body);
+    if (metadataError) {
+      const id = req.body?.id;
+      res.status(400).json({
+        jsonrpc: "2.0",
+        id: typeof id === "string" || (typeof id === "number" && Number.isFinite(id)) ? id : null,
+        error: { code: -32602, message: metadataError },
+      });
+      return;
+    }
     const existingSessionId = req.headers["mcp-session-id"] as string | undefined;
     const body = req.body as Record<string, unknown>;
 

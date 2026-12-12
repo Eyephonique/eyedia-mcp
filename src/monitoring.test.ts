@@ -8,8 +8,10 @@
  * Run: npx vitest run src/monitoring.test.ts
  */
 
-import { describe, it, expect, vi, beforeEach } from "vitest";
-import { mcpRequestLogger } from "./monitoring.js";
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import { IncomingMessage, ServerResponse } from "node:http";
+import { Socket } from "node:net";
+import { deleteSession, mcpRequestLogger } from "./monitoring.js";
 import type { Request, Response, NextFunction } from "express";
 
 // ─── Helpers ──────────────────────────────────────────────────────────────
@@ -27,18 +29,18 @@ function makeReq(overrides: Partial<Request> = {}): Request {
 }
 
 function makeRes(): Response {
-  const res = {
-    statusCode: 200,
-    end: vi.fn(),
-  } as unknown as Response;
-  return res;
+  // Express inherits these header APIs from ServerResponse. No socket is connected.
+  const res = new ServerResponse(new IncomingMessage(new Socket()));
+  // Keep native header/status behavior; replace only transport completion.
+  res.end = vi.fn(function (this: ServerResponse) { return this; }) as typeof res.end;
+  return res as unknown as Response;
 }
 
 function runMiddleware(req: Request, res: Response): Record<string, unknown> {
   const next: NextFunction = vi.fn();
   mcpRequestLogger(req, res, next);
   // Trigger the wrapped res.end()
-  (res.end as ReturnType<typeof vi.fn>)();
+  res.end();
   // Return the last captured event
   return capturedEvents[capturedEvents.length - 1];
 }
@@ -51,6 +53,8 @@ beforeEach(() => {
     } catch {}
   });
 });
+
+afterEach(() => { vi.restoreAllMocks(); });
 
 // ─── MCP Method Classification ──────────────────────────────────────────
 
@@ -299,14 +303,73 @@ describe("Test event detection via X-Eyedia-Test header", () => {
 // ─── Schema Version ────────────────────────────────────────────────────
 
 describe("Schema version", () => {
-  it('emits schema_version "1.1"', () => {
+  it('emits schema_version "1.3" (introduced in 88fef3b)', () => {
     const req = makeReq({
       path: "/mcp",
       method: "POST",
       body: { jsonrpc: "2.0", method: "initialize", id: 1 },
     });
     const event = runMiddleware(req, makeRes());
-    expect(event.schema_version).toBe("1.1");
+    expect(event.schema_version).toBe("1.3");
+  });
+});
+
+// ─── Response headers and transport contract ───────────────────────────
+
+describe("HTTP response header contract", () => {
+  it("reads headers set after middleware installation and forwards end unchanged", () => {
+    const req = makeReq({ body: { jsonrpc: "2.0", method: "tools/list", id: 1 } });
+    const res = makeRes();
+    const originalEnd = res.end;
+    const next = vi.fn();
+    expect(res.getHeader("mcp-session-id")).toBeUndefined();
+    mcpRequestLogger(req, res, next);
+    // Node header names are case-insensitive; preserve that behavior in the fixture.
+    expect(res.setHeader("McP-SeSsIoN-Id", "synthetic-response-session")).toBe(res);
+    const callback = vi.fn();
+    expect(res.end("synthetic-response-body", "utf8", callback)).toBe(res);
+    expect(next).toHaveBeenCalledOnce();
+    expect(originalEnd).toHaveBeenCalledExactlyOnceWith("synthetic-response-body", "utf8", callback);
+    expect((originalEnd as ReturnType<typeof vi.fn>).mock.contexts[0]).toBe(res);
+    expect(capturedEvents).toHaveLength(1);
+    expect(capturedEvents[0].mcp_session_id).toBe("synthetic-response-session");
+  });
+
+  it("prefers the incoming session header over an outgoing header", () => {
+    const req = makeReq({
+      body: { jsonrpc: "2.0", method: "tools/list", id: 1 },
+      headers: { "mcp-session-id": "synthetic-request-session" },
+    });
+    const res = makeRes();
+    res.setHeader("mcp-session-id", "synthetic-other-session");
+    expect(runMiddleware(req, res).mcp_session_id).toBe("synthetic-request-session");
+  });
+
+  it("does not invent a session when neither side has a header", () => {
+    const req = makeReq({ body: { jsonrpc: "2.0", method: "tools/list", id: 1 } });
+    expect(runMiddleware(req, makeRes())).not.toHaveProperty("mcp_session_id");
+  });
+
+  it("retains initialize client information for a subsequent session request", () => {
+    const sessionId = "synthetic-initialize-header-session";
+    try {
+      const req = makeReq({ body: {
+        jsonrpc: "2.0", method: "initialize", id: 1,
+        params: { clientInfo: { name: "synthetic-client", version: "1.0" }, protocolVersion: "2025-03-26" },
+      } });
+      const res = makeRes();
+      res.setHeader("MCP-Session-ID", sessionId);
+      expect(runMiddleware(req, res).mcp_client_name).toBe("synthetic-client");
+      const followup = runMiddleware(makeReq({
+        body: { jsonrpc: "2.0", method: "tools/list", id: 2 },
+        headers: { "mcp-session-id": sessionId },
+      }), makeRes());
+      expect(followup.mcp_client_name).toBe("synthetic-client");
+      expect(followup.attribution_source).toBe("session_lookup");
+      expect(followup.mcp_protocol_version).toBe("2025-03-26");
+    } finally {
+      deleteSession(sessionId);
+    }
   });
 });
 

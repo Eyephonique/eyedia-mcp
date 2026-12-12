@@ -1,11 +1,11 @@
 /**
- * EYEDIA A2A 1.0 — Agent-to-Agent Protocol Implementation
+ * EYEDIA A2A — JSON-RPC 0.3 with legacy method compatibility
  *
  * Exposes the same website-checker tools as the MCP server,
- * but via Google's A2A 1.0 JSON-RPC protocol.
+ * with the same SSRF-protected skill handlers.
  *
- * Methods: SendMessage, GetTask, CancelTask
- * Discovery: /.well-known/agent-card.json (served by eyedia.de)
+ * Methods: message/send, tasks/get, tasks/cancel; legacy aliases retained.
+ * Discovery: /.well-known/agent-card.json
  */
 
 import { Request, Response } from "express";
@@ -149,6 +149,8 @@ const SKILLS: Record<string, SkillHandler> = {
 // ─── Task Store (in-memory) ─────────────────────────────────────────────────
 
 const tasks = new Map<string, Task>();
+// Select the response dialect by task origin for the shared tasks/* aliases.
+const modernTasks = new WeakSet<Task>();
 
 // Cleanup tasks older than 1 hour
 setInterval(() => {
@@ -197,10 +199,12 @@ function routeMessageToSkill(message: Message): { skillId: string; args: Record<
 
 // ─── A2A Method Handlers ────────────────────────────────────────────────────
 
-async function handleSendMessage(params: Record<string, unknown>): Promise<Task> {
+async function handleSendMessage(params: Record<string, unknown>, modern = false): Promise<Task> {
   const message = params.message as Message;
   if (!Array.isArray(message?.parts) || !message.parts.length || message.parts.length > 1000 ||
-      message.parts.some(p => !p || typeof p !== "object" || (p.text !== undefined && typeof p.text !== "string"))) {
+      message.parts.some(p => !p || typeof p !== "object" || Array.isArray(p) ||
+        (p.text !== undefined && typeof p.text !== "string") ||
+        (p.structuredData !== undefined && !isRecord(p.structuredData)))) {
     throw { code: -32602, message: "Invalid params: message with parts required" };
   }
 
@@ -219,6 +223,7 @@ async function handleSendMessage(params: Record<string, unknown>): Promise<Task>
     };
     tasks.set(taskId, task);
   }
+  if (modern) modernTasks.add(task);
 
   // Add user message to history
   task.history.push({ ...message, role: "user", taskId: task.id, contextId: task.contextId });
@@ -241,7 +246,7 @@ async function handleSendMessage(params: Record<string, unknown>): Promise<Task>
     return task;
   }
 
-  const handler = SKILLS[route.skillId];
+  const handler = Object.hasOwn(SKILLS, route.skillId) ? SKILLS[route.skillId] : undefined;
   if (!handler) {
     task.status = {
       state: "TASK_STATE_FAILED",
@@ -252,7 +257,12 @@ async function handleSendMessage(params: Record<string, unknown>): Promise<Task>
   }
 
   try {
+    const target = new URL(String(route.args.url || ""));
+    if (!["http:", "https:"].includes(target.protocol) || target.username || target.password) {
+      throw new Error("Invalid website URL");
+    }
     const result = await handler(route.args);
+    if (modern && tasks.get(taskId)?.status.state === "TASK_STATE_CANCELED") return task;
 
     task.artifacts.push({
       id: crypto.randomUUID(),
@@ -269,11 +279,12 @@ async function handleSendMessage(params: Record<string, unknown>): Promise<Task>
     });
 
     task.status = { state: "TASK_STATE_COMPLETED", timestamp: now() };
-  } catch (err) {
+  } catch {
+    if (modern && tasks.get(taskId)?.status.state === "TASK_STATE_CANCELED") return task;
     task.status = {
       state: "TASK_STATE_FAILED",
       timestamp: now(),
-      error: { code: "EXECUTION_ERROR", message: String(err) },
+      error: { code: "EXECUTION_ERROR", message: "Website check could not be completed." },
     };
   }
 
@@ -306,12 +317,108 @@ function handleCancelTask(params: Record<string, unknown>): Task {
   return task;
 }
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return value !== null && typeof value === "object" && !Array.isArray(value);
+}
+
+function validateHistoryLength(value: unknown): void {
+  if (value !== undefined && (!Number.isSafeInteger(value) || Number(value) < 0)) {
+    throw { code: -32602, message: "historyLength must be a non-negative integer" };
+  }
+}
+
+// Keep the existing execution path and store; adapt only the JSON-RPC 0.3 wire format.
+async function sendModernMessage(params: Record<string, unknown>): Promise<Task> {
+  const message = params.message;
+  if (!isRecord(message) || message.kind !== "message" || message.role !== "user" ||
+      typeof message.messageId !== "string" || !message.messageId.trim() ||
+      !Array.isArray(message.parts) || !message.parts.length || message.parts.length > 1000 ||
+      [message.taskId, message.contextId].some(id => id !== undefined && (typeof id !== "string" || !id.trim()))) {
+    throw { code: -32602, message: "Invalid A2A message" };
+  }
+  const parts: Part[] = message.parts.map((part: unknown) => {
+    if (!isRecord(part)) throw { code: -32602, message: "Invalid message part" };
+    if (part.kind === "text" && typeof part.text === "string") return { text: part.text };
+    if (part.kind === "data" && isRecord(part.data)) return { structuredData: part.data };
+    if (part.kind === "file") throw { code: -32005, message: "File parts are not supported" };
+    throw { code: -32602, message: "Invalid message part" };
+  });
+  const config = params.configuration;
+  if (config !== undefined && !isRecord(config)) throw { code: -32602, message: "Invalid configuration" };
+  if (isRecord(config)) {
+    validateHistoryLength(config.historyLength);
+    if (config.blocking !== undefined && typeof config.blocking !== "boolean") {
+      throw { code: -32602, message: "Invalid blocking option" };
+    }
+    if (config.pushNotificationConfig !== undefined) {
+      throw { code: -32003, message: "Push notifications are not supported" };
+    }
+    if (config.acceptedOutputModes !== undefined) {
+      if (!Array.isArray(config.acceptedOutputModes) || config.acceptedOutputModes.some(m => typeof m !== "string")) {
+        throw { code: -32602, message: "Invalid acceptedOutputModes" };
+      }
+      if (config.acceptedOutputModes.length && !config.acceptedOutputModes.includes("text/plain")) {
+        throw { code: -32005, message: "Only text/plain output is supported" };
+      }
+    }
+  }
+  if (message.taskId !== undefined) {
+    const existing = tasks.get(message.taskId as string);
+    if (!existing) throw { code: -32001, message: "Task not found" };
+    if (["TASK_STATE_COMPLETED", "TASK_STATE_FAILED", "TASK_STATE_CANCELED"].includes(existing.status.state)) {
+      throw { code: -32602, message: "Terminal tasks cannot be restarted" };
+    }
+    if (message.contextId !== undefined && message.contextId !== existing.contextId) {
+      throw { code: -32602, message: "Task context does not match" };
+    }
+  }
+  const task = await handleSendMessage({
+    taskId: message.taskId,
+    contextId: message.contextId,
+    message: { ...message, parts },
+  }, true);
+  for (const entry of task.history) entry.messageId ??= crypto.randomUUID();
+  const length = isRecord(config) ? config.historyLength as number | undefined : undefined;
+  return length === undefined ? task : { ...task, history: length === 0 ? [] : task.history.slice(-length) };
+}
+
+function modernTask(task: Task) {
+  const states: Record<TaskState, string> = {
+    TASK_STATE_QUEUED: "submitted", TASK_STATE_WORKING: "working", TASK_STATE_COMPLETED: "completed",
+    TASK_STATE_FAILED: "failed", TASK_STATE_CANCELED: "canceled",
+  };
+  const history = task.history.map(message => ({
+    kind: "message" as const, messageId: message.messageId!, role: message.role,
+    taskId: task.id, contextId: task.contextId,
+    parts: message.parts.map(part => part.text !== undefined
+      ? { kind: "text" as const, text: part.text }
+      : { kind: "data" as const, data: part.structuredData || {} }),
+  }));
+  return {
+    kind: "task" as const, id: task.id, contextId: task.contextId,
+    status: {
+      state: states[task.status.state], timestamp: task.status.timestamp,
+      ...(task.status.error ? { message: {
+        kind: "message" as const, messageId: `${task.id}-status`, role: "agent" as const,
+        taskId: task.id, contextId: task.contextId,
+        parts: [{ kind: "text" as const, text: task.status.error.message }],
+      } } : {}),
+    },
+    artifacts: task.artifacts.map(artifact => ({
+      artifactId: artifact.id, name: artifact.label,
+      parts: artifact.parts.map(part => ({ kind: "text" as const, text: part.text || "" })),
+    })),
+    history,
+  };
+}
+
 // ─── Express Handler ────────────────────────────────────────────────────────
 
 export async function a2aHandler(req: Request, res: Response): Promise<void> {
   const body = req.body as JsonRpcRequest;
 
-  if (!body || body.jsonrpc !== "2.0" || typeof body.method !== "string" || !body.method) {
+  if (!isRecord(body) || body.jsonrpc !== "2.0" || typeof body.method !== "string" || !body.method ||
+      (typeof body.id !== "string" && (typeof body.id !== "number" || !Number.isFinite(body.id)))) {
     res.status(400).json({
       jsonrpc: "2.0",
       error: { code: -32600, message: "Invalid JSON-RPC 2.0 request" },
@@ -321,18 +428,45 @@ export async function a2aHandler(req: Request, res: Response): Promise<void> {
   }
 
   try {
+    if (body.params !== undefined && !isRecord(body.params)) {
+      throw { code: -32602, message: "Invalid params" };
+    }
     let result: unknown;
 
     switch (body.method) {
+      case "message/send":
+        result = modernTask(await sendModernMessage(body.params || {}));
+        break;
       case "tasks/send":
       case "SendMessage":
         result = await handleSendMessage(body.params || {});
         break;
-      case "tasks/get":
+      case "tasks/get": {
+        const params = body.params || {};
+        if (typeof params.id !== "string" || !params.id) throw { code: -32602, message: "Task id required" };
+        validateHistoryLength(params.historyLength);
+        const task = tasks.get(params.id);
+        if (!task) throw { code: -32001, message: "Task not found" };
+        const found = handleGetTask(params);
+        if (params.historyLength === 0) found.history = [];
+        result = modernTasks.has(task) ? modernTask(found) : found;
+        break;
+      }
       case "GetTask":
         result = handleGetTask(body.params || {});
         break;
-      case "tasks/cancel":
+      case "tasks/cancel": {
+        const params = body.params || {};
+        if (typeof params.id !== "string" || !params.id) throw { code: -32602, message: "Task id required" };
+        const task = tasks.get(params.id);
+        if (!task) throw { code: -32001, message: "Task not found" };
+        if (modernTasks.has(task) && ["TASK_STATE_COMPLETED", "TASK_STATE_FAILED", "TASK_STATE_CANCELED"].includes(task.status.state)) {
+          throw { code: -32002, message: "Task cannot be canceled" };
+        }
+        const canceled = handleCancelTask(params);
+        result = modernTasks.has(task) ? modernTask(canceled) : canceled;
+        break;
+      }
       case "CancelTask":
         result = handleCancelTask(body.params || {});
         break;
@@ -348,9 +482,10 @@ export async function a2aHandler(req: Request, res: Response): Promise<void> {
     res.json({ jsonrpc: "2.0", result, id: body.id });
   } catch (err) {
     const error = err as { code?: number; message?: string };
+    const expected = isRecord(err) && Number.isInteger(error.code) && error.code! <= -32000 && error.code! >= -32700;
     res.json({
       jsonrpc: "2.0",
-      error: { code: error.code || -32603, message: error.message || "Internal error" },
+      error: { code: expected ? error.code : -32603, message: expected ? error.message : "Internal error" },
       id: body.id,
     });
   }
