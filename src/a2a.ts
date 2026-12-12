@@ -199,7 +199,8 @@ function routeMessageToSkill(message: Message): { skillId: string; args: Record<
 
 async function handleSendMessage(params: Record<string, unknown>): Promise<Task> {
   const message = params.message as Message;
-  if (!message?.parts?.length) {
+  if (!Array.isArray(message?.parts) || !message.parts.length || message.parts.length > 1000 ||
+      message.parts.some(p => !p || typeof p !== "object" || (p.text !== undefined && typeof p.text !== "string"))) {
     throw { code: -32602, message: "Invalid params: message with parts required" };
   }
 
@@ -310,7 +311,7 @@ function handleCancelTask(params: Record<string, unknown>): Task {
 export async function a2aHandler(req: Request, res: Response): Promise<void> {
   const body = req.body as JsonRpcRequest;
 
-  if (body.jsonrpc !== "2.0" || !body.method) {
+  if (!body || body.jsonrpc !== "2.0" || typeof body.method !== "string" || !body.method) {
     res.status(400).json({
       jsonrpc: "2.0",
       error: { code: -32600, message: "Invalid JSON-RPC 2.0 request" },
@@ -323,12 +324,15 @@ export async function a2aHandler(req: Request, res: Response): Promise<void> {
     let result: unknown;
 
     switch (body.method) {
+      case "tasks/send":
       case "SendMessage":
         result = await handleSendMessage(body.params || {});
         break;
+      case "tasks/get":
       case "GetTask":
         result = handleGetTask(body.params || {});
         break;
+      case "tasks/cancel":
       case "CancelTask":
         result = handleCancelTask(body.params || {});
         break;
