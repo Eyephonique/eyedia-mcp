@@ -2,6 +2,7 @@
 services:
   eyedia-mcp:
     build: .
+    container_name: eyedia-mcp
     restart: unless-stopped
     init: true
     read_only: true
@@ -20,8 +21,21 @@ services:
       - "127.0.0.1:3000:3000"
     volumes:
       - pagespeed-data:/app/data
+    networks:
+      - eyedia
+      - eyedia_gateway_internal
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
     deploy:
       replicas: 1
+networks:
+  eyedia:
+    external: true
+  eyedia_gateway_internal:
+    external: true
 volumes:
   pagespeed-data:
     external: true
