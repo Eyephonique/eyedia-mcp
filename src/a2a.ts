@@ -66,6 +66,7 @@ interface JsonRpcRequest {
 // ─── Skill Handlers ─────────────────────────────────────────────────────────
 
 import { tryFetch } from "./ssrf.js";
+import { isRealLlmsTxt, summarizeRobotsTxt } from "./checks.js";
 
 // ─── Skill Implementations ─────────────────────────────────────────────────
 
@@ -102,7 +103,7 @@ const SKILLS: Record<string, SkillHandler> = {
     const url = String(args.url || "");
     const base = new URL(url).origin;
     const result = await tryFetch(`${base}/llms.txt`);
-    if (!result.ok) return `llms.txt not found (${result.status || "unreachable"})`;
+    if (!isRealLlmsTxt(result)) return `llms.txt not found (${result.ok ? "not valid llms.txt" : (result.status || "unreachable")})`;
     const content = result.text.length > 3000
       ? result.text.slice(0, 3000) + "\n\n[truncated]"
       : result.text;
@@ -119,19 +120,21 @@ const SKILLS: Record<string, SkillHandler> = {
       tryFetch(`${base}/robots.txt`),
       tryFetch(base),
     ]);
+    const llmsOk = isRealLlmsTxt(llms);
+    const robotsSummary = summarizeRobotsTxt(robots.text);
     const checks = [
-      { label: "ard.json", ok: ard.ok },
-      { label: "ai-catalog.json", ok: catalog.ok },
-      { label: "llms.txt", ok: llms.ok },
-      { label: "robots.txt", ok: robots.ok },
-      { label: "Schema.org JSON-LD", ok: html.text.includes("application/ld+json") },
-      { label: 'rel="ard"', ok: html.text.includes('rel="ard"') },
+      { label: "ard.json", ok: ard.ok, detail: ard.ok ? "present" : "missing" },
+      { label: "ai-catalog.json", ok: catalog.ok, detail: catalog.ok ? "present" : "missing" },
+      { label: "llms.txt", ok: llmsOk, detail: llmsOk ? "present" : "missing" },
+      { label: "robots.txt", ok: robots.ok, detail: robots.ok ? robotsSummary.detail : "missing" },
+      { label: "Schema.org JSON-LD", ok: html.text.includes("application/ld+json"), detail: html.text.includes("application/ld+json") ? "present" : "missing" },
+      { label: 'rel="ard"', ok: html.text.includes('rel="ard"'), detail: html.text.includes('rel="ard"') ? "present" : "missing" },
     ];
     const passed = checks.filter(c => c.ok).length;
     const lines = [
       `AI Readiness Audit: ${base}`,
       `Score: ${passed}/${checks.length}\n`,
-      ...checks.map(c => `${c.ok ? "PASS" : "FAIL"} ${c.label}`),
+      ...checks.map(c => `${c.ok ? "PASS" : "FAIL"} ${c.label}: ${c.detail}`),
     ];
     const failed = checks.filter(c => !c.ok);
     if (failed.length > 0) {

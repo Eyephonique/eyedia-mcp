@@ -35,10 +35,37 @@ it("exposes the same website metadata through both MCP discovery paths", async (
 });
 
 it("retrieves origin llms.txt, discards page details and credentials, and truncates text", async () => {
-  fetchMock.mockResolvedValue({ ok: true, status: 200, text: "x".repeat(3001) });
+  const llmsBody = "# Example\n" + "x".repeat(3001);
+  fetchMock.mockResolvedValue({ ok: true, status: 200, contentType: "text/plain; charset=utf-8", text: llmsBody });
   const result = await client.callTool({ name: "check_llms_txt", arguments: { url: "https://user:pass@example.com:8443/docs?q=ai#intro" } });
   expect(fetchMock.mock.calls).toEqual([["https://example.com:8443/llms.txt"]]);
-  expect(result).toEqual({ content: [{ type: "text", text: `✅ llms.txt found: https://example.com:8443/llms.txt\n\n---\n${"x".repeat(3000)}\n\n[truncated — full file at https://example.com:8443/llms.txt]` }] });
+  expect(result).toEqual({ content: [{ type: "text", text: `✅ llms.txt found: https://example.com:8443/llms.txt\n\n---\n${llmsBody.slice(0, 3000)}\n\n[truncated — full file at https://example.com:8443/llms.txt]` }] });
+});
+
+it("rejects HTML SPA fallbacks on /llms.txt in both check_llms_txt and check_ai_readiness", async () => {
+  fetchMock.mockResolvedValue({
+    ok: true,
+    status: 200,
+    contentType: "text/html; charset=utf-8",
+    text: "<!doctype html><html><head><title>App</title></head><body># Not markdown</body></html>",
+  });
+  const llmsResult = await client.callTool({ name: "check_llms_txt", arguments: { url: "https://claude.ai" } });
+  expect(JSON.stringify(llmsResult)).toContain("llms.txt not found (not valid llms.txt)");
+
+  fetchMock.mockImplementation(async url => {
+    if (url.endsWith("/robots.txt")) {
+      return { ok: true, status: 200, contentType: "text/plain", text: "User-agent: OAI-SearchBot\nAllow: /\n\nUser-agent: GPTBot\nDisallow: /\n" };
+    }
+    if (url.endsWith("/llms.txt") || url === "https://claude.ai") {
+      return { ok: true, status: 200, contentType: "text/html; charset=utf-8", text: "<!doctype html><html><body>SPA</body></html>" };
+    }
+    return { ok: false, status: 404, text: "" };
+  });
+  const readiness = await client.callTool({ name: "check_ai_readiness", arguments: { url: "https://claude.ai" } });
+  const text = JSON.stringify(readiness);
+  expect(text).toContain("Score: 1/6");
+  expect(text).toContain("❌ llms.txt: missing");
+  expect(text).toContain("✅ robots.txt: present (allowed: OAI-SearchBot; blocked: GPTBot)");
 });
 
 it.each([404, 0])("reports fetch failure %s as text without changing the error contract", async status => {
@@ -57,7 +84,15 @@ it("ARD prefers a fetched manifest even when malformed, and matches rel text out
 });
 
 it("readiness score counts presence without parsing discovery JSON or JSON-LD", async () => {
-  fetchMock.mockImplementation(async url => ({ ok: true, status: 200, text: url === "https://example.com" ? '<body>application/ld+json rel="ard"</body>' : "not valid discovery JSON" }));
+  fetchMock.mockImplementation(async url => ({
+    ok: true,
+    status: 200,
+    text: url === "https://example.com"
+      ? '<body>application/ld+json rel="ard"</body>'
+      : url.endsWith("/llms.txt")
+        ? "# Example\n\nSummary"
+        : "not valid discovery JSON",
+  }));
   const result = await client.callTool({ name: "check_ai_readiness", arguments: { url: "https://example.com/page" } });
   expect(fetchMock.mock.calls.map(([url]) => url).sort()).toEqual(["https://example.com/.well-known/ard.json", "https://example.com/.well-known/ai-catalog.json", "https://example.com/llms.txt", "https://example.com/robots.txt", "https://example.com"].sort());
   expect(JSON.stringify(result)).toContain("Score: 6/6");

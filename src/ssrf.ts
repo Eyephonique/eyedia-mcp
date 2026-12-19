@@ -20,7 +20,7 @@ import https from "node:https";
 import dns from "node:dns";
 import net from "node:net";
 
-export type FetchResult = { ok: boolean; status: number; text: string };
+export type FetchResult = { ok: boolean; status: number; text: string; contentType?: string };
 
 const MAX_RESPONSE_BYTES = 2 * 1024 * 1024; // 2 MB
 const MAX_REDIRECTS = 5;
@@ -236,7 +236,12 @@ async function fetchWebsite(url: string): Promise<FetchResult> {
     } finally {
       agent.destroy();
     }
-    return { ok: true, status: res.status, text: Buffer.concat(chunks).toString("utf-8") };
+    return {
+      ok: true,
+      status: res.status,
+      text: Buffer.concat(chunks).toString("utf-8"),
+      contentType: res.headers?.get?.("content-type") ?? undefined,
+    };
   }
 
   return { ok: false, status: 0, text: "Too many redirects" };

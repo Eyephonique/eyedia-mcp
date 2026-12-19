@@ -7,6 +7,7 @@ import { analysisResultSchema } from "./pagespeed/model.js";
 import type { AccessContext } from "./pagespeed/context.js";
 import type { PageSpeedService } from "./pagespeed/service.js";
 import { tryFetch } from "./ssrf.js";
+import { isRealLlmsTxt, summarizeRobotsTxt } from "./checks.js";
 import { readFileSync } from "fs";
 import { fileURLToPath } from "url";
 import { dirname, join } from "path";
@@ -106,8 +107,8 @@ export function createServer(context: AccessContext = {}, pagespeed?: () => Page
       const base = new URL(url).origin;
       const llmsUrl = `${base}/llms.txt`;
       const result = await tryFetch(llmsUrl);
-      if (!result.ok) {
-        return { content: [{ type: "text", text: `❌ llms.txt not found (${result.status || "unreachable"}): ${llmsUrl}` }] };
+      if (!isRealLlmsTxt(result)) {
+        return { content: [{ type: "text", text: `❌ llms.txt not found (${result.ok ? "not valid llms.txt" : (result.status || "unreachable")}): ${llmsUrl}` }] };
       }
       const content = result.text.length > 3000
         ? result.text.slice(0, 3000) + "\n\n[truncated — full file at " + llmsUrl + "]"
@@ -136,19 +137,15 @@ export function createServer(context: AccessContext = {}, pagespeed?: () => Page
 
       checks.push({ label: "ard.json", ok: ard.ok, detail: ard.ok ? "present" : "missing" });
       checks.push({ label: "ai-catalog.json", ok: catalog.ok, detail: catalog.ok ? "present" : "missing" });
-      checks.push({ label: "llms.txt", ok: llms.ok, detail: llms.ok ? "present" : "missing" });
+      const llmsOk = isRealLlmsTxt(llms);
+      checks.push({ label: "llms.txt", ok: llmsOk, detail: llmsOk ? "present" : "missing" });
 
-      // robots.txt — check for overly broad AI blocking
-      const robotsText = robots.text.toLowerCase();
-      const broadBlock = robotsText.includes("user-agent: *") &&
-        robotsText.includes("disallow: /") &&
-        !robotsText.match(/disallow: \/\s*\n/);
+      // robots.txt — per-bot AI crawler breakdown & broad-block check
+      const robotsSummary = summarizeRobotsTxt(robots.text);
       checks.push({
         label: "robots.txt",
         ok: robots.ok,
-        detail: robots.ok
-          ? broadBlock ? "present (warning: may block AI crawlers)" : "present, no broad block"
-          : "missing"
+        detail: robots.ok ? robotsSummary.detail : "missing",
       });
 
       // Schema.org JSON-LD
