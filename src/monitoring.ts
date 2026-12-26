@@ -368,7 +368,7 @@ export function emitConnectorEvent(event: string, context: import("./pagespeed/c
   const clientName = context.sessionId ? getSessionClientInfo(context.sessionId)?.clientName : undefined;
   const client = clientName ? KNOWN_CLIENTS[clientName] : undefined;
   const safeFields: Record<string, unknown> = {};
-  for (const name of ["strategy", "cached", "report_id", "new_measurement", "status", "duration_ms", "quota_units", "error_category", "resource_kind"]) {
+  for (const name of ["strategy", "cached", "report_id", "new_measurement", "status", "duration_ms", "quota_units", "error_category", "error_stage", "error_code", "resource_kind"]) {
     const value = fields[name];
     if (typeof value === "boolean" || (typeof value === "number" && Number.isFinite(value))) safeFields[name] = value;
     else if (typeof value === "string") safeFields[name] = sanitizeIdentifier(value, 100);

@@ -33,7 +33,9 @@ export function normalizeResponse(raw: unknown): Normalized {
   const diagnostics = Object.entries(lh.audits).filter(([, a]) => a.details && ["table", "list", "debugdata"].includes(a.details.type ?? "")).slice(0, 100).map(([id, a]) => ({ id: id.slice(0, 120), title: (a.title ?? id).replace(/[\x00-\x1f]/g, "").slice(0, 300), numeric_value: a.numericValue ?? null, numeric_unit: a.numericUnit?.slice(0, 40) ?? null }));
   const providerTime = timestampSchema(true).safeParse(lh.fetchTime);
   const measurement_at = providerTime.success ? new Date(providerTime.data).toISOString() : null;
-  return normalizedSchema.parse({ measurement_at, scores, lab_data, field_data: { available: url.available || origin.available, url, origin }, opportunities, diagnostics, lighthouse_version: lh.lighthouseVersion ?? null });
+  const normalized = normalizedSchema.safeParse({ measurement_at, scores, lab_data, field_data: { available: url.available || origin.available, url, origin }, opportunities, diagnostics, lighthouse_version: lh.lighthouseVersion ?? null });
+  if (!normalized.success) throw new ConnectorError("invalid_api_response", undefined, { stage: "normalize", causeCode: "ZodError" });
+  return normalized.data;
 }
 // Cancels the caller's wait even if DNS or an injected client cannot cancel its own work.
 async function withinBudget<T>(work: Promise<T>, signal: AbortSignal): Promise<T> {
@@ -88,7 +90,9 @@ export class PageSpeedConnector implements Connector<Normalized> {
               if (error instanceof SyntaxError || (error as { type?: string }).type === "max-size") throw new ConnectorError("invalid_api_response");
               throw error;
             }
-            const normalized = normalizedSchema.parse(JSON.parse(JSON.stringify(normalizeResponse(raw)).replaceAll(this.config.apiKey, "[REDACTED]")));
+            const redacted = normalizedSchema.safeParse(JSON.parse(JSON.stringify(normalizeResponse(raw)).replaceAll(this.config.apiKey, "[REDACTED]")));
+            if (!redacted.success) throw new ConnectorError("invalid_api_response", undefined, { stage: "redact", causeCode: "ZodError" });
+            const normalized = redacted.data;
             signal.throwIfAborted();
             event("connector_api_success", { duration_ms: Date.now() - start, status: "success", quota_units: 1 });
             return normalized;

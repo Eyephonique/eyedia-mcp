@@ -33,7 +33,10 @@ export function registerPageSpeed(server: McpServer, fallback: AccessContext = {
       return { structuredContent: report, content: [{ type: "text" as const, text: JSON.stringify(report) }, { type: "resource_link" as const, uri: report.resource_uri, name: "PageSpeed report", mimeType: "application/json" }] };
     } catch (error) {
       const code = error instanceof ConnectorError ? error.code : "connector_internal_error";
-      emitConnectorEvent("connector_error", context(), { status: "failure", error_category: code });
+      const error_stage = error instanceof ConnectorError ? error.details?.stage : "unknown";
+      const rawCause = error instanceof ConnectorError ? error.details?.causeCode : (error instanceof Error ? error.name : undefined);
+      const error_code = rawCause ? rawCause.replace(/[^a-zA-Z0-9_]/g, "").slice(0, 48) : undefined;
+      emitConnectorEvent("connector_error", context(), { status: "failure", error_category: code, error_stage, error_code });
       return { isError: true, content: [{ type: "text" as const, text: JSON.stringify({ status: "error", code, ...(error instanceof ConnectorError && error.retryAfter != null ? { retry_after_seconds: error.retryAfter } : {}) }) }] };
     }
   });
